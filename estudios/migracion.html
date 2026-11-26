@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La llegada a Bluesky · PolíticaBsky</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🔍%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PolíticaBsky">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="La llegada a Bluesky · PolíticaBsky">
+<meta property="og:description" content="Cuándo se crearon las cuentas políticas y cuánto tiempo siguieron publicando.">
+<meta property="og:url" content="https://politicabsky.es/estudios/migracion.html">
+<link rel="canonical" href="https://politicabsky.es/estudios/migracion.html">
+<meta property="og:image" content="https://politicabsky.es/og/portada.png">
+<meta property="og:image:alt" content="PolíticaBsky: las cuentas políticas españolas en Bluesky">
+<meta name="twitter:card" content="summary_large_image">
+
+<script data-goatcounter="https://politicabsky.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+:root{--fondo:#EDF1F4;--papel:#F8FAFB;--tinta:#16222E;--suave:#5B6B7A;--linea:#CFD8DF;--activo:#2563C9;
+--hueco:#DCE3E9;--ambar:#B7791F;--gris:#8A97A3;--foco:#2563C9;--repost:#D9822B;--likes:#00A383;--seg:#7A5AF8;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647}
+@media (prefers-color-scheme:dark){:root{--fondo:#0F1820;--papel:#16222E;--tinta:#E6EDF3;--suave:#9AA9B7;
+--linea:#2A3A49;--activo:#6EA2FF;--hueco:#22313F;--ambar:#E0A94A;--gris:#7F8D9A;--foco:#6EA2FF;--repost:#E8A04F;--likes:#2BC4A4;--seg:#A58BFF;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+.pagina{max-width:1240px;margin:0 auto;padding:40px 16px 56px}
+h1{font:600 clamp(2.2rem,6vw,3.4rem)/1.05 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--suave);margin:0 0 6px}
+.meta{color:var(--suave);font-size:.85rem;margin:0 0 28px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--linea);overflow-x:auto;scrollbar-width:none;margin:0 0 18px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:10px 16px;color:var(--suave);font-weight:500;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px;border-radius:6px 6px 0 0}
+.tabs a:hover{color:var(--tinta);background:var(--papel)}
+.tabs a[aria-current=page]{color:var(--tinta);font-weight:600;border-bottom-color:var(--activo)}
+.tabs a:focus-visible{outline:2px solid var(--foco);outline-offset:-2px}
+.beta{font:600 .8rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;vertical-align:middle;margin-left:8px;padding:4px 9px;border:1px solid var(--suave);border-radius:999px;color:var(--suave);white-space:nowrap}
+.f-posts{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+.reparto-cols .f-posts{grid-template-columns:1fr}
+.f-post{display:flex;flex-direction:column;gap:8px;margin:0;padding:12px 14px;background:var(--papel);border:1px solid var(--linea);border-radius:10px}
+.f-post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;color:var(--suave);font-size:.78rem;margin:0}
+.f-post-meta .ver{margin-left:auto}
+.f-post-meta .av{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.f-post-meta .cita{border:1px solid var(--linea);border-radius:999px;padding:0 7px}
+.f-post-texto{margin:0;font-size:.95rem;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.f-post-cifras{display:flex;flex-wrap:wrap;gap:4px 16px;margin:auto 0 0;padding-top:8px;border-top:1px solid var(--linea);font-size:.82rem;color:var(--suave)}
+.f-post-cifras .c{display:inline-flex;align-items:center;gap:5px}
+.f-post-cifras .c b{color:var(--tinta);font-weight:600}
+.f-post-cifras .m-l svg{color:var(--likes)}
+.f-post-cifras .m-r svg{color:var(--repost)}
+.f-post-cifras .m-p svg,.f-post-cifras .m-c svg,.f-post-cifras .m-g svg{color:var(--gris)}
+.f-post-cifras .prov{opacity:.7}
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.f-post a{color:var(--suave)}
+.f-post a:hover{color:var(--activo)}
+.f-post-meta .quien{color:var(--tinta);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.f-post-meta .quien:hover{text-decoration:underline}
+.f-sin{color:var(--suave);font-style:italic}
+.grafica{display:block;width:100%;max-width:560px;height:auto}
+.grafica .eje{stroke:var(--linea);stroke-width:1}
+.grafica .linea{fill:none;stroke:var(--activo);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.grafica .punto{fill:var(--activo)}
+.grafica .hit{fill:transparent}
+.grafica .barra{fill:var(--activo)}
+.grafica .barra-repost{fill:var(--repost)}
+.grafica .barra-prov{fill:var(--activo);fill-opacity:.4}
+.grafica .celda{fill:var(--activo)}
+.grafica .celda-cero{fill:var(--hueco)}
+.grafica .celda-r{fill:var(--repost)}
+.evol-controles{display:flex;flex-wrap:wrap;gap:0 24px}
+.evol-caja{position:relative}
+.evol-caja .grafica{max-width:none}
+.grafica .ev-l{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.grafica .ev-p{stroke:var(--papel);stroke-width:2}
+.grafica .ev-et{fill:var(--tinta);font-size:11px}
+.grafica .ev-cur{stroke:var(--gris);stroke-width:1}
+.grafica .ev-hit{fill:transparent;touch-action:pan-y}
+.evol-tip{position:absolute;top:6px;pointer-events:none;background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:6px 9px;font-size:.8rem;line-height:1.4;box-shadow:0 2px 8px rgba(0,0,0,.14);z-index:2;white-space:nowrap}
+.evol-tip b{display:block;margin-bottom:2px}
+.evol-tip div{display:flex;gap:8px;justify-content:space-between}
+.evol-tip i,.evol-leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;flex:none}
+.evol-leyenda{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 24px;font-size:.88rem}
+.evol-leyenda li{display:flex;align-items:center;gap:0}
+.evol-leyenda a{text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.evol-leyenda a:hover{text-decoration:underline}
+.evol-leyenda .n{font-variant-numeric:tabular-nums;margin-left:8px}
+.evol-leyenda .n small{color:var(--suave);margin-left:4px}
+.c1{--c:var(--s1)}.c2{--c:var(--s2)}.c3{--c:var(--s3)}.c4{--c:var(--s4)}.c5{--c:var(--s5)}.c6{--c:var(--s6)}.c7{--c:var(--s7)}.c8{--c:var(--s8)}
+.ev-l{stroke:var(--c)}.ev-p{fill:var(--c)}.evol-tip i,.evol-leyenda i{background:var(--c)}
+.f-post-cuenta{margin:0;font-weight:600}
+.f-post-cuenta a{color:inherit}
+.resumen-nav{display:flex;justify-content:space-between;gap:12px;margin:22px 0 4px}
+.hemeroteca{list-style:none;margin:16px 0;padding:0}
+.hemeroteca li{padding:11px 0;border-top:1px solid var(--linea)}
+.hemeroteca small{display:block;color:var(--suave)}
+.selector{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px 28px;max-width:780px}
+.f-grid h3{font:600 .95rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 2px}
+.f-grid .nota{margin:0 0 4px}
+.f-grid .grafica{max-width:none}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 8px;font-size:.85rem;color:var(--suave)}
+.leyenda i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.grafica .barra-cero{fill:var(--linea)}
+.grafica text{fill:var(--suave);font:10px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.rank .par a{display:inline;white-space:normal;overflow:visible}
+.reparto .nota-tabla{color:var(--suave);font-size:.85rem;margin:6px 0 0}
+.reparto-cols .ancho{grid-column:1/-1}
+.reparto{margin:34px 0 26px}
+.reparto[hidden]{display:none}
+.reparto summary{cursor:pointer;font:600 1.1rem/1.3 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 6px}
+.reparto .nota{color:var(--suave);font-size:.88rem;margin:0 0 14px;max-width:70ch}
+.reparto-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 40px;max-width:900px}
+.reparto h3{font:600 .95rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 8px}
+.rank{margin:0;padding:0;list-style:none}
+.rank li{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin:0 0 8px;font-size:.9rem}
+.rank li a{color:var(--tinta);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank li a:hover{text-decoration:underline}
+.rank .n{font-variant-numeric:tabular-nums}
+.rank .n small{color:var(--suave);font-size:.78rem;margin-left:4px}
+.rank .b{grid-column:1/-1;height:5px;margin-top:3px;border-radius:2px;background:var(--activo)}
+.rank-r .b{background:var(--repost)}
+.rank-l .b{background:var(--likes)}
+.rank-s .b{background:var(--seg)}
+.rank-i .b{background:var(--seg)}
+.rank .resto{color:var(--suave)}
+.rank .resto .b{background:var(--gris);opacity:.6}
+.rank .vacio{display:block;color:var(--suave);font-style:italic}
+.rank .pos{display:inline-block;min-width:1.7em;color:var(--suave);font-variant-numeric:tabular-nums}
+.frase{font:400 clamp(1.25rem,3vw,1.7rem)/1.35 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;max-width:46ch;margin:0 0 12px}
+.actualizado{color:var(--suave);font-size:.875rem;margin:0 0 32px}
+.tabla-caja{background:var(--papel);border:1px solid var(--linea);border-radius:6px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:860px;font-variant-numeric:tabular-nums}
+th,td{padding:12px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--linea)}
+tbody tr:last-child td{border-bottom:0}
+th{font-weight:600;font-size:.875rem;color:var(--suave);white-space:nowrap;background:var(--papel)}
+th small{display:block;font-weight:400;font-size:.75rem;opacity:.8}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+th button::after{content:"";border:4px solid transparent;border-top-color:currentColor;opacity:.35;margin-top:4px}
+th[aria-sort=ascending] button::after{border-top-color:transparent;border-bottom-color:currentColor;opacity:1;margin-top:-4px}
+th[aria-sort=descending] button::after{opacity:1}
+td.num,th.num{text-align:right;padding-left:6px;padding-right:8px}
+.nombre{font-weight:600}
+.cuenta{display:flex;align-items:center;gap:10px}
+.av{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--hueco)}
+.av-vacio{display:grid;place-items:center;color:var(--suave);font-weight:600}
+.nombre a{text-decoration:none}
+.nombre a:hover{text-decoration:underline}
+.handle{display:block;white-space:nowrap;color:var(--suave);font-size:.8125rem;font-weight:400}
+.etqs{display:block;max-width:13.5rem;margin-top:2px;font-size:.6875rem;font-weight:400;color:var(--suave);line-height:1.35}
+.etqs span{display:inline-block;white-space:nowrap;border:1px solid var(--linea);border-radius:999px;padding:0 6px;margin:0 3px 2px 0}
+.ext{display:inline-flex;vertical-align:middle;margin-left:6px;padding:2px;color:var(--suave);opacity:.8}
+.ext:hover,.ext:focus-visible{color:var(--activo);opacity:1}
+.var{display:block;color:var(--suave);font-size:.8125rem;white-space:nowrap}
+.tira{display:grid;grid-template-columns:repeat(30,1fr);gap:2px;width:96px;height:26px}
+.tira i{display:block;border-radius:1px;background:var(--hueco);align-self:end}
+.tira i[data-n]{background:var(--activo)}
+.ult{white-space:normal;min-width:7.5rem}
+th:not(.num){white-space:normal}
+.pto{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--gris)}
+.activa .pto{background:var(--activo)}
+.esporadica .pto{background:var(--ambar)}
+.inactiva .pto,.nunca .pto{background:transparent;border:2px solid var(--gris)}
+.sin{color:var(--suave)}
+.metodo{max-width:68ch;margin:40px 0 0}
+.metodo h2{font:600 1.35rem/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 12px}
+.metodo p,.metodo li{color:var(--suave);font-size:.9375rem}
+.metodo ul{padding-left:20px;margin:0}
+.metodo li{margin-bottom:6px}
+h1 a{text-decoration:none}
+h2.grupo{font:600 1.5rem/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 6px}
+.desc{color:var(--suave);margin:0 0 12px;max-width:60ch}
+footer{margin-top:32px;color:var(--suave);font-size:.8125rem}
+footer p{margin:0 0 6px}
+@media (max-width:640px){.pagina{padding-top:28px}th,td{padding:10px}}
+
+[hidden]{display:none!important}
+.filtros{margin:0 0 24px}
+ul.etiquetas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.9375rem;display:inline-flex;gap:8px;align-items:baseline;padding:5px 12px;border:1px solid var(--linea);border-radius:999px;background:var(--papel);color:var(--tinta);cursor:pointer}
+.chip:hover{border-color:var(--suave)}
+.chip.sel{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.chip.cambia{border-style:dashed;color:var(--suave)}
+.chip .n{font-size:.8125rem;opacity:.7;font-variant-numeric:tabular-nums}
+.chip .x{margin-left:-2px}
+.chip.mas-etq{border-style:dashed}
+ul.etiquetas li.gr{flex-basis:100%;display:flex;gap:10px;align-items:baseline;margin-top:6px;font-size:.875rem;color:var(--suave)}
+ul.etiquetas li.gr:first-child{margin-top:0}
+.gr-n{font-weight:600;color:var(--tinta)}
+.modo{display:inline-flex;gap:0;align-items:baseline}
+.modo-b{font:inherit;font-size:.8125rem;padding:1px 8px;border:1px solid var(--linea);background:var(--papel);color:var(--suave);cursor:pointer}
+.modo-b:first-of-type{border-radius:999px 0 0 999px;margin-left:6px}
+.modo-b:last-of-type{border-radius:0 999px 999px 0;border-left:0}
+.modo-b[aria-pressed="true"]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+li.nota-gr{flex-basis:100%;font-size:.8125rem;color:var(--suave)}
+.buscar-cuenta{margin:0 0 14px}
+.buscar-cuenta input{font:inherit;padding:9px 12px;border:1px solid var(--linea);border-radius:8px;background:var(--papel);color:var(--tinta);width:min(560px,100%)}
+.buscar-etq{margin-top:10px}
+.buscar-etq input{font:inherit;padding:6px 10px;border:1px solid var(--linea);border-radius:6px;background:var(--papel);color:var(--tinta);width:min(280px,100%)}
+.acciones{margin:10px 0 0;display:flex;gap:16px;flex-wrap:wrap}
+.acciones:empty{display:none}
+.acciones{align-items:center}
+.enlace{font:inherit;font-size:.875rem;background:none;border:0;padding:0;color:var(--suave);text-decoration:underline;cursor:pointer}
+.enlace:hover{color:var(--tinta)}
+.aviso{color:var(--suave);font-size:.9375rem}
+.mapa-caja[hidden]{display:none}
+.mapa-caja{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+@media (max-width:720px){.mapa-caja{grid-template-columns:1fr}}
+#gMapa svg{width:100%;height:auto;display:block;max-width:640px}
+#gMapa a{cursor:pointer}
+#gMapa path{fill:var(--activo);stroke:var(--papel);stroke-width:.8;stroke-linejoin:round;fill-rule:evenodd}
+#gMapa .cero path{fill:var(--hueco)}
+#gMapa a:hover path,#gMapa a:focus-visible path{stroke:var(--tinta);stroke-width:1.6}
+#gMapa a:focus-visible{outline:none}
+#gMapa .sel path{stroke:var(--tinta);stroke-width:2.2}
+#gMapa .marco{fill:none;stroke:var(--linea);stroke-width:1}
+#gMapa circle{fill:var(--activo);stroke:var(--papel);stroke-width:.8}
+#gMapa .cero circle{fill:var(--hueco)}
+#gMapa .isla line{stroke:var(--suave);stroke-width:.8}
+#gMapa a:hover circle,#gMapa a:focus-visible circle{stroke:var(--tinta);stroke-width:1.6}
+#gMapa .sel circle{stroke:var(--tinta);stroke-width:2.2}
+td.vacio{text-align:center;color:var(--suave);padding:28px 10px}
+.pie-tabla{margin:12px 0 0;color:var(--suave);font-size:.875rem;display:flex;gap:14px;align-items:center;min-height:1.5em}
+
+.seg-lista{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.4rem}.seg-lista li{font-size:.93rem}
+.marca{margin:0 0 18px;font-size:1.15rem;font-weight:700}
+.marca a{color:inherit;text-decoration:none}
+.marca .beta{font-size:.75rem;font-weight:600}
+.volver{display:inline-block;margin:0 0 22px;color:var(--suave);text-decoration:none;font-size:.9rem}
+.volver:hover{color:var(--tinta);text-decoration:underline}
+.f-cab{display:flex;gap:18px;align-items:center;margin:0 0 14px}
+.f-cab .av{width:72px;height:72px;font-size:1.8rem;flex:none}
+.f-cab h1{font-size:clamp(1.7rem,5vw,2.4rem);margin:0;overflow-wrap:anywhere}
+.f-enlaces{margin:4px 0 0;color:var(--suave);font-size:.9rem;overflow-wrap:anywhere}
+.f-enlaces a{color:var(--suave)}
+.f-enlaces a:hover{color:var(--activo)}
+.f-bio{max-width:62ch;margin:0 0 14px;white-space:pre-line;overflow-wrap:anywhere}
+.f-sin{color:var(--suave);font-style:italic}
+.f-etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px;padding:0;list-style:none}
+.f-etiquetas a{display:inline-block;padding:3px 11px;border:1px solid var(--linea);border-radius:999px;background:var(--papel);text-decoration:none;font-size:.85rem}
+.f-etiquetas a:hover{border-color:var(--activo);color:var(--activo)}
+.f-resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px;margin:0 0 34px;padding:16px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.f-resumen dt{color:var(--suave);font-size:.8rem;margin:0 0 2px}
+.f-resumen dd{margin:0;font-size:1.05rem;font-weight:600}
+.f-resumen dd small{display:block;font-weight:400;color:var(--suave);font-size:.78rem}
+.medallas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px 22px}
+.medalla{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+a.medalla:hover .med-t b{text-decoration:underline}
+a.medalla:focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:8px}
+.med-n{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--activo);color:var(--activo);font:700 1.2rem/1 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;font-variant-numeric:tabular-nums}
+.med-n.uno{background:var(--activo);color:var(--fondo)}
+.med-n.total{border-color:#b7791f;color:#b7791f}
+.med-n.uno.total{background:#b7791f;color:#fff}
+.med-t{display:block;line-height:1.3}
+.med-t b{display:block;font-weight:600;font-size:.95rem}
+.med-t small{color:var(--suave);font-size:.8rem}
+.f-sec{margin:0 0 34px}
+.f-red h3 .n{color:var(--suave);font-weight:400;font-size:.85rem;margin-left:4px}
+.f-mas{margin:8px 0 0}
+.f-mas summary{cursor:pointer;color:var(--suave);font-size:.85rem}
+.f-cambios{list-style:none;margin:6px 0 0;padding:0;font-size:.9rem}
+.f-cambios li{margin:0 0 4px}
+.f-cambios .fecha{color:var(--suave);font-variant-numeric:tabular-nums;margin-right:6px}
+.aviso-previa{margin:0 0 16px;padding:8px 12px;border-left:3px solid var(--repost);background:var(--papel);font-size:.88rem}
+.f-sec h2{font:600 1.25rem/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 4px}
+.f-sec .nota{color:var(--suave);font-size:.85rem;margin:0 0 10px}
+.f-red{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px 36px;max-width:780px}
+.f-red h3{font:600 .95rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 8px}
+.f-red ol{margin:0;padding:0;list-style:none}
+.f-red li{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin:0 0 9px;font-size:.92rem}
+.f-red li a{overflow-wrap:anywhere}
+.f-red .n{font-variant-numeric:tabular-nums;color:var(--suave)}
+.f-red .barra-h{grid-column:1/-1;height:4px;margin-top:3px;border-radius:2px;background:var(--activo);opacity:.55}
+.cambios{display:flex;flex-wrap:wrap;gap:4px 22px;margin:8px 0 0;color:var(--suave);font-size:.88rem}
+.cambios b{color:var(--tinta);font-weight:600}
+.f-estado{display:inline-flex;align-items:center}
+
+.est-texto{max-width:68ch;margin:26px 0 8px}
+.est-texto p{font-size:1.02rem;line-height:1.6;margin:0 0 14px}
+.est-texto h2{font:600 1.3rem/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:26px 0 10px}
+.est-actualizado{color:var(--suave);font-size:.85rem;margin:0 0 6px}
+.est-dato{font-size:1rem;margin:22px 0 26px}
+.est-borrador{background:#FFF4D6;border:1px solid #E0A94A;border-radius:8px;padding:10px 14px;margin:0 0 18px;font-size:.9rem}
+.est-tabla{overflow-x:auto}
+.est-tabla table{border-collapse:collapse;font-size:.92rem;width:auto;min-width:260px;max-width:100%}
+.est-tabla th,.est-tabla td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid var(--linea)}
+.est-tabla th{color:var(--suave);font-weight:500;font-size:.8rem}
+.grafica .barra-base{fill:var(--gris);fill-opacity:.6}
+.est-lista{list-style:none;padding:0;margin:24px 0 0;max-width:68ch}
+.est-lista li{padding:14px 0;border-bottom:1px solid var(--linea)}
+.est-lista a{font-weight:600;font-size:1.05rem}
+.est-lista p{margin:2px 0 0;color:var(--suave);font-size:.9rem}
+</style>
+</head>
+<body>
+<main class="pagina">
+<p class="marca"><a href="../index.html">🔍 PolíticaBsky</a> <span class="beta">beta pública</span></p>
+<nav class="tabs" aria-label="Secciones"><a href="../index.html">Cuentas</a><a href="../resumen/">Resumen semanal</a><a href="../estudios/" aria-current="page">Estudios</a><a href="../listas.html">Listas de Bluesky</a><a href="../como-se-mide.html">Cómo se mide</a></nav>
+<a class="volver" href="./">← Todos los estudios</a>
+<h1>La llegada a Bluesky</h1>
+<p class="sub">Cuándo se crearon las cuentas políticas y cuánto tiempo siguieron publicando.</p>
+<p class="est-actualizado">Las cifras se actualizan solas con cada ciclo de datos. Última actualización: 12 dic 2026, 20:06 (hora de Madrid).</p>
+<div class="est-texto"><h2>Lo que se ve</h2><p>La llegada de las cuentas políticas a Bluesky fue una oleada. De cada diez cuentas que tenemos, ocho se crearon en 2024 y dos de cada tres en un único mes: noviembre de 2024. Antes de agosto de 2024 solo hay un goteo de altas, y desde la primavera de 2025 llegan muy pocas cuentas nuevas.</p><p>Las cuentas se abrieron para usarse: la gran mayoría publicó por primera vez el mismo día de su alta o durante esa semana.</p><h2>No todas se quedaron</h2><p>Más de la mitad de las cuentas están hoy abandonadas, es decir, llevan más de tres meses sin publicar. Pero el abandono no se reparte por igual: afecta a una de cada cuatro cuentas anteriores a la oleada y a en torno a seis de cada diez seis de cada diez de las creadas en noviembre de 2024 y en los meses siguientes.</p><p>Casi nadie se fue enseguida. Solo una de cada diez cuentas abandonadas no llegó a publicar nunca o lo hizo solo el día de su alta, y la mitad aguantó varios meses antes de dejarlo. Con todo, algo más de un tercio dejó de publicar antes de cumplir tres meses.</p><p>La oleada de noviembre de 2024 se llevó sobre todo a las personas. De las que abrieron cuenta ese mes, dos de cada tres están hoy abandonadas; en las organizaciones, la mitad. Fuera de esa oleada ocurre lo contrario: las organizaciones se abandonan más (53 %) que las personas (37 %). Se diría que quien llegó por su cuenta y por su propio interés ha aguantado mejor que quien llegó con el empujón de la campaña.</p><h2>Cómo leerlo</h2><p>Son las cuentas que hemos localizado, no todas las que existen, y siguen añadiéndose. «Abandonada» significa solo que no ha publicado en los últimos tres meses: no sabemos si la persona o la organización dejó Bluesky, se pasó a otra cuenta o la usa solo para leer. Y como las cuentas activas pueden abandonarse mañana, los porcentajes de abandono solo pueden subir con el tiempo.</p></div>
+<p class="est-dato"><strong>635</strong> cuentas con fecha de creación conocida; <strong>373</strong> (58 %) están abandonadas. La mitad de las abandonadas vivió 5 meses o menos.</p><section class="f-sec"><h2>Cuentas creadas por mes</h2><div class="leyenda"><span><i style="background:var(--activo)"></i>Siguen activas</span><span><i style="background:var(--repost)"></i>Abandonadas</span></div><svg class="grafica" viewBox="0 0 560 190" role="img" aria-label="Cuentas creadas por mes, de ago 2023 a dic 2026"><line class="eje" x1="40" y1="162.0" x2="552" y2="162.0"/><text x="35" y="165.5" text-anchor="end">0</text><line class="eje" x1="40" y1="87.0" x2="552" y2="87.0"/><text x="35" y="90.5" text-anchor="end">300</text><line class="eje" x1="40" y1="12.0" x2="552" y2="12.0"/><text x="35" y="15.5" text-anchor="end">600</text><rect class="barra" x="41.7" y="161.2" width="9.0" height="1.0"><title>ago 2023: 4 cuentas creadas, 1 abandonada</title></rect><rect class="barra-repost" x="41.7" y="161.0" width="9.0" height="1.0"><title>ago 2023: 4 cuentas creadas, 1 abandonada</title></rect><text x="41.7" y="182" text-anchor="start">2023</text><rect class="barra" x="54.2" y="161.5" width="9.0" height="1.0"><title>sep 2023: 2 cuentas creadas, 0 abandonadas</title></rect><rect class="barra" x="66.7" y="159.2" width="9.0" height="2.8"><title>oct 2023: 15 cuentas creadas, 4 abandonadas</title></rect><rect class="barra-repost" x="66.7" y="158.2" width="9.0" height="1.0"><title>oct 2023: 15 cuentas creadas, 4 abandonadas</title></rect><rect class="barra" x="79.2" y="161.0" width="9.0" height="1.0"><title>nov 2023: 6 cuentas creadas, 2 abandonadas</title></rect><rect class="barra-repost" x="79.2" y="160.5" width="9.0" height="1.0"><title>nov 2023: 6 cuentas creadas, 2 abandonadas</title></rect><rect class="barra" x="91.7" y="161.2" width="9.0" height="1.0"><title>dic 2023: 6 cuentas creadas, 3 abandonadas</title></rect><rect class="barra-repost" x="91.7" y="160.5" width="9.0" height="1.0"><title>dic 2023: 6 cuentas creadas, 3 abandonadas</title></rect><rect class="barra-repost" x="104.2" y="161.8" width="9.0" height="1.0"><title>ene 2024: 1 cuenta creada, 1 abandonada</title></rect><text x="104.2" y="182" text-anchor="start">2024</text><rect class="barra" x="116.7" y="161.8" width="9.0" height="1.0"><title>feb 2024: 3 cuentas creadas, 2 abandonadas</title></rect><rect class="barra-repost" x="116.7" y="161.2" width="9.0" height="1.0"><title>feb 2024: 3 cuentas creadas, 2 abandonadas</title></rect><rect class="barra-cero" x="129.2" y="160.5" width="9.0" height="1.5"><title>mar 2024: 0 cuentas creadas</title></rect><rect class="barra-cero" x="141.7" y="160.5" width="9.0" height="1.5"><title>abr 2024: 0 cuentas creadas</title></rect><rect class="barra-cero" x="154.1" y="160.5" width="9.0" height="1.5"><title>may 2024: 0 cuentas creadas</title></rect><rect class="barra-cero" x="166.6" y="160.5" width="9.0" height="1.5"><title>jun 2024: 0 cuentas creadas</title></rect><rect class="barra-cero" x="179.1" y="160.5" width="9.0" height="1.5"><title>jul 2024: 0 cuentas creadas</title></rect><rect class="barra" x="191.6" y="156.8" width="9.0" height="5.2"><title>ago 2024: 29 cuentas creadas, 8 abandonadas</title></rect><rect class="barra-repost" x="191.6" y="154.8" width="9.0" height="1.2"><title>ago 2024: 29 cuentas creadas, 8 abandonadas</title></rect><rect class="barra" x="204.1" y="156.0" width="9.0" height="6.0"><title>sep 2024: 43 cuentas creadas, 19 abandonadas</title></rect><rect class="barra-repost" x="204.1" y="151.2" width="9.0" height="4.0"><title>sep 2024: 43 cuentas creadas, 19 abandonadas</title></rect><rect class="barra" x="216.6" y="160.8" width="9.0" height="1.2"><title>oct 2024: 7 cuentas creadas, 2 abandonadas</title></rect><rect class="barra-repost" x="216.6" y="160.2" width="9.0" height="1.0"><title>oct 2024: 7 cuentas creadas, 2 abandonadas</title></rect><rect class="barra" x="229.1" y="124.5" width="9.0" height="37.5"><title>nov 2024: 425 cuentas creadas, 275 abandonadas</title></rect><rect class="barra-repost" x="229.1" y="55.7" width="9.0" height="68.0"><title>nov 2024: 425 cuentas creadas, 275 abandonadas</title></rect><rect class="barra" x="241.6" y="159.8" width="9.0" height="2.2"><title>dic 2024: 25 cuentas creadas, 16 abandonadas</title></rect><rect class="barra-repost" x="241.6" y="155.8" width="9.0" height="3.2"><title>dic 2024: 25 cuentas creadas, 16 abandonadas</title></rect><rect class="barra" x="254.0" y="159.5" width="9.0" height="2.5"><title>ene 2025: 29 cuentas creadas, 19 abandonadas</title></rect><rect class="barra-repost" x="254.0" y="154.8" width="9.0" height="4.0"><title>ene 2025: 29 cuentas creadas, 19 abandonadas</title></rect><text x="254.0" y="182" text-anchor="start">2025</text><rect class="barra" x="266.5" y="161.0" width="9.0" height="1.0"><title>feb 2025: 9 cuentas creadas, 5 abandonadas</title></rect><rect class="barra-repost" x="266.5" y="159.8" width="9.0" height="1.0"><title>feb 2025: 9 cuentas creadas, 5 abandonadas</title></rect><rect class="barra" x="279.0" y="161.0" width="9.0" height="1.0"><title>mar 2025: 5 cuentas creadas, 1 abandonada</title></rect><rect class="barra-repost" x="279.0" y="160.8" width="9.0" height="1.0"><title>mar 2025: 5 cuentas creadas, 1 abandonada</title></rect><rect class="barra" x="291.5" y="161.8" width="9.0" height="1.0"><title>abr 2025: 3 cuentas creadas, 2 abandonadas</title></rect><rect class="barra-repost" x="291.5" y="161.2" width="9.0" height="1.0"><title>abr 2025: 3 cuentas creadas, 2 abandonadas</title></rect><rect class="barra-repost" x="304.0" y="161.5" width="9.0" height="1.0"><title>may 2025: 2 cuentas creadas, 2 abandonadas</title></rect><rect class="barra-cero" x="316.5" y="160.5" width="9.0" height="1.5"><title>jun 2025: 0 cuentas creadas</title></rect><rect class="barra-cero" x="329.0" y="160.5" width="9.0" height="1.5"><title>jul 2025: 0 cuentas creadas</title></rect><rect class="barra-cero" x="341.5" y="160.5" width="9.0" height="1.5"><title>ago 2025: 0 cuentas creadas</title></rect><rect class="barra-repost" x="353.9" y="161.5" width="9.0" height="1.0"><title>sep 2025: 2 cuentas creadas, 2 abandonadas</title></rect><rect class="barra" x="366.4" y="161.8" width="9.0" height="1.0"><title>oct 2025: 3 cuentas creadas, 2 abandonadas</title></rect><rect class="barra-repost" x="366.4" y="161.2" width="9.0" height="1.0"><title>oct 2025: 3 cuentas creadas, 2 abandonadas</title></rect><rect class="barra-cero" x="378.9" y="160.5" width="9.0" height="1.5"><title>nov 2025: 0 cuentas creadas</title></rect><rect class="barra-repost" x="391.4" y="161.5" width="9.0" height="1.0"><title>dic 2025: 2 cuentas creadas, 2 abandonadas</title></rect><rect class="barra-repost" x="403.9" y="161.5" width="9.0" height="1.0"><title>ene 2026: 2 cuentas creadas, 2 abandonadas</title></rect><text x="403.9" y="182" text-anchor="start">2026</text><rect class="barra" x="416.4" y="161.2" width="9.0" height="1.0"><title>feb 2026: 5 cuentas creadas, 2 abandonadas</title></rect><rect class="barra-repost" x="416.4" y="160.8" width="9.0" height="1.0"><title>feb 2026: 5 cuentas creadas, 2 abandonadas</title></rect><rect class="barra" x="428.9" y="161.8" width="9.0" height="1.0"><title>mar 2026: 1 cuenta creada, 0 abandonadas</title></rect><rect class="barra-repost" x="441.4" y="161.8" width="9.0" height="1.0"><title>abr 2026: 1 cuenta creada, 1 abandonada</title></rect><rect class="barra" x="453.8" y="161.8" width="9.0" height="1.0"><title>may 2026: 1 cuenta creada, 0 abandonadas</title></rect><rect class="barra" x="466.3" y="161.8" width="9.0" height="1.0"><title>jun 2026: 1 cuenta creada, 0 abandonadas</title></rect><rect class="barra" x="478.8" y="161.8" width="9.0" height="1.0"><title>jul 2026: 1 cuenta creada, 0 abandonadas</title></rect><rect class="barra-cero" x="491.3" y="160.5" width="9.0" height="1.5"><title>ago 2026: 0 cuentas creadas</title></rect><rect class="barra-cero" x="503.8" y="160.5" width="9.0" height="1.5"><title>sep 2026: 0 cuentas creadas</title></rect><rect class="barra" x="516.3" y="161.8" width="9.0" height="1.0"><title>oct 2026: 1 cuenta creada, 0 abandonadas</title></rect><rect class="barra-cero" x="528.8" y="160.5" width="9.0" height="1.5"><title>nov 2026: 0 cuentas creadas</title></rect><rect class="barra" x="541.3" y="161.8" width="9.0" height="1.0"><title>dic 2026: 1 cuenta creada, 0 abandonadas</title></rect></svg></section><section class="f-sec"><h2>Por año</h2><div class="est-tabla"><table><thead><tr><th>Año</th><th>Cuentas creadas</th><th>% de las que tienen fecha</th></tr></thead><tbody><tr><td>2023</td><td>33</td><td>5 %</td></tr><tr><td>2024</td><td>533</td><td>84 %</td></tr><tr><td>2025</td><td>55</td><td>9 %</td></tr><tr><td>2026</td><td>14</td><td>2 %</td></tr></tbody></table></div></section><section class="f-sec"><h2>Los meses con más altas</h2><div class="est-tabla"><table><thead><tr><th>Mes</th><th>Cuentas creadas</th></tr></thead><tbody><tr><td>nov 2024</td><td>425</td></tr><tr><td>sep 2024</td><td>43</td></tr><tr><td>ago 2024</td><td>29</td></tr><tr><td>ene 2025</td><td>29</td></tr><tr><td>dic 2024</td><td>25</td></tr><tr><td>oct 2023</td><td>15</td></tr></tbody></table></div></section><section class="f-sec"><h2>Cuántas siguen activas según cuándo llegaron</h2><div class="est-tabla"><table><thead><tr><th>Se crearon</th><th>Cuentas</th><th>Siguen activas</th><th>Abandonadas</th><th>% abandonadas</th><th>Vida mediana de las abandonadas</th></tr></thead><tbody><tr><td>Antes de agosto de 2024</td><td>37</td><td>24</td><td>13</td><td>35 %</td><td>24 meses</td></tr><tr><td>De agosto a octubre de 2024</td><td>79</td><td>50</td><td>29</td><td>36 %</td><td>10 meses</td></tr><tr><td>Noviembre de 2024</td><td>425</td><td>150</td><td>275</td><td>64 %</td><td>5 meses</td></tr><tr><td>De diciembre de 2024 a marzo de 2025</td><td>68</td><td>27</td><td>41</td><td>60 %</td><td>5 meses</td></tr><tr><td>Desde abril de 2025</td><td>26</td><td>11</td><td>15</td><td>57 %</td><td>59 días</td></tr></tbody></table></div></section><section class="f-sec"><h2>Personas y organizaciones</h2><div class="est-tabla"><table><thead><tr><th>Tipo de cuenta</th><th>Cuentas</th><th>Siguen activas</th><th>Abandonadas</th><th>% abandonadas</th><th>Vida mediana de las abandonadas</th></tr></thead><tbody><tr><td>Personas</td><td>371</td><td>142</td><td>229</td><td>61 %</td><td>5 meses</td></tr><tr><td>Organizaciones</td><td>264</td><td>120</td><td>144</td><td>54 %</td><td>6 meses</td></tr><tr><td>Personas, creadas en noviembre de 2024</td><td>257</td><td>75</td><td>182</td><td>70 %</td><td>4 meses</td></tr><tr><td>Organizaciones, creadas en noviembre de 2024</td><td>168</td><td>75</td><td>93</td><td>55 %</td><td>6 meses</td></tr></tbody></table></div></section><section class="f-sec"><h2>Cuánto vivieron las cuentas abandonadas</h2><p class="nota">De las 373 cuentas abandonadas, 27 no llegaron a publicar nunca.</p><div class="est-tabla"><table><thead><tr><th>Vida de la cuenta</th><th>Cuentas</th><th>% de las abandonadas</th></tr></thead><tbody><tr><td>Un día (nunca publicaron, o solo el día de alta)</td><td>36</td><td>10 %</td></tr><tr><td>De 2 a 7 días</td><td>15</td><td>4 %</td></tr><tr><td>De 8 a 30 días</td><td>28</td><td>8 %</td></tr><tr><td>De uno a tres meses</td><td>52</td><td>14 %</td></tr><tr><td>De tres a seis meses</td><td>71</td><td>19 %</td></tr><tr><td>De seis meses a un año</td><td>83</td><td>22 %</td></tr><tr><td>Más de un año</td><td>88</td><td>24 %</td></tr></tbody></table></div></section><section class="f-sec"><h2>Primera publicación por mes</h2><svg class="grafica" viewBox="0 0 560 190" role="img" aria-label="Cuentas por mes de su primera publicación, de ago 2023 a dic 2026"><line class="eje" x1="40" y1="162.0" x2="552" y2="162.0"/><text x="35" y="165.5" text-anchor="end">0</text><line class="eje" x1="40" y1="87.0" x2="552" y2="87.0"/><text x="35" y="90.5" text-anchor="end">200</text><line class="eje" x1="40" y1="12.0" x2="552" y2="12.0"/><text x="35" y="15.5" text-anchor="end">400</text><rect class="barra" x="41.7" y="161.2" width="9.0" height="1.0"><title>ago 2023: 2 cuentas publicaron por primera vez</title></rect><text x="41.7" y="182" text-anchor="start">2023</text><rect class="barra" x="54.2" y="161.2" width="9.0" height="1.0"><title>sep 2023: 2 cuentas publicaron por primera vez</title></rect><rect class="barra" x="66.7" y="157.5" width="9.0" height="4.5"><title>oct 2023: 12 cuentas publicaron por primera vez</title></rect><rect class="barra" x="79.2" y="161.2" width="9.0" height="1.0"><title>nov 2023: 2 cuentas publicaron por primera vez</title></rect><rect class="barra" x="91.7" y="160.1" width="9.0" height="1.9"><title>dic 2023: 5 cuentas publicaron por primera vez</title></rect><rect class="barra" x="104.2" y="161.6" width="9.0" height="1.0"><title>ene 2024: 1 cuenta publicó por primera vez</title></rect><text x="104.2" y="182" text-anchor="start">2024</text><rect class="barra" x="116.7" y="160.9" width="9.0" height="1.1"><title>feb 2024: 3 cuentas publicaron por primera vez</title></rect><rect class="barra-cero" x="129.2" y="160.5" width="9.0" height="1.5"><title>mar 2024: 0 cuentas publicaron por primera vez</title></rect><rect class="barra-cero" x="141.7" y="160.5" width="9.0" height="1.5"><title>abr 2024: 0 cuentas publicaron por primera vez</title></rect><rect class="barra-cero" x="154.1" y="160.5" width="9.0" height="1.5"><title>may 2024: 0 cuentas publicaron por primera vez</title></rect><rect class="barra-cero" x="166.6" y="160.5" width="9.0" height="1.5"><title>jun 2024: 0 cuentas publicaron por primera vez</title></rect><rect class="barra-cero" x="179.1" y="160.5" width="9.0" height="1.5"><title>jul 2024: 0 cuentas publicaron por primera vez</title></rect><rect class="barra" x="191.6" y="155.2" width="9.0" height="6.8"><title>ago 2024: 18 cuentas publicaron por primera vez</title></rect><rect class="barra" x="204.1" y="151.1" width="9.0" height="10.9"><title>sep 2024: 29 cuentas publicaron por primera vez</title></rect><rect class="barra" x="216.6" y="157.9" width="9.0" height="4.1"><title>oct 2024: 11 cuentas publicaron por primera vez</title></rect><rect class="barra" x="229.1" y="22.9" width="9.0" height="139.1"><title>nov 2024: 371 cuentas publicaron por primera vez</title></rect><rect class="barra" x="241.6" y="148.5" width="9.0" height="13.5"><title>dic 2024: 36 cuentas publicaron por primera vez</title></rect><rect class="barra" x="254.0" y="145.1" width="9.0" height="16.9"><title>ene 2025: 45 cuentas publicaron por primera vez</title></rect><text x="254.0" y="182" text-anchor="start">2025</text><rect class="barra" x="266.5" y="156.0" width="9.0" height="6.0"><title>feb 2025: 16 cuentas publicaron por primera vez</title></rect><rect class="barra" x="279.0" y="159.8" width="9.0" height="2.2"><title>mar 2025: 6 cuentas publicaron por primera vez</title></rect><rect class="barra" x="291.5" y="160.9" width="9.0" height="1.1"><title>abr 2025: 3 cuentas publicaron por primera vez</title></rect><rect class="barra-cero" x="304.0" y="160.5" width="9.0" height="1.5"><title>may 2025: 0 cuentas publicaron por primera vez</title></rect><rect class="barra" x="316.5" y="161.2" width="9.0" height="1.0"><title>jun 2025: 2 cuentas publicaron por primera vez</title></rect><rect class="barra" x="329.0" y="161.6" width="9.0" height="1.0"><title>jul 2025: 1 cuenta publicó por primera vez</title></rect><rect class="barra-cero" x="341.5" y="160.5" width="9.0" height="1.5"><title>ago 2025: 0 cuentas publicaron por primera vez</title></rect><rect class="barra" x="353.9" y="160.5" width="9.0" height="1.5"><title>sep 2025: 4 cuentas publicaron por primera vez</title></rect><rect class="barra" x="366.4" y="161.6" width="9.0" height="1.0"><title>oct 2025: 1 cuenta publicó por primera vez</title></rect><rect class="barra" x="378.9" y="161.6" width="9.0" height="1.0"><title>nov 2025: 1 cuenta publicó por primera vez</title></rect><rect class="barra" x="391.4" y="161.6" width="9.0" height="1.0"><title>dic 2025: 1 cuenta publicó por primera vez</title></rect><rect class="barra" x="403.9" y="160.9" width="9.0" height="1.1"><title>ene 2026: 3 cuentas publicaron por primera vez</title></rect><text x="403.9" y="182" text-anchor="start">2026</text><rect class="barra" x="416.4" y="159.4" width="9.0" height="2.6"><title>feb 2026: 7 cuentas publicaron por primera vez</title></rect><rect class="barra" x="428.9" y="160.9" width="9.0" height="1.1"><title>mar 2026: 3 cuentas publicaron por primera vez</title></rect><rect class="barra" x="441.4" y="161.6" width="9.0" height="1.0"><title>abr 2026: 1 cuenta publicó por primera vez</title></rect><rect class="barra" x="453.8" y="161.6" width="9.0" height="1.0"><title>may 2026: 1 cuenta publicó por primera vez</title></rect><rect class="barra" x="466.3" y="161.6" width="9.0" height="1.0"><title>jun 2026: 1 cuenta publicó por primera vez</title></rect><rect class="barra" x="478.8" y="161.2" width="9.0" height="1.0"><title>jul 2026: 2 cuentas publicaron por primera vez</title></rect><rect class="barra-cero" x="491.3" y="160.5" width="9.0" height="1.5"><title>ago 2026: 0 cuentas publicaron por primera vez</title></rect><rect class="barra" x="503.8" y="161.6" width="9.0" height="1.0"><title>sep 2026: 1 cuenta publicó por primera vez</title></rect><rect class="barra" x="516.3" y="161.6" width="9.0" height="1.0"><title>oct 2026: 1 cuenta publicó por primera vez</title></rect><rect class="barra" x="528.8" y="161.6" width="9.0" height="1.0"><title>nov 2026: 1 cuenta publicó por primera vez</title></rect><rect class="barra" x="541.3" y="161.6" width="9.0" height="1.0"><title>dic 2026: 1 cuenta publicó por primera vez</title></rect></svg><p class="nota">Con primera publicación conocida: 594 cuentas. 79 % publicó en la primera semana tras crear la cuenta; la mediana es de 1 día.</p></section>
+<section class="metodo"><h2>Cómo leer estas cifras</h2><ul><li>Se cuentan todas las cuentas que tenemos en PolíticaBsky, también las que no se muestran en la web (por ejemplo, las de personas que dejaron de publicar); solo aparecen como cifras globales. Son las que hemos localizado, y cambian a medida que se añaden más: no es un censo de la política en Bluesky.</li><li>La fecha de creación es la de alta de la identidad en el registro público de Bluesky (plc.directory); cuando no la tenemos, se usa la que indica el perfil. Las 9 cuentas sin ninguna de las dos no entran en las cifras.</li><li>Una cuenta está abandonada si lleva más de 90 días sin publicar y se creó hace más de ese tiempo; las demás se cuentan como activas, incluidas las muy recientes aunque aún no hayan publicado.</li><li>La vida de una cuenta abandonada son los días entre su creación y su última publicación propia (posts, respuestas y citas; los reposts sin comentario no). Si nunca publicó, se cuenta como 1 día. Solo se mide la vida de las abandonadas: de las activas aún no se sabe cuánto durarán.</li><li>La primera publicación es la más antigua del repositorio de la cuenta, con la fecha que declara la propia publicación. Se descartan las anteriores al alta, que suelen ser publicaciones importadas de otra red.</li><li>Los meses se cuentan según la fecha en UTC.</li></ul></section>
+<footer><p>Síguelo en Bluesky: <a href="https://bsky.app/profile/politicabsky.es" target="_blank" rel="noopener noreferrer">@politicabsky.es</a>.</p><p>¿Falta alguna cuenta? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7kjlkKp-ddCb-5c09YNNdHUCb6vaeEcky5lI6M1umldRXFg/viewform" target="_blank" rel="noopener">Propónla aquí</a>.</p><p>Las cifras y la selección de cuentas se pueden reutilizar citando la fuente (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="license noopener">CC BY 4.0</a>); los textos de las publicaciones son de sus autores.</p><p>Versión 0.42.0 (12 de diciembre de 2026).</p></footer>
+</main>
+</body>
+</html>

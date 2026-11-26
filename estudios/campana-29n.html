@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La campaña del 29-N en Bluesky · PolíticaBsky</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🔍%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PolíticaBsky">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="La campaña del 29-N en Bluesky · PolíticaBsky">
+<meta property="og:description" content="Cuánto publicaron las cuentas políticas en la precampaña y la campaña, frente al mes anterior.">
+<meta property="og:url" content="https://politicabsky.es/estudios/campana-29n.html">
+<link rel="canonical" href="https://politicabsky.es/estudios/campana-29n.html">
+<meta property="og:image" content="https://politicabsky.es/og/portada.png">
+<meta property="og:image:alt" content="PolíticaBsky: las cuentas políticas españolas en Bluesky">
+<meta name="twitter:card" content="summary_large_image">
+
+<script data-goatcounter="https://politicabsky.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+:root{--fondo:#EDF1F4;--papel:#F8FAFB;--tinta:#16222E;--suave:#5B6B7A;--linea:#CFD8DF;--activo:#2563C9;
+--hueco:#DCE3E9;--ambar:#B7791F;--gris:#8A97A3;--foco:#2563C9;--repost:#D9822B;--likes:#00A383;--seg:#7A5AF8;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647}
+@media (prefers-color-scheme:dark){:root{--fondo:#0F1820;--papel:#16222E;--tinta:#E6EDF3;--suave:#9AA9B7;
+--linea:#2A3A49;--activo:#6EA2FF;--hueco:#22313F;--ambar:#E0A94A;--gris:#7F8D9A;--foco:#6EA2FF;--repost:#E8A04F;--likes:#2BC4A4;--seg:#A58BFF;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+.pagina{max-width:1240px;margin:0 auto;padding:40px 16px 56px}
+h1{font:600 clamp(2.2rem,6vw,3.4rem)/1.05 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--suave);margin:0 0 6px}
+.meta{color:var(--suave);font-size:.85rem;margin:0 0 28px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--linea);overflow-x:auto;scrollbar-width:none;margin:0 0 18px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:10px 16px;color:var(--suave);font-weight:500;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px;border-radius:6px 6px 0 0}
+.tabs a:hover{color:var(--tinta);background:var(--papel)}
+.tabs a[aria-current=page]{color:var(--tinta);font-weight:600;border-bottom-color:var(--activo)}
+.tabs a:focus-visible{outline:2px solid var(--foco);outline-offset:-2px}
+.beta{font:600 .8rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;vertical-align:middle;margin-left:8px;padding:4px 9px;border:1px solid var(--suave);border-radius:999px;color:var(--suave);white-space:nowrap}
+.f-posts{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+.reparto-cols .f-posts{grid-template-columns:1fr}
+.f-post{display:flex;flex-direction:column;gap:8px;margin:0;padding:12px 14px;background:var(--papel);border:1px solid var(--linea);border-radius:10px}
+.f-post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;color:var(--suave);font-size:.78rem;margin:0}
+.f-post-meta .ver{margin-left:auto}
+.f-post-meta .av{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.f-post-meta .cita{border:1px solid var(--linea);border-radius:999px;padding:0 7px}
+.f-post-texto{margin:0;font-size:.95rem;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.f-post-cifras{display:flex;flex-wrap:wrap;gap:4px 16px;margin:auto 0 0;padding-top:8px;border-top:1px solid var(--linea);font-size:.82rem;color:var(--suave)}
+.f-post-cifras .c{display:inline-flex;align-items:center;gap:5px}
+.f-post-cifras .c b{color:var(--tinta);font-weight:600}
+.f-post-cifras .m-l svg{color:var(--likes)}
+.f-post-cifras .m-r svg{color:var(--repost)}
+.f-post-cifras .m-p svg,.f-post-cifras .m-c svg,.f-post-cifras .m-g svg{color:var(--gris)}
+.f-post-cifras .prov{opacity:.7}
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.f-post a{color:var(--suave)}
+.f-post a:hover{color:var(--activo)}
+.f-post-meta .quien{color:var(--tinta);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.f-post-meta .quien:hover{text-decoration:underline}
+.f-sin{color:var(--suave);font-style:italic}
+.grafica{display:block;width:100%;max-width:560px;height:auto}
+.grafica .eje{stroke:var(--linea);stroke-width:1}
+.grafica .linea{fill:none;stroke:var(--activo);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.grafica .punto{fill:var(--activo)}
+.grafica .hit{fill:transparent}
+.grafica .barra{fill:var(--activo)}
+.grafica .barra-repost{fill:var(--repost)}
+.grafica .barra-prov{fill:var(--activo);fill-opacity:.4}
+.grafica .celda{fill:var(--activo)}
+.grafica .celda-cero{fill:var(--hueco)}
+.grafica .celda-r{fill:var(--repost)}
+.evol-controles{display:flex;flex-wrap:wrap;gap:0 24px}
+.evol-caja{position:relative}
+.evol-caja .grafica{max-width:none}
+.grafica .ev-l{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.grafica .ev-p{stroke:var(--papel);stroke-width:2}
+.grafica .ev-et{fill:var(--tinta);font-size:11px}
+.grafica .ev-cur{stroke:var(--gris);stroke-width:1}
+.grafica .ev-hit{fill:transparent;touch-action:pan-y}
+.evol-tip{position:absolute;top:6px;pointer-events:none;background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:6px 9px;font-size:.8rem;line-height:1.4;box-shadow:0 2px 8px rgba(0,0,0,.14);z-index:2;white-space:nowrap}
+.evol-tip b{display:block;margin-bottom:2px}
+.evol-tip div{display:flex;gap:8px;justify-content:space-between}
+.evol-tip i,.evol-leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;flex:none}
+.evol-leyenda{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 24px;font-size:.88rem}
+.evol-leyenda li{display:flex;align-items:center;gap:0}
+.evol-leyenda a{text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.evol-leyenda a:hover{text-decoration:underline}
+.evol-leyenda .n{font-variant-numeric:tabular-nums;margin-left:8px}
+.evol-leyenda .n small{color:var(--suave);margin-left:4px}
+.c1{--c:var(--s1)}.c2{--c:var(--s2)}.c3{--c:var(--s3)}.c4{--c:var(--s4)}.c5{--c:var(--s5)}.c6{--c:var(--s6)}.c7{--c:var(--s7)}.c8{--c:var(--s8)}
+.ev-l{stroke:var(--c)}.ev-p{fill:var(--c)}.evol-tip i,.evol-leyenda i{background:var(--c)}
+.f-post-cuenta{margin:0;font-weight:600}
+.f-post-cuenta a{color:inherit}
+.resumen-nav{display:flex;justify-content:space-between;gap:12px;margin:22px 0 4px}
+.hemeroteca{list-style:none;margin:16px 0;padding:0}
+.hemeroteca li{padding:11px 0;border-top:1px solid var(--linea)}
+.hemeroteca small{display:block;color:var(--suave)}
+.selector{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px 28px;max-width:780px}
+.f-grid h3{font:600 .95rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 2px}
+.f-grid .nota{margin:0 0 4px}
+.f-grid .grafica{max-width:none}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 8px;font-size:.85rem;color:var(--suave)}
+.leyenda i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.grafica .barra-cero{fill:var(--linea)}
+.grafica text{fill:var(--suave);font:10px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.rank .par a{display:inline;white-space:normal;overflow:visible}
+.reparto .nota-tabla{color:var(--suave);font-size:.85rem;margin:6px 0 0}
+.reparto-cols .ancho{grid-column:1/-1}
+.reparto{margin:34px 0 26px}
+.reparto[hidden]{display:none}
+.reparto summary{cursor:pointer;font:600 1.1rem/1.3 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 6px}
+.reparto .nota{color:var(--suave);font-size:.88rem;margin:0 0 14px;max-width:70ch}
+.reparto-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 40px;max-width:900px}
+.reparto h3{font:600 .95rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 8px}
+.rank{margin:0;padding:0;list-style:none}
+.rank li{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin:0 0 8px;font-size:.9rem}
+.rank li a{color:var(--tinta);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank li a:hover{text-decoration:underline}
+.rank .n{font-variant-numeric:tabular-nums}
+.rank .n small{color:var(--suave);font-size:.78rem;margin-left:4px}
+.rank .b{grid-column:1/-1;height:5px;margin-top:3px;border-radius:2px;background:var(--activo)}
+.rank-r .b{background:var(--repost)}
+.rank-l .b{background:var(--likes)}
+.rank-s .b{background:var(--seg)}
+.rank-i .b{background:var(--seg)}
+.rank .resto{color:var(--suave)}
+.rank .resto .b{background:var(--gris);opacity:.6}
+.rank .vacio{display:block;color:var(--suave);font-style:italic}
+.rank .pos{display:inline-block;min-width:1.7em;color:var(--suave);font-variant-numeric:tabular-nums}
+.frase{font:400 clamp(1.25rem,3vw,1.7rem)/1.35 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;max-width:46ch;margin:0 0 12px}
+.actualizado{color:var(--suave);font-size:.875rem;margin:0 0 32px}
+.tabla-caja{background:var(--papel);border:1px solid var(--linea);border-radius:6px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:860px;font-variant-numeric:tabular-nums}
+th,td{padding:12px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--linea)}
+tbody tr:last-child td{border-bottom:0}
+th{font-weight:600;font-size:.875rem;color:var(--suave);white-space:nowrap;background:var(--papel)}
+th small{display:block;font-weight:400;font-size:.75rem;opacity:.8}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+th button::after{content:"";border:4px solid transparent;border-top-color:currentColor;opacity:.35;margin-top:4px}
+th[aria-sort=ascending] button::after{border-top-color:transparent;border-bottom-color:currentColor;opacity:1;margin-top:-4px}
+th[aria-sort=descending] button::after{opacity:1}
+td.num,th.num{text-align:right;padding-left:6px;padding-right:8px}
+.nombre{font-weight:600}
+.cuenta{display:flex;align-items:center;gap:10px}
+.av{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--hueco)}
+.av-vacio{display:grid;place-items:center;color:var(--suave);font-weight:600}
+.nombre a{text-decoration:none}
+.nombre a:hover{text-decoration:underline}
+.handle{display:block;white-space:nowrap;color:var(--suave);font-size:.8125rem;font-weight:400}
+.etqs{display:block;max-width:13.5rem;margin-top:2px;font-size:.6875rem;font-weight:400;color:var(--suave);line-height:1.35}
+.etqs span{display:inline-block;white-space:nowrap;border:1px solid var(--linea);border-radius:999px;padding:0 6px;margin:0 3px 2px 0}
+.ext{display:inline-flex;vertical-align:middle;margin-left:6px;padding:2px;color:var(--suave);opacity:.8}
+.ext:hover,.ext:focus-visible{color:var(--activo);opacity:1}
+.var{display:block;color:var(--suave);font-size:.8125rem;white-space:nowrap}
+.tira{display:grid;grid-template-columns:repeat(30,1fr);gap:2px;width:96px;height:26px}
+.tira i{display:block;border-radius:1px;background:var(--hueco);align-self:end}
+.tira i[data-n]{background:var(--activo)}
+.ult{white-space:normal;min-width:7.5rem}
+th:not(.num){white-space:normal}
+.pto{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--gris)}
+.activa .pto{background:var(--activo)}
+.esporadica .pto{background:var(--ambar)}
+.inactiva .pto,.nunca .pto{background:transparent;border:2px solid var(--gris)}
+.sin{color:var(--suave)}
+.metodo{max-width:68ch;margin:40px 0 0}
+.metodo h2{font:600 1.35rem/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 12px}
+.metodo p,.metodo li{color:var(--suave);font-size:.9375rem}
+.metodo ul{padding-left:20px;margin:0}
+.metodo li{margin-bottom:6px}
+h1 a{text-decoration:none}
+h2.grupo{font:600 1.5rem/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 6px}
+.desc{color:var(--suave);margin:0 0 12px;max-width:60ch}
+footer{margin-top:32px;color:var(--suave);font-size:.8125rem}
+footer p{margin:0 0 6px}
+@media (max-width:640px){.pagina{padding-top:28px}th,td{padding:10px}}
+
+[hidden]{display:none!important}
+.filtros{margin:0 0 24px}
+ul.etiquetas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.9375rem;display:inline-flex;gap:8px;align-items:baseline;padding:5px 12px;border:1px solid var(--linea);border-radius:999px;background:var(--papel);color:var(--tinta);cursor:pointer}
+.chip:hover{border-color:var(--suave)}
+.chip.sel{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.chip.cambia{border-style:dashed;color:var(--suave)}
+.chip .n{font-size:.8125rem;opacity:.7;font-variant-numeric:tabular-nums}
+.chip .x{margin-left:-2px}
+.chip.mas-etq{border-style:dashed}
+ul.etiquetas li.gr{flex-basis:100%;display:flex;gap:10px;align-items:baseline;margin-top:6px;font-size:.875rem;color:var(--suave)}
+ul.etiquetas li.gr:first-child{margin-top:0}
+.gr-n{font-weight:600;color:var(--tinta)}
+.modo{display:inline-flex;gap:0;align-items:baseline}
+.modo-b{font:inherit;font-size:.8125rem;padding:1px 8px;border:1px solid var(--linea);background:var(--papel);color:var(--suave);cursor:pointer}
+.modo-b:first-of-type{border-radius:999px 0 0 999px;margin-left:6px}
+.modo-b:last-of-type{border-radius:0 999px 999px 0;border-left:0}
+.modo-b[aria-pressed="true"]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+li.nota-gr{flex-basis:100%;font-size:.8125rem;color:var(--suave)}
+.buscar-cuenta{margin:0 0 14px}
+.buscar-cuenta input{font:inherit;padding:9px 12px;border:1px solid var(--linea);border-radius:8px;background:var(--papel);color:var(--tinta);width:min(560px,100%)}
+.buscar-etq{margin-top:10px}
+.buscar-etq input{font:inherit;padding:6px 10px;border:1px solid var(--linea);border-radius:6px;background:var(--papel);color:var(--tinta);width:min(280px,100%)}
+.acciones{margin:10px 0 0;display:flex;gap:16px;flex-wrap:wrap}
+.acciones:empty{display:none}
+.acciones{align-items:center}
+.enlace{font:inherit;font-size:.875rem;background:none;border:0;padding:0;color:var(--suave);text-decoration:underline;cursor:pointer}
+.enlace:hover{color:var(--tinta)}
+.aviso{color:var(--suave);font-size:.9375rem}
+.mapa-caja[hidden]{display:none}
+.mapa-caja{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+@media (max-width:720px){.mapa-caja{grid-template-columns:1fr}}
+#gMapa svg{width:100%;height:auto;display:block;max-width:640px}
+#gMapa a{cursor:pointer}
+#gMapa path{fill:var(--activo);stroke:var(--papel);stroke-width:.8;stroke-linejoin:round;fill-rule:evenodd}
+#gMapa .cero path{fill:var(--hueco)}
+#gMapa a:hover path,#gMapa a:focus-visible path{stroke:var(--tinta);stroke-width:1.6}
+#gMapa a:focus-visible{outline:none}
+#gMapa .sel path{stroke:var(--tinta);stroke-width:2.2}
+#gMapa .marco{fill:none;stroke:var(--linea);stroke-width:1}
+#gMapa circle{fill:var(--activo);stroke:var(--papel);stroke-width:.8}
+#gMapa .cero circle{fill:var(--hueco)}
+#gMapa .isla line{stroke:var(--suave);stroke-width:.8}
+#gMapa a:hover circle,#gMapa a:focus-visible circle{stroke:var(--tinta);stroke-width:1.6}
+#gMapa .sel circle{stroke:var(--tinta);stroke-width:2.2}
+td.vacio{text-align:center;color:var(--suave);padding:28px 10px}
+.pie-tabla{margin:12px 0 0;color:var(--suave);font-size:.875rem;display:flex;gap:14px;align-items:center;min-height:1.5em}
+
+.seg-lista{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.4rem}.seg-lista li{font-size:.93rem}
+.marca{margin:0 0 18px;font-size:1.15rem;font-weight:700}
+.marca a{color:inherit;text-decoration:none}
+.marca .beta{font-size:.75rem;font-weight:600}
+.volver{display:inline-block;margin:0 0 22px;color:var(--suave);text-decoration:none;font-size:.9rem}
+.volver:hover{color:var(--tinta);text-decoration:underline}
+.f-cab{display:flex;gap:18px;align-items:center;margin:0 0 14px}
+.f-cab .av{width:72px;height:72px;font-size:1.8rem;flex:none}
+.f-cab h1{font-size:clamp(1.7rem,5vw,2.4rem);margin:0;overflow-wrap:anywhere}
+.f-enlaces{margin:4px 0 0;color:var(--suave);font-size:.9rem;overflow-wrap:anywhere}
+.f-enlaces a{color:var(--suave)}
+.f-enlaces a:hover{color:var(--activo)}
+.f-bio{max-width:62ch;margin:0 0 14px;white-space:pre-line;overflow-wrap:anywhere}
+.f-sin{color:var(--suave);font-style:italic}
+.f-etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px;padding:0;list-style:none}
+.f-etiquetas a{display:inline-block;padding:3px 11px;border:1px solid var(--linea);border-radius:999px;background:var(--papel);text-decoration:none;font-size:.85rem}
+.f-etiquetas a:hover{border-color:var(--activo);color:var(--activo)}
+.f-resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px;margin:0 0 34px;padding:16px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.f-resumen dt{color:var(--suave);font-size:.8rem;margin:0 0 2px}
+.f-resumen dd{margin:0;font-size:1.05rem;font-weight:600}
+.f-resumen dd small{display:block;font-weight:400;color:var(--suave);font-size:.78rem}
+.medallas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px 22px}
+.medalla{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+a.medalla:hover .med-t b{text-decoration:underline}
+a.medalla:focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:8px}
+.med-n{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--activo);color:var(--activo);font:700 1.2rem/1 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;font-variant-numeric:tabular-nums}
+.med-n.uno{background:var(--activo);color:var(--fondo)}
+.med-n.total{border-color:#b7791f;color:#b7791f}
+.med-n.uno.total{background:#b7791f;color:#fff}
+.med-t{display:block;line-height:1.3}
+.med-t b{display:block;font-weight:600;font-size:.95rem}
+.med-t small{color:var(--suave);font-size:.8rem}
+.f-sec{margin:0 0 34px}
+.f-red h3 .n{color:var(--suave);font-weight:400;font-size:.85rem;margin-left:4px}
+.f-mas{margin:8px 0 0}
+.f-mas summary{cursor:pointer;color:var(--suave);font-size:.85rem}
+.f-cambios{list-style:none;margin:6px 0 0;padding:0;font-size:.9rem}
+.f-cambios li{margin:0 0 4px}
+.f-cambios .fecha{color:var(--suave);font-variant-numeric:tabular-nums;margin-right:6px}
+.aviso-previa{margin:0 0 16px;padding:8px 12px;border-left:3px solid var(--repost);background:var(--papel);font-size:.88rem}
+.f-sec h2{font:600 1.25rem/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 4px}
+.f-sec .nota{color:var(--suave);font-size:.85rem;margin:0 0 10px}
+.f-red{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px 36px;max-width:780px}
+.f-red h3{font:600 .95rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 8px}
+.f-red ol{margin:0;padding:0;list-style:none}
+.f-red li{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin:0 0 9px;font-size:.92rem}
+.f-red li a{overflow-wrap:anywhere}
+.f-red .n{font-variant-numeric:tabular-nums;color:var(--suave)}
+.f-red .barra-h{grid-column:1/-1;height:4px;margin-top:3px;border-radius:2px;background:var(--activo);opacity:.55}
+.cambios{display:flex;flex-wrap:wrap;gap:4px 22px;margin:8px 0 0;color:var(--suave);font-size:.88rem}
+.cambios b{color:var(--tinta);font-weight:600}
+.f-estado{display:inline-flex;align-items:center}
+
+.est-texto{max-width:68ch;margin:26px 0 8px}
+.est-texto p{font-size:1.02rem;line-height:1.6;margin:0 0 14px}
+.est-texto h2{font:600 1.3rem/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:26px 0 10px}
+.est-actualizado{color:var(--suave);font-size:.85rem;margin:0 0 6px}
+.est-dato{font-size:1rem;margin:22px 0 26px}
+.est-borrador{background:#FFF4D6;border:1px solid #E0A94A;border-radius:8px;padding:10px 14px;margin:0 0 18px;font-size:.9rem}
+.est-tabla{overflow-x:auto}
+.est-tabla table{border-collapse:collapse;font-size:.92rem;width:auto;min-width:260px;max-width:100%}
+.est-tabla th,.est-tabla td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid var(--linea)}
+.est-tabla th{color:var(--suave);font-weight:500;font-size:.8rem}
+.grafica .barra-base{fill:var(--gris);fill-opacity:.6}
+.est-lista{list-style:none;padding:0;margin:24px 0 0;max-width:68ch}
+.est-lista li{padding:14px 0;border-bottom:1px solid var(--linea)}
+.est-lista a{font-weight:600;font-size:1.05rem}
+.est-lista p{margin:2px 0 0;color:var(--suave);font-size:.9rem}
+</style>
+</head>
+<body>
+<main class="pagina">
+<p class="marca"><a href="../index.html">🔍 PolíticaBsky</a> <span class="beta">beta pública</span></p>
+<nav class="tabs" aria-label="Secciones"><a href="../index.html">Cuentas</a><a href="../resumen/">Resumen semanal</a><a href="../estudios/" aria-current="page">Estudios</a><a href="../listas.html">Listas de Bluesky</a><a href="../como-se-mide.html">Cómo se mide</a></nav>
+<a class="volver" href="./">← Todos los estudios</a>
+<h1>La campaña del 29-N en Bluesky</h1>
+<p class="sub">Cuánto publicaron las cuentas políticas en la precampaña y la campaña, frente al mes anterior.</p>
+<p class="est-actualizado">Las cifras se actualizan solas con cada ciclo de datos. Última actualización: 12 dic 2026, 20:06 (hora de Madrid).</p>
+<div class="est-texto"><h2>Lo que se ve</h2><p>La actividad empezó a subir antes de la campaña oficial. Salvo unos días de muy poca actividad a finales de octubre, que los datos no permiten explicar, a comienzos de noviembre las cuentas ya publicaban claramente más que en el mes anterior. En campaña el ritmo fue todavía mayor, tanto entre semana como en fin de semana, y los días de más actividad se concentran en la última semana.</p><p>No se trata solo de que hubiera más cuentas publicando: las cuentas que publican lo hicieron con más frecuencia durante la campaña que antes de ella.</p><h2>Reflexión y votación</h2><p>La jornada de reflexión es el día de menos actividad de todo el periodo electoral, claramente por debajo de un sábado normal. El día de la votación la actividad se parece a la de un domingo habitual del mes anterior, y es bastante menor que la de los domingos de campaña.</p><h2>Después de las elecciones</h2><p>La semana posterior baja por debajo del nivel del mes de referencia. Esa semana incluye el puente de la Constitución, así que es pronto para saber si el descenso es duradero.</p><h2>Seguidores</h2><p>En las cuentas con historial, los seguidores crecieron a un ritmo estable en todo el periodo: la campaña no lo aceleró, y tras las elecciones tampoco cayó de forma apreciable.</p><h2>Límites</h2><p>Hablamos de las cuentas políticas que hemos localizado y que se muestran en la web, no de toda la conversación política en Bluesky. El mes anterior se toma como referencia de actividad habitual, pero cualquier otro acontecimiento de esas semanas también influye. Los datos de seguidores solo cubren a las cuentas que ya seguíamos al inicio del periodo.</p></div>
+<p class="est-dato">Las cuentas publicaron una media de <strong>249</strong> publicaciones al día en el mes anterior, <strong>272</strong> en la precampaña (+9 %) y <strong>383</strong> en la campaña (+54 %).</p><section class="f-sec"><h2>Publicaciones por día</h2><div class="leyenda"><span><i style="background:var(--gris);opacity:.6"></i>Mes anterior y después</span><span><i style="background:var(--activo);opacity:.4"></i>Precampaña</span><span><i style="background:var(--activo)"></i>Campaña</span><span><i style="background:var(--repost)"></i>Reflexión y votación</span></div><svg class="grafica" viewBox="0 0 560 190" role="img" aria-label="Publicaciones propias por día, de 29 sep a 11 dic"><line class="eje" x1="40" y1="162.0" x2="552" y2="162.0"/><text x="35" y="165.5" text-anchor="end">0</text><line class="eje" x1="40" y1="87.0" x2="552" y2="87.0"/><text x="35" y="90.5" text-anchor="end">300</text><line class="eje" x1="40" y1="12.0" x2="552" y2="12.0"/><text x="35" y="15.5" text-anchor="end">600</text><rect class="barra-base" x="41.0" y="67.2" width="5.0" height="94.8"><title>29 sep: 379 publicaciones</title></rect><rect class="barra-base" x="47.9" y="95.5" width="5.0" height="66.5"><title>30 sep: 266 publicaciones</title></rect><rect class="barra-base" x="54.8" y="80.5" width="5.0" height="81.5"><title>1 oct: 326 publicaciones</title></rect><rect class="barra-base" x="61.7" y="93.3" width="5.0" height="68.7"><title>2 oct: 275 publicaciones</title></rect><rect class="barra-base" x="68.6" y="115.0" width="5.0" height="47.0"><title>3 oct: 188 publicaciones</title></rect><rect class="barra-base" x="75.6" y="121.8" width="5.0" height="40.2"><title>4 oct: 161 publicaciones</title></rect><rect class="barra-base" x="82.5" y="91.0" width="5.0" height="71.0"><title>5 oct: 284 publicaciones</title></rect><rect class="barra-base" x="89.4" y="97.2" width="5.0" height="64.8"><title>6 oct: 259 publicaciones</title></rect><rect class="barra-base" x="96.3" y="82.0" width="5.0" height="80.0"><title>7 oct: 320 publicaciones</title></rect><rect class="barra-base" x="103.2" y="88.0" width="5.0" height="74.0"><title>8 oct: 296 publicaciones</title></rect><rect class="barra-base" x="110.2" y="110.0" width="5.0" height="52.0"><title>9 oct: 208 publicaciones</title></rect><rect class="barra-base" x="117.1" y="117.5" width="5.0" height="44.5"><title>10 oct: 178 publicaciones</title></rect><rect class="barra-base" x="124.0" y="105.5" width="5.0" height="56.5"><title>11 oct: 226 publicaciones</title></rect><rect class="barra-base" x="130.9" y="116.7" width="5.0" height="45.3"><title>12 oct: 181 publicaciones</title></rect><rect class="barra-base" x="137.8" y="103.3" width="5.0" height="58.7"><title>13 oct: 235 publicaciones</title></rect><rect class="barra-base" x="144.8" y="91.5" width="5.0" height="70.5"><title>14 oct: 282 publicaciones</title></rect><rect class="barra-base" x="151.7" y="97.0" width="5.0" height="65.0"><title>15 oct: 260 publicaciones</title></rect><rect class="barra-base" x="158.6" y="93.7" width="5.0" height="68.3"><title>16 oct: 273 publicaciones</title></rect><rect class="barra-base" x="165.5" y="110.8" width="5.0" height="51.2"><title>17 oct: 205 publicaciones</title></rect><rect class="barra-base" x="172.4" y="126.8" width="5.0" height="35.2"><title>18 oct: 141 publicaciones</title></rect><rect class="barra-base" x="179.3" y="101.8" width="5.0" height="60.2"><title>19 oct: 241 publicaciones</title></rect><rect class="barra-base" x="186.3" y="103.0" width="5.0" height="59.0"><title>20 oct: 236 publicaciones</title></rect><rect class="barra-base" x="193.2" y="101.8" width="5.0" height="60.2"><title>21 oct: 241 publicaciones</title></rect><rect class="barra-base" x="200.1" y="91.2" width="5.0" height="70.8"><title>22 oct: 283 publicaciones</title></rect><rect class="barra-base" x="207.0" y="87.5" width="5.0" height="74.5"><title>23 oct: 298 publicaciones</title></rect><rect class="barra-base" x="213.9" y="110.5" width="5.0" height="51.5"><title>24 oct: 206 publicaciones</title></rect><rect class="barra-base" x="220.9" y="124.0" width="5.0" height="38.0"><title>25 oct: 152 publicaciones</title></rect><rect class="barra-base" x="227.8" y="70.5" width="5.0" height="91.5"><title>26 oct: 366 publicaciones</title></rect><rect class="barra-base" x="234.7" y="89.0" width="5.0" height="73.0"><title>27 oct: 292 publicaciones</title></rect><rect class="barra-base" x="241.6" y="108.0" width="5.0" height="54.0"><title>28 oct: 216 publicaciones</title></rect><rect class="barra-prov" x="248.5" y="126.5" width="5.0" height="35.5"><title>29 oct: 142 publicaciones</title></rect><rect class="barra-prov" x="255.5" y="125.5" width="5.0" height="36.5"><title>30 oct: 146 publicaciones</title></rect><rect class="barra-prov" x="262.4" y="130.8" width="5.0" height="31.2"><title>31 oct: 125 publicaciones</title></rect><rect class="barra-prov" x="269.3" y="126.5" width="5.0" height="35.5"><title>1 nov: 142 publicaciones</title></rect><rect class="barra-prov" x="276.2" y="109.0" width="5.0" height="53.0"><title>2 nov: 212 publicaciones</title></rect><rect class="barra-prov" x="283.1" y="82.5" width="5.0" height="79.5"><title>3 nov: 318 publicaciones</title></rect><rect class="barra-prov" x="290.0" y="74.2" width="5.0" height="87.8"><title>4 nov: 351 publicaciones</title></rect><rect class="barra-prov" x="297.0" y="83.0" width="5.0" height="79.0"><title>5 nov: 316 publicaciones</title></rect><rect class="barra-prov" x="303.9" y="80.5" width="5.0" height="81.5"><title>6 nov: 326 publicaciones</title></rect><rect class="barra-prov" x="310.8" y="106.0" width="5.0" height="56.0"><title>7 nov: 224 publicaciones</title></rect><rect class="barra-prov" x="317.7" y="92.0" width="5.0" height="70.0"><title>8 nov: 280 publicaciones</title></rect><rect class="barra-prov" x="324.6" y="82.8" width="5.0" height="79.2"><title>9 nov: 317 publicaciones</title></rect><rect class="barra-prov" x="331.6" y="59.2" width="5.0" height="102.8"><title>10 nov: 411 publicaciones</title></rect><rect class="barra-prov" x="338.5" y="68.2" width="5.0" height="93.8"><title>11 nov: 375 publicaciones</title></rect><rect class="barra-prov" x="345.4" y="62.5" width="5.0" height="99.5"><title>12 nov: 398 publicaciones</title></rect><rect class="barra" x="352.3" y="52.0" width="5.0" height="110.0"><title>13 nov: 440 publicaciones</title></rect><rect class="barra" x="359.2" y="96.7" width="5.0" height="65.3"><title>14 nov: 261 publicaciones</title></rect><rect class="barra" x="366.2" y="89.0" width="5.0" height="73.0"><title>15 nov: 292 publicaciones</title></rect><rect class="barra" x="373.1" y="66.2" width="5.0" height="95.8"><title>16 nov: 383 publicaciones</title></rect><rect class="barra" x="380.0" y="75.8" width="5.0" height="86.2"><title>17 nov: 345 publicaciones</title></rect><rect class="barra" x="386.9" y="67.5" width="5.0" height="94.5"><title>18 nov: 378 publicaciones</title></rect><rect class="barra" x="393.8" y="66.2" width="5.0" height="95.8"><title>19 nov: 383 publicaciones</title></rect><rect class="barra" x="400.8" y="64.2" width="5.0" height="97.8"><title>20 nov: 391 publicaciones</title></rect><rect class="barra" x="407.7" y="76.0" width="5.0" height="86.0"><title>21 nov: 344 publicaciones</title></rect><rect class="barra" x="414.6" y="80.5" width="5.0" height="81.5"><title>22 nov: 326 publicaciones</title></rect><rect class="barra" x="421.5" y="57.0" width="5.0" height="105.0"><title>23 nov: 420 publicaciones</title></rect><rect class="barra" x="428.4" y="39.0" width="5.0" height="123.0"><title>24 nov: 492 publicaciones</title></rect><rect class="barra" x="435.3" y="67.5" width="5.0" height="94.5"><title>25 nov: 378 publicaciones</title></rect><rect class="barra" x="442.3" y="42.2" width="5.0" height="119.8"><title>26 nov: 479 publicaciones</title></rect><rect class="barra" x="449.2" y="55.5" width="5.0" height="106.5"><title>27 nov: 426 publicaciones</title></rect><rect class="barra-repost" x="456.1" y="136.0" width="5.0" height="26.0"><title>28 nov: 104 publicaciones</title></rect><rect class="barra-repost" x="463.0" y="119.5" width="5.0" height="42.5"><title>29 nov: 170 publicaciones</title></rect><rect class="barra-base" x="469.9" y="93.0" width="5.0" height="69.0"><title>30 nov: 276 publicaciones</title></rect><rect class="barra-base" x="476.9" y="105.8" width="5.0" height="56.2"><title>1 dic: 225 publicaciones</title></rect><rect class="barra-base" x="483.8" y="106.3" width="5.0" height="55.7"><title>2 dic: 223 publicaciones</title></rect><rect class="barra-base" x="490.7" y="107.8" width="5.0" height="54.2"><title>3 dic: 217 publicaciones</title></rect><rect class="barra-base" x="497.6" y="114.2" width="5.0" height="47.8"><title>4 dic: 191 publicaciones</title></rect><rect class="barra-base" x="504.5" y="138.2" width="5.0" height="23.8"><title>5 dic: 95 publicaciones</title></rect><rect class="barra-base" x="511.5" y="129.2" width="5.0" height="32.8"><title>6 dic: 131 publicaciones</title></rect><rect class="barra-base" x="518.4" y="136.2" width="5.0" height="25.8"><title>7 dic: 103 publicaciones</title></rect><rect class="barra-base" x="525.3" y="133.8" width="5.0" height="28.2"><title>8 dic: 113 publicaciones</title></rect><rect class="barra-base" x="532.2" y="114.5" width="5.0" height="47.5"><title>9 dic: 190 publicaciones</title></rect><rect class="barra-base" x="539.1" y="112.5" width="5.0" height="49.5"><title>10 dic: 198 publicaciones</title></rect><rect class="barra-base" x="546.0" y="109.0" width="5.0" height="53.0"><title>11 dic: 212 publicaciones</title></rect><text x="40.0" y="182" text-anchor="start">29 sep</text><text x="299.5" y="182" text-anchor="middle">5 nov</text><text x="552.0" y="182" text-anchor="end">11 dic</text></svg></section><section class="f-sec"><h2>Por periodos</h2><div class="est-tabla"><table><thead><tr><th>Periodo</th><th>Días</th><th>Publicaciones</th><th>Al día (media)</th><th>Frente al mes anterior</th><th>Cuentas con publicaciones</th></tr></thead><tbody><tr><td>Mes anterior (referencia)</td><td>30</td><td>7.474</td><td>249</td><td>–</td><td>234</td></tr><tr><td>Precampaña</td><td>15</td><td>4.083</td><td>272</td><td>+9 %</td><td>205</td></tr><tr><td>Campaña</td><td>15</td><td>5.738</td><td>383</td><td>+54 %</td><td>212</td></tr><tr><td>Reflexión y votación</td><td>2</td><td>274</td><td>137</td><td>−45 %</td><td>94</td></tr><tr><td>Semana siguiente</td><td>7</td><td>1.358</td><td>194</td><td>−22 %</td><td>175</td></tr></tbody></table></div></section><section class="f-sec"><h2>Seguidores</h2><p class="nota">Solo las 127 cuentas de las que tenemos captura de seguidores en todo el periodo; las demás se incorporaron después.</p><div class="est-tabla"><table><thead><tr><th>Periodo</th><th>Días</th><th>Seguidores ganados entre todas</th><th>Al día (media)</th></tr></thead><tbody><tr><td>Mes anterior (referencia)</td><td>30</td><td>+10.880</td><td>+363</td></tr><tr><td>Precampaña</td><td>15</td><td>+5.557</td><td>+370</td></tr><tr><td>Campaña</td><td>14</td><td>+4.649</td><td>+332</td></tr><tr><td>Después (27 nov a 12 dic 2026)</td><td>15</td><td>+4.959</td><td>+331</td></tr></tbody></table></div></section>
+<section class="metodo"><h2>Cómo leer estas cifras</h2><ul><li>Se cuentan las publicaciones propias (posts, respuestas y citas; los reposts sin comentario no) de las cuentas que se muestran hoy en PolíticaBsky. Son siempre las mismas en todos los días que se comparan, aunque se hayan añadido a la web en fechas distintas; las de personas inactivas más de 90 días no se muestran y no cuentan.</li><li>Los días se cuentan en hora de Madrid. La campaña es del 13 al 27 de noviembre de 2026, el 28 es la jornada de reflexión y el 29 la votación. Se llama precampaña a los 15 días anteriores a la campaña (29 de octubre al 12 de noviembre), por si las cuentas ya estaban en modo electoral antes de que empezara oficialmente.</li><li>Para medir el efecto de las elecciones se compara con el mes anterior a la precampaña (30 días, del 29 de septiembre al 28 de octubre), que se toma como actividad habitual. Es una referencia, no un valor «normal» garantizado: cualquier otro acontecimiento de esas semanas también influye.</li><li>Los días de la semana importan: los fines de semana se publica menos. Los periodos largos lo compensan mejor que los cortos.</li><li>La columna «Cuentas con publicaciones» no es comparable entre periodos de distinta duración: en 30 días publica alguna vez más gente que en 15.</li><li>Los seguidores se comparan solo entre las cuentas que ya teníamos en seguimiento al inicio del mes de referencia: no incluyen las que se añadieron después.</li></ul></section>
+<footer><p>Síguelo en Bluesky: <a href="https://bsky.app/profile/politicabsky.es" target="_blank" rel="noopener noreferrer">@politicabsky.es</a>.</p><p>¿Falta alguna cuenta? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7kjlkKp-ddCb-5c09YNNdHUCb6vaeEcky5lI6M1umldRXFg/viewform" target="_blank" rel="noopener">Propónla aquí</a>.</p><p>Las cifras y la selección de cuentas se pueden reutilizar citando la fuente (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="license noopener">CC BY 4.0</a>); los textos de las publicaciones son de sus autores.</p><p>Versión 0.42.0 (12 de diciembre de 2026).</p></footer>
+</main>
+</body>
+</html>
