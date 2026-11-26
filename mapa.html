@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de relaciones · PolíticaBsky</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🔍%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PolíticaBsky">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Mapa de relaciones · PolíticaBsky">
+<meta property="og:description" content="Cuánto se siguen entre sí los grupos de cuentas políticas de Bluesky, por formación, territorio o tipo.">
+<meta property="og:url" content="https://politicabsky.es/mapa.html">
+<link rel="canonical" href="https://politicabsky.es/mapa.html">
+<link rel="alternate" type="application/atom+xml" title="PolíticaBsky: resumen semanal y estudios" href="https://politicabsky.es/feed.xml">
+<meta property="og:image" content="https://politicabsky.es/og/portada.png">
+<meta property="og:image:alt" content="PolíticaBsky: las cuentas políticas españolas en Bluesky">
+<meta name="twitter:card" content="summary_large_image">
+
+<script data-goatcounter="https://politicabsky.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+:root{--fondo:#EDF1F4;--papel:#F8FAFB;--tinta:#16222E;--suave:#5B6B7A;--linea:#CFD8DF;--activo:#2563C9;
+--hueco:#DCE3E9;--ambar:#B7791F;--gris:#8A97A3;--foco:#2563C9;--repost:#D9822B;--likes:#00A383;--seg:#7A5AF8;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647}
+@media (prefers-color-scheme:dark){:root{--fondo:#0F1820;--papel:#16222E;--tinta:#E6EDF3;--suave:#9AA9B7;
+--linea:#2A3A49;--activo:#6EA2FF;--hueco:#22313F;--ambar:#E0A94A;--gris:#7F8D9A;--foco:#6EA2FF;--repost:#E8A04F;--likes:#2BC4A4;--seg:#A58BFF;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+.pagina{max-width:1240px;margin:0 auto;padding:40px 16px 56px}
+h1{font:600 clamp(2.2rem,6vw,3.4rem)/1.05 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--suave);margin:0 0 6px}
+.meta{color:var(--suave);font-size:.85rem;margin:0 0 28px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--linea);overflow-x:auto;scrollbar-width:none;margin:0 0 18px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:10px 16px;color:var(--suave);font-weight:500;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px;border-radius:6px 6px 0 0}
+.tabs a:hover{color:var(--tinta);background:var(--papel)}
+.tabs a[aria-current=page]{color:var(--tinta);font-weight:600;border-bottom-color:var(--activo)}
+.tabs a:focus-visible{outline:2px solid var(--foco);outline-offset:-2px}
+.beta{font:600 .8rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;vertical-align:middle;margin-left:8px;padding:4px 9px;border:1px solid var(--suave);border-radius:999px;color:var(--suave);white-space:nowrap}
+.f-posts{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+.reparto-cols .f-posts{grid-template-columns:1fr}
+.f-post{display:flex;flex-direction:column;gap:8px;margin:0;padding:12px 14px;background:var(--papel);border:1px solid var(--linea);border-radius:10px}
+.f-post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;color:var(--suave);font-size:.78rem;margin:0}
+.f-post-meta .ver{margin-left:auto}
+.f-post-meta .av{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.f-post-meta .cita{border:1px solid var(--linea);border-radius:999px;padding:0 7px}
+.f-post-texto{margin:0;font-size:.95rem;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.f-post-cifras{display:flex;flex-wrap:wrap;gap:4px 16px;margin:auto 0 0;padding-top:8px;border-top:1px solid var(--linea);font-size:.82rem;color:var(--suave)}
+.f-post-cifras .c{display:inline-flex;align-items:center;gap:5px}
+.f-post-cifras .c b{color:var(--tinta);font-weight:600}
+.f-post-cifras .m-l svg{color:var(--likes)}
+.f-post-cifras .m-r svg{color:var(--repost)}
+.f-post-cifras .m-p svg,.f-post-cifras .m-c svg,.f-post-cifras .m-g svg{color:var(--gris)}
+.f-post-cifras .prov{opacity:.7}
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.f-post a{color:var(--suave)}
+.f-post a:hover{color:var(--activo)}
+.f-post-meta .quien{color:var(--tinta);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.f-post-meta .quien:hover{text-decoration:underline}
+.f-sin{color:var(--suave);font-style:italic}
+.grafica{display:block;width:100%;max-width:560px;height:auto}
+.grafica .eje{stroke:var(--linea);stroke-width:1}
+.grafica .linea{fill:none;stroke:var(--activo);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.grafica .punto{fill:var(--activo)}
+.grafica .hit{fill:transparent}
+.grafica .barra{fill:var(--activo)}
+.grafica .barra-repost{fill:var(--repost)}
+.grafica .barra-parcial{fill:var(--activo);opacity:.4}
+.grafica .barra-prov{fill:var(--activo);fill-opacity:.4}
+.grafica .celda{fill:var(--activo)}
+.grafica .celda-cero{fill:var(--hueco)}
+.grafica .celda-r{fill:var(--repost)}
+.evol-controles{display:flex;flex-wrap:wrap;gap:0 24px}
+.evol-caja{position:relative}
+.evol-caja .grafica{max-width:none}
+.grafica .ev-l{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.grafica .ev-p{stroke:var(--papel);stroke-width:2}
+.grafica .ev-et{fill:var(--tinta);font-size:11px}
+.grafica .ev-cur{stroke:var(--gris);stroke-width:1}
+.grafica .ev-hit{fill:transparent;touch-action:pan-y}
+.evol-tip{position:absolute;top:6px;pointer-events:none;background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:6px 9px;font-size:.8rem;line-height:1.4;box-shadow:0 2px 8px rgba(0,0,0,.14);z-index:2;white-space:nowrap}
+.evol-tip b{display:block;margin-bottom:2px}
+.evol-tip div{display:flex;gap:8px;justify-content:space-between}
+.evol-tip i,.evol-leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;flex:none}
+.evol-leyenda{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 24px;font-size:.88rem}
+.evol-leyenda li{display:flex;align-items:center;gap:0}
+.evol-leyenda a{text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.evol-leyenda a:hover{text-decoration:underline}
+.evol-leyenda .n{font-variant-numeric:tabular-nums;margin-left:8px}
+.evol-leyenda .n small{color:var(--suave);margin-left:4px}
+.c1{--c:var(--s1)}.c2{--c:var(--s2)}.c3{--c:var(--s3)}.c4{--c:var(--s4)}.c5{--c:var(--s5)}.c6{--c:var(--s6)}.c7{--c:var(--s7)}.c8{--c:var(--s8)}
+.ev-l{stroke:var(--c)}.ev-p{fill:var(--c)}.evol-tip i,.evol-leyenda i{background:var(--c)}
+.f-post-cuenta{margin:0;font-weight:600}
+.f-post-cuenta a{color:inherit}
+.resumen-nav{display:flex;justify-content:space-between;gap:12px;margin:22px 0 4px}
+.hemeroteca{list-style:none;margin:16px 0;padding:0}
+.hemeroteca li{padding:11px 0;border-top:1px solid var(--linea)}
+.hemeroteca small{display:block;color:var(--suave)}
+.selector{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px 28px;max-width:780px}
+.f-grid h3{font:600 .95rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 2px}
+.f-grid .nota{margin:0 0 4px}
+.f-grid .grafica{max-width:none}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 8px;font-size:.85rem;color:var(--suave)}
+.leyenda i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.grafica .barra-cero{fill:var(--linea)}
+.grafica text{fill:var(--suave);font:10px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.rank .par a{display:inline;white-space:normal;overflow:visible}
+.reparto .nota-tabla{color:var(--suave);font-size:.85rem;margin:6px 0 0}
+.reparto-cols .ancho{grid-column:1/-1}
+.reparto{margin:34px 0 26px}
+.reparto[hidden]{display:none}
+.reparto summary{cursor:pointer;font:600 1.1rem/1.3 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 6px}
+.reparto .nota{color:var(--suave);font-size:.88rem;margin:0 0 14px;max-width:70ch}
+.reparto-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 40px;max-width:900px}
+.reparto h3{font:600 .95rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 8px}
+.rank{margin:0;padding:0;list-style:none}
+.rank li{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin:0 0 8px;font-size:.9rem}
+.rank li a{color:var(--tinta);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank li a:hover{text-decoration:underline}
+.rank .n{font-variant-numeric:tabular-nums}
+.rank .n small{color:var(--suave);font-size:.78rem;margin-left:4px}
+.rank .b{grid-column:1/-1;height:5px;margin-top:3px;border-radius:2px;background:var(--activo)}
+.rank-r .b{background:var(--repost)}
+.rank-l .b{background:var(--likes)}
+.rank-s .b{background:var(--seg)}
+.ms-ctl{margin:0 0 10px}
+.ms-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:var(--suave);margin:0 0 8px}
+.ms-ley span{display:inline-flex;align-items:center;gap:5px}
+.ms-ley i{display:inline-block;width:10px;height:10px;border-radius:50%}
+svg.ms{max-width:760px;width:100%;height:auto;display:block;color:var(--suave)}
+.ms-e{stroke:var(--suave);stroke-opacity:.3;stroke-width:1;fill:none}
+.ms-e.ms-m{stroke-opacity:.55;stroke-width:1.6}
+.ms-e.ms-on{stroke:var(--tinta);stroke-opacity:.85}
+.ms-e.ms-off{stroke-opacity:.06}
+.ms-fl{fill:var(--suave)}
+.ms-n{cursor:pointer;outline:none}
+.ms-n circle{stroke:var(--papel);stroke-width:1.5}
+.ms-n.ms-sel circle{stroke:var(--tinta);stroke-width:3}
+.ms-n:focus-visible circle{stroke:var(--tinta);stroke-width:3}
+.ms-n text{font:600 10.5px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--tinta);paint-order:stroke;stroke:var(--papel);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.ms-info{font-size:.92rem;margin:8px 0 0;max-width:70ch}
+.rank-i .b{background:var(--seg)}
+.rank .resto{color:var(--suave)}
+.rank .resto .b{background:var(--gris);opacity:.6}
+.rank .vacio{display:block;color:var(--suave);font-style:italic}
+.rank .pos{display:inline-block;min-width:1.7em;color:var(--suave);font-variant-numeric:tabular-nums}
+.frase{font:400 clamp(1.25rem,3vw,1.7rem)/1.35 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;max-width:46ch;margin:0 0 12px}
+.actualizado{color:var(--suave);font-size:.875rem;margin:0 0 32px}
+.tabla-caja{background:var(--papel);border:1px solid var(--linea);border-radius:6px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:860px;font-variant-numeric:tabular-nums}
+th,td{padding:12px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--linea)}
+tbody tr:last-child td{border-bottom:0}
+th{font-weight:600;font-size:.875rem;color:var(--suave);white-space:nowrap;background:var(--papel)}
+th small{display:block;font-weight:400;font-size:.75rem;opacity:.8}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+th button::after{content:"";border:4px solid transparent;border-top-color:currentColor;opacity:.35;margin-top:4px}
+th[aria-sort=ascending] button::after{border-top-color:transparent;border-bottom-color:currentColor;opacity:1;margin-top:-4px}
+th[aria-sort=descending] button::after{opacity:1}
+td.num,th.num{text-align:right;padding-left:6px;padding-right:8px}
+.nombre{font-weight:600}
+.cuenta{display:flex;align-items:center;gap:10px}
+.av{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--hueco)}
+.av-vacio{display:grid;place-items:center;color:var(--suave);font-weight:600}
+.nombre a{text-decoration:none}
+.nombre a:hover{text-decoration:underline}
+.handle{display:block;white-space:nowrap;color:var(--suave);font-size:.8125rem;font-weight:400}
+.etqs{display:block;max-width:13.5rem;margin-top:2px;font-size:.6875rem;font-weight:400;color:var(--suave);line-height:1.35}
+.etqs span{display:inline-block;white-space:nowrap;border:1px solid var(--linea);border-radius:999px;padding:0 6px;margin:0 3px 2px 0}
+.ext{display:inline-flex;vertical-align:middle;margin-left:6px;padding:2px;color:var(--suave);opacity:.8}
+.ext:hover,.ext:focus-visible{color:var(--activo);opacity:1}
+.var{display:block;color:var(--suave);font-size:.8125rem;white-space:nowrap}
+.tira{display:grid;grid-template-columns:repeat(30,1fr);gap:2px;width:96px;height:26px}
+.tira i{display:block;border-radius:1px;background:var(--hueco);align-self:end}
+.tira i[data-n]{background:var(--activo)}
+.ult{white-space:normal;min-width:7.5rem}
+th:not(.num){white-space:normal}
+.pto{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--gris)}
+.activa .pto{background:var(--activo)}
+.esporadica .pto{background:var(--ambar)}
+.inactiva .pto,.nunca .pto{background:transparent;border:2px solid var(--gris)}
+.sin{color:var(--suave)}
+.metodo{max-width:68ch;margin:40px 0 0}
+.metodo h2{font:600 1.35rem/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 12px}
+.metodo p,.metodo li{color:var(--suave);font-size:.9375rem}
+.metodo ul{padding-left:20px;margin:0}
+.metodo li{margin-bottom:6px}
+h1 a{text-decoration:none}
+h2.grupo{font:600 1.5rem/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 6px}
+.desc{color:var(--suave);margin:0 0 12px;max-width:60ch}
+footer{margin-top:32px;color:var(--suave);font-size:.8125rem}
+footer p{margin:0 0 6px}
+@media (max-width:640px){.pagina{padding-top:28px}th,td{padding:10px}}
+
+[hidden]{display:none!important}
+.filtros{margin:0 0 24px}
+ul.etiquetas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.9375rem;display:inline-flex;gap:8px;align-items:baseline;padding:5px 12px;border:1px solid var(--linea);border-radius:999px;background:var(--papel);color:var(--tinta);cursor:pointer}
+.chip:hover{border-color:var(--suave)}
+.chip.sel{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.chip.cambia{border-style:dashed;color:var(--suave)}
+.chip .n{font-size:.8125rem;opacity:.7;font-variant-numeric:tabular-nums}
+.chip .x{margin-left:-2px}
+.chip.mas-etq{border-style:dashed}
+ul.etiquetas li.gr{flex-basis:100%;display:flex;gap:10px;align-items:baseline;margin-top:6px;font-size:.875rem;color:var(--suave)}
+ul.etiquetas li.gr:first-child{margin-top:0}
+.gr-n{font-weight:600;color:var(--tinta)}
+.modo{display:inline-flex;gap:0;align-items:baseline}
+.modo-b{font:inherit;font-size:.8125rem;padding:1px 8px;border:1px solid var(--linea);background:var(--papel);color:var(--suave);cursor:pointer}
+.modo-b:first-of-type{border-radius:999px 0 0 999px;margin-left:6px}
+.modo-b:last-of-type{border-radius:0 999px 999px 0;border-left:0}
+.modo-b[aria-pressed="true"]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+li.nota-gr{flex-basis:100%;font-size:.8125rem;color:var(--suave)}
+.buscar-cuenta{margin:0 0 14px}
+.buscar-cuenta input{font:inherit;padding:9px 12px;border:1px solid var(--linea);border-radius:8px;background:var(--papel);color:var(--tinta);width:min(560px,100%)}
+.buscar-etq{margin-top:10px}
+.buscar-etq input{font:inherit;padding:6px 10px;border:1px solid var(--linea);border-radius:6px;background:var(--papel);color:var(--tinta);width:min(280px,100%)}
+.acciones{margin:10px 0 0;display:flex;gap:16px;flex-wrap:wrap}
+.acciones:empty{display:none}
+.acciones{align-items:center}
+.enlace{font:inherit;font-size:.875rem;background:none;border:0;padding:0;color:var(--suave);text-decoration:underline;cursor:pointer}
+.enlace:hover{color:var(--tinta)}
+.aviso{color:var(--suave);font-size:.9375rem}
+.mapa-caja[hidden]{display:none}
+.mapa-caja{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+@media (max-width:720px){.mapa-caja{grid-template-columns:1fr}}
+#gMapa svg{width:100%;height:auto;display:block;max-width:640px}
+#gMapa a{cursor:pointer}
+#gMapa path{fill:var(--activo);stroke:var(--papel);stroke-width:.8;stroke-linejoin:round;fill-rule:evenodd}
+#gMapa .cero path{fill:var(--hueco)}
+#gMapa a:hover path,#gMapa a:focus-visible path{stroke:var(--tinta);stroke-width:1.6}
+#gMapa a:focus-visible{outline:none}
+#gMapa .sel path{stroke:var(--tinta);stroke-width:2.2}
+#gMapa .marco{fill:none;stroke:var(--linea);stroke-width:1}
+#gMapa circle{fill:var(--activo);stroke:var(--papel);stroke-width:.8}
+#gMapa .cero circle{fill:var(--hueco)}
+#gMapa .isla line{stroke:var(--suave);stroke-width:.8}
+#gMapa a:hover circle,#gMapa a:focus-visible circle{stroke:var(--tinta);stroke-width:1.6}
+#gMapa .sel circle{stroke:var(--tinta);stroke-width:2.2}
+td.vacio{text-align:center;color:var(--suave);padding:28px 10px}
+.pie-tabla{margin:12px 0 0;color:var(--suave);font-size:.875rem;display:flex;gap:14px;align-items:center;min-height:1.5em}
+
+.grafica .ev-ev{stroke:var(--suave);stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+.grafica .ev-nm{font-size:10px;fill:var(--suave);paint-order:stroke;stroke:var(--papel);stroke-width:3px;stroke-linejoin:round}
+.evol-tip .ev-tip{color:var(--suave);border-top:1px solid var(--linea);margin-top:3px;padding-top:3px}
+
+.f-mapa{margin:6px 0 22px}
+svg.fm{max-width:760px;width:100%;height:auto;display:block}
+.fm-l{stroke:var(--suave);stroke-opacity:.22;stroke-width:1}
+.fm-l.fm-m{stroke-opacity:.5;stroke-width:1.5}
+.fm circle{stroke:var(--papel);stroke-width:1.5}
+.fm a:hover circle,.fm a:focus-visible circle{stroke:var(--tinta);stroke-width:3}
+.fm-centro{fill:var(--tinta)}
+.fm-e{stroke:var(--suave);stroke-opacity:.35;stroke-width:1;fill:none}
+.fm-e.fm-m{stroke-opacity:.65;stroke-width:1.5}
+.fm-e.fm-m{stroke-opacity:.45}
+.fm-foco .fm-e{stroke-opacity:.05}
+.fm-foco a[data-v]{opacity:.25}
+.fm-sinl .fm-e:not(.fm-on){stroke-opacity:0}
+.fm-foco .fm-e.fm-on{stroke-opacity:.9;stroke-width:1.8;stroke:var(--tinta)}
+.fm-foco a[data-v].fm-on{opacity:1}
+.fm-yo path{fill:var(--tinta);stroke:var(--papel);stroke-width:1.5}
+.fm text.fm-yo-t{font-weight:700;font-size:12px;stroke-width:4px}
+.fm text.fm-hov{font-weight:700;font-size:12px}
+.fm-est{font-size:1.1em;color:var(--tinta)}
+.fm-ctl{display:block;font-size:.85rem;color:var(--suave);margin:2px 0 6px}
+.fm rect,.fm path:not(.ms-fl){stroke:var(--papel);stroke-width:1.5}
+.fm text{font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--tinta);paint-order:stroke;stroke:var(--papel);stroke-width:3px;stroke-linejoin:round}
+.fm text.fm-cab{fill:var(--suave);font-size:11.5px;font-weight:600}
+.fm-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:var(--suave);margin:6px 0}
+.fm-ley span{display:inline-flex;align-items:center;gap:5px}
+.fm-ley i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.seg-lista{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.4rem}.seg-lista li{font-size:.93rem}
+.marca{margin:0 0 18px;font-size:1.15rem;font-weight:700}
+.marca a{color:inherit;text-decoration:none}
+.marca .beta{font-size:.75rem;font-weight:600}
+.volver{display:inline-block;margin:0 0 22px;color:var(--suave);text-decoration:none;font-size:.9rem}
+.volver:hover{color:var(--tinta);text-decoration:underline}
+.f-cab{display:flex;gap:18px;align-items:center;margin:0 0 14px}
+.f-cab .av{width:72px;height:72px;font-size:1.8rem;flex:none}
+.f-cab h1{font-size:clamp(1.7rem,5vw,2.4rem);margin:0;overflow-wrap:anywhere}
+.f-enlaces{margin:4px 0 0;color:var(--suave);font-size:.9rem;overflow-wrap:anywhere}
+.f-enlaces a{color:var(--suave)}
+.f-enlaces a:hover{color:var(--activo)}
+.f-cambios-perfil{margin:0 0 14px;font-size:.85rem;color:var(--suave)}
+.f-bio{max-width:62ch;margin:0 0 14px;white-space:pre-line;overflow-wrap:anywhere}
+.f-sin{color:var(--suave);font-style:italic}
+.f-etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px;padding:0;list-style:none}
+.f-etiquetas a{display:inline-block;padding:3px 11px;border:1px solid var(--linea);border-radius:999px;background:var(--papel);text-decoration:none;font-size:.85rem}
+.f-etiquetas a:hover{border-color:var(--activo);color:var(--activo)}
+.f-resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px;margin:0 0 34px;padding:16px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.f-resumen dt{color:var(--suave);font-size:.8rem;margin:0 0 2px}
+.f-resumen dd{margin:0;font-size:1.05rem;font-weight:600}
+.f-resumen dd small{display:block;font-weight:400;color:var(--suave);font-size:.78rem}
+.medallas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px 22px}
+.medalla{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+a.medalla:hover .med-t b{text-decoration:underline}
+a.medalla:focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:8px}
+.med-n{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--activo);color:var(--activo);font:700 1.2rem/1 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;font-variant-numeric:tabular-nums}
+.med-n.uno{background:var(--activo);color:var(--fondo)}
+.med-n.total{border-color:#b7791f;color:#b7791f}
+.med-n.uno.total{background:#b7791f;color:#fff}
+.med-t{display:block;line-height:1.3}
+.med-t b{display:block;font-weight:600;font-size:.95rem}
+.med-t small{color:var(--suave);font-size:.8rem}
+.f-sec{margin:0 0 34px}
+.f-red h3 .n{color:var(--suave);font-weight:400;font-size:.85rem;margin-left:4px}
+.f-sec .dims{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.f-sec .dims .chip{font:inherit;font-size:.9rem;padding:4px 12px;border:1px solid var(--linea);border-radius:999px;background:var(--papel);color:var(--tinta);cursor:pointer}
+.f-sec .dims .chip.sel{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+#cvSeg[hidden],#cvInt[hidden]{display:none}
+.f-mas{margin:8px 0 0}
+.f-mas summary{cursor:pointer;color:var(--suave);font-size:.85rem}
+.f-cambios{list-style:none;margin:6px 0 0;padding:0;font-size:.9rem}
+.f-cambios li{margin:0 0 4px}
+.f-cambios .fecha{color:var(--suave);font-variant-numeric:tabular-nums;margin-right:6px}
+.aviso-previa{margin:0 0 16px;padding:8px 12px;border-left:3px solid var(--repost);background:var(--papel);font-size:.88rem}
+.f-sec h2{font:600 1.25rem/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 4px}
+.f-sec .nota{color:var(--suave);font-size:.85rem;margin:0 0 10px}
+.f-red{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px 36px;max-width:780px}
+.f-red h3{font:600 .95rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 8px}
+.f-red ol{margin:0;padding:0;list-style:none}
+.f-red li{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin:0 0 9px;font-size:.92rem}
+.f-red li a{overflow-wrap:anywhere}
+.f-red .n{font-variant-numeric:tabular-nums;color:var(--suave)}
+.f-red .barra-h{grid-column:1/-1;height:4px;margin-top:3px;border-radius:2px;background:var(--activo);opacity:.55}
+.cambios{display:flex;flex-wrap:wrap;gap:4px 22px;margin:8px 0 0;color:var(--suave);font-size:.88rem}
+.cambios b{color:var(--tinta);font-weight:600}
+.f-estado{display:inline-flex;align-items:center}
+
+.ctx-h{font:600 1rem/1.3 system-ui,sans-serif;margin:14px 0 4px}.ctx-h small{color:var(--suave);font-weight:400}
+.ctx-tabla{width:100%;border-collapse:collapse;font-size:.92rem}
+.ctx-tabla th,.ctx-tabla td{padding:7px 8px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:middle;font-weight:400}
+.ctx-tabla th{color:var(--suave);width:30%}
+.ctx-v{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctx-t small{display:block;color:var(--suave);font-size:.78rem}
+.ctx-svg{display:block;width:240px;max-width:100%;height:26px}
+.ctx-fino{stroke:var(--gris);stroke-width:1.5}
+.ctx-caja{fill:var(--hueco);stroke:var(--gris);stroke-width:1}
+.ctx-med{stroke:var(--suave);stroke-width:2}
+.ctx-pto{fill:var(--activo);stroke:var(--papel);stroke-width:2}
+@media (max-width:640px){.ctx-tabla,.ctx-tabla tbody,.ctx-tabla tr,.ctx-tabla th,.ctx-tabla td{display:block;width:auto}.ctx-tabla tr{padding:8px 0;border-bottom:1px solid var(--linea)}.ctx-tabla th,.ctx-tabla td{border:0;padding:2px 0}}
+
+.grafica .ev-ev{stroke:var(--suave);stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+.grafica .ev-nm{font-size:10px;fill:var(--suave);paint-order:stroke;stroke:var(--papel);stroke-width:3px;stroke-linejoin:round}
+.evol-tip .ev-tip{color:var(--suave);border-top:1px solid var(--linea);margin-top:3px;padding-top:3px}
+
+.est-texto{max-width:68ch;margin:26px 0 8px}
+.est-texto p{font-size:1.02rem;line-height:1.6;margin:0 0 14px}
+.est-texto h2{font:600 1.3rem/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:26px 0 10px}
+.est-actualizado{color:var(--suave);font-size:.85rem;margin:0 0 6px}
+.est-dato{font-size:1rem;margin:22px 0 26px}
+.est-borrador{background:#FFF4D6;border:1px solid #E0A94A;border-radius:8px;padding:10px 14px;margin:0 0 18px;font-size:.9rem}
+.est-tabla{overflow-x:auto}
+.est-tabla table{border-collapse:collapse;font-size:.92rem;width:auto;min-width:260px;max-width:100%}
+.est-tabla th,.est-tabla td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid var(--linea)}
+.est-tabla th{color:var(--suave);font-weight:500;font-size:.8rem}
+.grafica .barra-base{fill:var(--gris);fill-opacity:.6}
+.est-lista{list-style:none;padding:0;margin:24px 0 0;max-width:68ch}
+.est-lista li{padding:14px 0;border-bottom:1px solid var(--linea)}
+.est-lista a{font-weight:600;font-size:1.05rem}
+.est-lista p{margin:2px 0 0;color:var(--suave);font-size:.9rem}
+
+.mp-ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:18px 0 8px}
+.mp-ctl .dims{display:flex;flex-wrap:wrap;gap:6px}
+.mp-ctl label{font-size:.9rem;color:var(--suave);display:flex;gap:8px;align-items:center}
+.mp-ctl input[type=range]{width:160px}
+#mpRes{margin-top:10px}
+svg.mp{max-width:620px;width:100%;height:auto;display:block}
+.mp-e{stroke:var(--activo);stroke-opacity:.35;stroke-linecap:round}
+.mp-e.mp-on{stroke-opacity:.85}
+.mp-e.mp-off{stroke-opacity:.08}
+.mp-n{cursor:pointer;outline:none}
+.mp-n circle{fill:var(--activo);stroke:var(--papel);stroke-width:2}
+.mp-n text{font:600 11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--tinta);paint-order:stroke;stroke:var(--papel);stroke-width:3px;stroke-linejoin:round}
+.mp-n.mp-sel circle{fill:var(--repost);r:11}
+.mp-n.mp-vec circle{fill:var(--activo)}
+.mp-n:focus-visible circle{stroke:var(--tinta)}
+.mp-mat td{text-align:center;font-variant-numeric:tabular-nums;padding:5px 8px;min-width:34px}
+.mp-mat th{font-size:.75rem;font-weight:500;white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="pagina">
+<p class="marca"><a href="index.html">🔍 PolíticaBsky</a> <span class="beta">beta pública</span></p>
+<nav class="tabs" aria-label="Secciones"><a href="index.html">Cuentas</a><a href="resumen/">Resumen semanal</a><a href="estudios/">Estudios</a><a href="etiquetas/">Partidos y territorios</a><a href="comparar.html">Comparar</a><a href="hashtags.html">Hashtags</a><a href="mapa.html" aria-current="page">Mapa</a><a href="listas.html">Listas de Bluesky</a><a href="como-se-mide.html">Cómo se mide</a></nav>
+<a class="volver" href="index.html">← Volver a la lista</a>
+<h1>Mapa de relaciones</h1>
+<p class="sub">Cuánto se siguen entre sí los grupos de cuentas políticas.</p>
+<p class="est-actualizado">Última actualización: 27 dic 2026, 00:09 (hora de Madrid).</p>
+<div class="mp-ctl"><div class="dims" id="mpV" role="group" aria-label="Qué relación mostrar"><button type="button" class="chip" id="mpV0" aria-pressed="true">Seguimientos</button><button type="button" class="chip" id="mpV1" aria-pressed="false">Interacciones</button></div>
+<div class="dims" role="group" aria-label="Agrupar por"><button type="button" class="chip" id="mpD1" aria-pressed="false">Formación política</button><button type="button" class="chip" id="mpD2" aria-pressed="false">Territorio</button><button type="button" class="chip" id="mpD0" aria-pressed="false">Tipo</button></div>
+<label for="mpU">Conectar desde el <output id="mpUv">40 %</output><input type="range" id="mpU" min="5" max="90" step="5" value="40"></label></div>
+<div class="filtros" id="rsFiltro" hidden><ul class="etiquetas" id="rsChips" aria-label="Filtrar por etiquetas"></ul><div class="buscar-etq" id="rsBuscarCaja" hidden><input id="rsBuscar" type="search" placeholder="Buscar etiqueta" aria-label="Buscar etiqueta"></div><p class="acciones" id="rsAcciones"></p></div>
+<div id="mpRes"><noscript><p class="f-sin">Esta página necesita JavaScript para dibujar el mapa.</p></noscript></div>
+<section class="metodo"><h2>Cómo leer el mapa</h2><ul><li>Se usan los seguimientos entre las cuentas que se muestran en PolíticaBsky, solo de las cuentas de las que tenemos captura de a quién siguen (449 de 449). Los seguimientos a cuentas que no se muestran no cuentan.</li><li>Un bloque es una etiqueta. Una cuenta cuenta en cada una de sus etiquetas de la dimensión elegida (por ejemplo, en dos formaciones, si tiene dos). Solo son puntos del mapa los bloques con al menos 5 cuentas con captura.</li><li>El porcentaje de un bloque A hacia otro B es el de cuentas de A que siguen al menos a una cuenta de B. No mide cuántas cuentas de B siguen, solo si hay alguna relación. Dos bloques se conectan en el mapa si, en alguno de los dos sentidos, se llega al porcentaje elegido.</li><li>La posición de los puntos es solo orientativa: se recalcula con cada selección y los bloques que más se siguen quedan más cerca. Todos los puntos son del mismo tamaño y están en orden alfabético en la tabla: no es una clasificación.</li><li>Vista «Interacciones»: cuenta las menciones y las citas que una cuenta hace a otra cuenta que se muestra, en los últimos 90 días (las respuestas y los reposts no entran). El porcentaje de un bloque A hacia B es la parte de las menciones y citas de A hacia el conjunto del mapa que van a cuentas de B. Cada cifra exige al menos 20 interacciones, 3 cuentas que las hagan y 3 que las reciban; si no, se omite. En formación política, cada cuenta cuenta solo en su formación más concreta. Las menciones solo se recogen desde septiembre de 2026 y la muestra tiene más cuentas de unas formaciones que de otras: no es una medida de toda la conversación.</li><li>Seguir a una cuenta no implica apoyarla: muchas cuentas siguen a otras por interés informativo o para vigilarlas. Los datos de la página no incluyen nombres de cuentas.</li></ul></section>
+<footer><p>Síguelo en Bluesky: <a href="https://bsky.app/profile/politicabsky.es" target="_blank" rel="noopener noreferrer">@politicabsky.es</a>.</p><p>¿Falta alguna cuenta? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7kjlkKp-ddCb-5c09YNNdHUCb6vaeEcky5lI6M1umldRXFg/viewform" target="_blank" rel="noopener">Propónla aquí</a>.</p><p>Las cifras y la selección de cuentas se pueden reutilizar citando la fuente (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="license noopener">CC BY 4.0</a>); los textos de las publicaciones son de sus autores.</p><p>Novedades por RSS: <a href="feed.xml">resumen semanal y estudios</a>.</p><p>Versión 0.48.0 (20 de diciembre de 2026).</p></footer>
+<script type="application/json" id="datos">{"config":{"meses":["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],"chips":8,"bmin":5,"capturadas":449,"total":449,"iv":1,"imin":20,"iorig":3,"idest":3,"idias":90},"etiquetas":[{"s":"nacional","n":"Nacional","d":2,"m":0},{"s":"organizaciones","n":"Organizaciones","d":0,"m":0},{"s":"personas","n":"Personas","d":0,"m":0},{"s":"comunidad-de-madrid","n":"Comunidad de Madrid","d":2,"m":0},{"s":"iu","n":"IU","d":1,"m":0},{"s":"psoe","n":"PSOE","d":1,"m":0},{"s":"podemos","n":"Podemos","d":1,"m":0},{"s":"andalucia","n":"Andalucía","d":2,"m":0},{"s":"mas-madrid","n":"Más Madrid","d":1,"m":0},{"s":"pce","n":"PCE","d":1,"m":0},{"s":"madrid-municipio","n":"Madrid (municipio)","d":2,"m":1},{"s":"pais-vasco","n":"País Vasco","d":2,"m":0},{"s":"galicia","n":"Galicia","d":2,"m":0},{"s":"cataluna","n":"Cataluña","d":2,"m":0},{"s":"bng","n":"BNG","d":1,"m":0},{"s":"eh-bildu","n":"EH Bildu","d":1,"m":0},{"s":"illes-balears","n":"Illes Balears","d":2,"m":0},{"s":"frente-amplio","n":"Frente Amplio","d":1,"m":0},{"s":"castilla-y-leon","n":"Castilla y León","d":2,"m":0},{"s":"sumar","n":"Sumar","d":1,"m":0},{"s":"castilla-la-mancha","n":"Castilla-La Mancha","d":2,"m":0},{"s":"comunitat-valenciana","n":"Comunitat Valenciana","d":2,"m":0},{"s":"principado-de-asturias","n":"Principado de Asturias","d":2,"m":0},{"s":"comuns","n":"Comuns","d":1,"m":0},{"s":"canarias","n":"Canarias","d":2,"m":0},{"s":"sevilla-provincia","n":"Sevilla (provincia)","d":2,"m":0},{"s":"exterior","n":"Exterior","d":2,"m":0},{"s":"san-sebastian-de-los-reyes","n":"San Sebastián de los Reyes","d":2,"m":1},{"s":"barcelona","n":"Barcelona","d":2,"m":0},{"s":"comunidad-foral-de-navarra","n":"Comunidad Foral de Navarra","d":2,"m":0},{"s":"extremadura","n":"Extremadura","d":2,"m":0},{"s":"getafe","n":"Getafe","d":2,"m":1},{"s":"pp","n":"PP","d":1,"m":0},{"s":"region-de-murcia","n":"Región de Murcia","d":2,"m":0},{"s":"aragon","n":"Aragón","d":2,"m":0},{"s":"mallorca","n":"Mallorca","d":2,"m":0},{"s":"malaga","n":"Málaga","d":2,"m":0},{"s":"mes","n":"Més","d":1,"m":0},{"s":"partido-verde","n":"Partido Verde","d":1,"m":0},{"s":"alcorcon","n":"Alcorcón","d":2,"m":1},{"s":"cantabria","n":"Cantabria","d":2,"m":0},{"s":"dos-hermanas","n":"Dos Hermanas","d":2,"m":1},{"s":"erc","n":"ERC","d":1,"m":0},{"s":"fuenlabrada","n":"Fuenlabrada","d":2,"m":1},{"s":"la-rioja","n":"La Rioja","d":2,"m":0},{"s":"moralzarzal","n":"Moralzarzal","d":2,"m":1},{"s":"albacete-provincia","n":"Albacete (provincia)","d":2,"m":0},{"s":"alianza-verde","n":"Alianza Verde","d":1,"m":0},{"s":"arganda-del-rey","n":"Arganda del Rey","d":2,"m":1},{"s":"mostoles","n":"Móstoles","d":2,"m":1},{"s":"pnv","n":"PNV","d":1,"m":0},{"s":"somos-asturies","n":"Somos Asturies","d":1,"m":0},{"s":"torrelodones","n":"Torrelodones","d":2,"m":1},{"s":"alacant-alicante","n":"Alacant/Alicante","d":2,"m":0},{"s":"almeria","n":"Almería","d":2,"m":0},{"s":"barcelona-municipio","n":"Barcelona (municipio)","d":2,"m":1},{"s":"collado-villalba","n":"Collado Villalba","d":2,"m":1},{"s":"cadiz-provincia","n":"Cádiz (provincia)","d":2,"m":0},{"s":"cordoba-provincia","n":"Córdoba (provincia)","d":2,"m":0},{"s":"guadalajara","n":"Guadalajara","d":2,"m":1},{"s":"guadalajara-provincia","n":"Guadalajara (provincia)","d":2,"m":0},{"s":"las-palmas","n":"Las Palmas","d":2,"m":0},{"s":"menorca","n":"Menorca","d":2,"m":0},{"s":"malaga-municipio","n":"Málaga (municipio)","d":2,"m":1},{"s":"parla","n":"Parla","d":2,"m":1},{"s":"pontevedra","n":"Pontevedra","d":2,"m":0},{"s":"siero","n":"Siero","d":2,"m":1},{"s":"zaragoza","n":"Zaragoza","d":2,"m":1},{"s":"zaragoza-provincia","n":"Zaragoza (provincia)","d":2,"m":0},{"s":"melilla","n":"Melilla","d":2,"m":0}],"cuentas":[{"g":[0,1,4,9],"s":[2,30,80,163,172,176,180,181,397,406],"e":[9]},{"g":[0,1,4,9],"s":[2,5,20,21,30,60,72,78,155,163,173,175,177,178,181,190,208,220,232,300,331,394,396,397,399,400,403,405,406],"e":[9],"x":[[395,3],[30,5],[163,1],[182,1],[29,1],[398,2],[20,13],[5,6],[403,1],[405,1],[2,12],[396,2],[78,3],[300,1],[177,1],[180,1]]},{"g":[0,1,4,9,17],"s":[0,1,5,8,13,18,20,21,22,23,25,28,29,30,56,57,58,59,60,61,62,65,78,163,167,168,174,178,181,322,376,395,396,397,403,405,444],"e":[9,17],"x":[[30,4],[20,3],[5,1]]},{"g":[0,1,4,17],"s":[4,5,71,74,75,76,84,85,86,87,90,146,148,152,154,158,159,162,169,182,185,187,188,192,195,196,212,214,217,219,220,221,224,225,228,230,232],"e":[4,17]},{"g":[0,1,4,17],"s":[0,2,3,5,28,29,30,59,60,72,78,80,83,87,90,148,152,155,158,160,163,171,176,181,182,192,193,197,207,211,212,216,220,223,225,329,331,335,363,394,395,396,397,400,406,419],"e":[4,17]},{"g":[0,1,4,17],"s":[0,2,3,4,20,28,29,30,56,58,59,60,72,75,76,77,78,80,83,85,87,90,147,148,152,155,160,163,165,167,171,176,181,182,190,191,192,193,195,197,207,211,212,216,219,220,221,223,225,230,231,232,329,330,331,335,363,370,376,384,392,394,395,396,397,400,405,406,419,426,444],"e":[4,17],"x":[[395,21],[30,8],[57,1],[29,1],[231,1],[20,3],[27,1],[405,5],[396,16]]},{"g":[0,1,5],"s":[7,8,34,99,102,240,246,257,342,343],"e":[5]},{"g":[0,1,5],"s":[6,8,26,31,32,33,34,36,38,40,42,44,45,49,50,238,240,245,246,249,250,257],"e":[5],"x":[[8,1],[34,7]]},{"g":[0,1,5],"s":[6,7,10,16,19,21,24,29,32,33,34,40,41,42,43,44,47,48,50,51,56,58,59,94,97,233,238,240,245,246,249,250,251,252,257,376,410],"e":[5],"x":[[349,1],[44,3],[34,1],[416,1],[32,2]]},{"g":[0,1,5],"s":[6,7,8,26,31,32,33,34,35,36,38,39,40,42,43,44,45,46,47,48,49,50,51,53,56,93,94,96,97,101,102,103,105,107,233,238,240,245,246,249,250,251,252,253,254,255,256,257,258,339,340,351,411],"e":[5],"x":[[39,1],[8,6],[40,1]]},{"g":[0,1,6],"s":[11,53,286],"e":[6],"x":[[53,27]]},{"g":[0,1,6,47],"s":[10,52,53,54,55,155,289],"e":[47],"x":[[54,19]]},{"g":[0,1,7],"s":[],"e":[]},{"g":[0,1,8,17],"s":[134,135,137,356,357,358,361,362,363,365,366,367,368,369,370,371,372,373,375,376,377,378,380,381,382,386],"e":[8,17],"x":[[366,1],[370,1],[27,2]]},{"g":[0,1,11,15,29],"s":[5,8,10,16,19,21,182,292,293,294,295,296,297,298,299,322,323,425,426,427,428,429,430,431,432,433,434],"e":[15],"x":[[428,74],[426,112],[431,41],[425,13],[434,17],[430,7],[427,12],[433,15],[432,20],[429,3]]},{"g":[0,1,11,29,50],"s":[301,436],"e":[50]},{"g":[0,1,12,14],"s":[14,19,22,302,303,304,305,306,307,308,309,310,311,312,313,322,437,438,439,440,441,442,443],"e":[14]},{"g":[0,1,13],"s":[],"e":[]},{"g":[0,1,13,17,23],"s":[21,56,58,64,65,316,444,446],"e":[17,23]},{"g":[0,1,13,42],"s":[8,189,317,318,431,432,447],"e":[42]},{"g":[0,1,17],"s":[5,13,18,21,27,56,57,59,396],"e":[17],"x":[[57,6],[21,1],[5,1],[58,13],[27,15],[56,5],[405,1],[396,9],[13,3],[59,8],[18,2]]},{"g":[0,1,17,19],"s":[5,13,18,20,22,25,29,30,56,57,58,59,60,61,62,63,65,66,160,291,300,314,325,366,370,376,384,392,395,396,421,422,435,446],"e":[17,19],"x":[[30,1],[57,12],[20,6],[27,1],[59,4],[62,1]]},{"g":[0,1,17,21],"s":[14,16,21,23,29,208,322,369],"e":[17]},{"g":[0,1,17,34],"s":[2,180,401,406],"e":[17],"x":[[16,1],[25,1],[57,1],[396,1],[59,2]]},{"g":[0,1,32],"s":[144],"e":[32]},{"g":[0,1,38],"s":[13,20,21,22,29,56,57,58,59,60,62,63,65,66,137,139,314,358,366,367,369,375,376,377,378,379,384,386,388,389,392,448],"e":[38],"x":[[369,2],[20,3],[66,2],[13,1]]},{"g":[0,2,3,5,48],"s":[7,9,31,34,36,37,44,93,94,95,106,248,249,252,255,256,257,339,342,409,410,413],"e":[5]},{"g":[0,2,3,8,17],"s":[13,59,357,358,361,363,367,369,370,372,374,376,383,384,388,405],"e":[8,17]},{"g":[0,2,4,9],"s":[1,2,5,14,18,20,29,30,57,59,155,163,329,330,359,363,368,369,373,382,384,394,395,396,397,398,399,400,419,426,428],"e":[9],"x":[[20,1]]},{"g":[0,2,4,9,17],"s":[2,4,5,21,28,30,32,33,35,38,40,42,43,44,47,56,57,58,59,60,61,65,72,78,195,327,328,330,331,334,358,359,366,368,369,370,374,376,377,384,392,395,397,405,421,426,432],"e":[9,17],"x":[[20,1],[59,2],[219,1]]},{"g":[0,2,4,9,17],"s":[0,1,2,5,21,28,29,59,163,181,329,394,395,396,397,405],"e":[9,17],"x":[[20,58],[5,11],[27,1],[405,1],[2,10],[396,4],[155,1],[59,2],[419,1],[177,1]]},{"g":[0,2,5],"s":[2,6,7,8,9,16,19,21,26,27,29,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,56,58,59,65,94,95,96,97,100,102,104,233,234,235,238,240,245,246,249,250,251,252,253,254,255,256,257,330,339,342,343,347,351,359,376,377,379,384,405,407,408,409,410,413,414,416,417,421],"e":[5]},{"g":[0,2,5],"s":[7,8,29,33,34,35,38,40,42,43,44,47,50,56,58,59,376,416],"e":[5]},{"g":[0,2,5],"s":[6,7,8,29,32,35,40,42,43,56,58,245,246,250,376,410,414,416],"e":[5],"x":[[44,1],[99,1]]},{"g":[0,2,5],"s":[6,7,8,26,32,33,38,41,42,43,47,50,94,97,233,238,240,245,246,249,250,251,252,257,410],"e":[5]},{"g":[0,2,5],"s":[29,32,33,38,40,41,42,43,47,54,56,58,59,343,359,369,376,377,379,388,389],"e":[5]},{"g":[0,2,5],"s":[6,7,8,9,26,29,31,32,33,34,35,38,39,40,41,42,43,44,50,56,58,93,245,246,252,255,257,342,344,376,410,413,414,416,418],"e":[5]},{"g":[0,2,5],"s":[7,8,48,99,106,245,246,257,342],"e":[5]},{"g":[0,2,5],"s":[29,32,33,35,40,42,43,47,56,58,59,376],"e":[5]},{"g":[0,2,5],"s":[6,7,8,9,32,33,34,35,36,40,41,42,46,48,50,51,97,233,236,237,238,240,241,244,245,246,249,250,251,252,257,409,411,412,413],"e":[5]},{"g":[0,2,5],"s":[32,33,35,379,410],"e":[5]},{"g":[0,2,5],"s":[8,34,35,44,238,240,242,343,408,412],"e":[5],"x":[[8,1],[240,1],[238,1]]},{"g":[0,2,5],"s":[],"e":[5]},{"g":[0,2,5],"s":[8,29,32,33,35,42,47,56,410],"e":[5],"x":[[8,12],[42,1]]},{"g":[0,2,5],"s":[6,7,8,26,29,31,32,33,34,36,38,39,40,41,42,43,47,49,50,58,59,236,237,238,239,240,241,242,243,244,246,250,252,259,376,411,412],"e":[5]},{"g":[0,2,5],"s":[6,7,8,9,34,40,42,47,48,56,59,235,345,358,369,376,409,410,413],"e":[5]},{"g":[0,2,5],"s":[8,9,31,32,33,35,39,42,45,47,51,93,104,256,342,348,409,410,413,444],"e":[5]},{"g":[0,2,5],"s":[6,7,8,29,30,32,33,34,35,38,40,42,43,50,52,53,56,58,59,351,376,410,414,416],"e":[5]},{"g":[0,2,5],"s":[6,7,8,9,32,33,34,35,38,40,42,43,44,45,47,60,246,248,358,410,416],"e":[5]},{"g":[0,2,5],"s":[6,7,8,9,31,32,33,34,35,44,50,93,104,235,255,256,257,342,409,410,413],"e":[5],"x":[[7,1]]},{"g":[0,2,5],"s":[6,7,8,21,32,33,34,38,40,42,43,47,56,233,246,252],"e":[5]},{"g":[0,2,5,29],"s":[7,8,9,14,16,19,21,24,29,31,32,33,34,37,39,40,41,42,43,44,46,47,48,56,58,59,93,94,97,104,240,246,250,251,252,254,255,256,257,298,339,342,351,359,370,376,392,406,409,410,413,414,416,418],"e":[5]},{"g":[0,2,6],"s":[2,5,7,11,12,14,18,19,21,28,29,30,33,34,42,47,50,53,54,56,58,64,65,112,144,284,316,330,352,355,363,369,370,374,376,384,392,396,410,426,441,446],"e":[6]},{"g":[0,2,6],"s":[10,11,52,54,352],"e":[6],"x":[[10,2]]},{"g":[0,2,6,47],"s":[10,11,35,52,53,55,352,354],"e":[47],"x":[[11,4],[10,3]]},{"g":[0,2,6,47],"s":[10,11,35,52,53,54,59,109,160,369,384,395],"e":[47],"x":[[11,2]]},{"g":[0,2,17,19],"s":[20,21,29,32,33,35,38,47,57,58,59,60,61,62,65,314,366,376,392,422,446],"e":[17,19],"x":[[58,1],[59,2]]},{"g":[0,2,17,19],"s":[20,21,29,56,58,59,60,61,63,65,66,300,314,384,392,396,404,422,444],"e":[17,19],"x":[[21,3],[20,8],[56,4],[59,3]]},{"g":[0,2,17,23],"s":[5,13,18,20,21,22,25,29,30,32,33,35,38,42,43,47,56,57,59,60,61,63,64,65,66,291,300,314,316,325,330,369,376,377,383,384,392,410,421,422,435,445],"e":[17,23],"x":[[20,3],[56,2]]},{"g":[0,2,17,23],"s":[20,21,27,29,35,56,57,58,61,330,358,369,370,376,377,384,405,446],"e":[17,23],"x":[[20,48],[27,3],[56,3],[405,1]]},{"g":[0,2,19],"s":[2,5,20,21,22,27,29,30,40,42,48,56,57,58,59,61,62,63,64,65,291,300,314,325,359,366,367,368,369,370,376,377,384,392,395,396,421,422,435,446],"e":[19],"x":[[21,5],[20,5],[56,1],[59,2]]},{"g":[0,2,19],"s":[21,29,30,56,57,58,59,60,62,65,300,314,325,347,369,376,377,384,392,396,421,422,435,446],"e":[19]},{"g":[0,2,19],"s":[2,8,21,25,56,58,60,61,65,300,314,330,343,345,358,359,361,362,363,366,367,368,369,370,372,374,376,377,379,384,392,406,419,421,422,435,446],"e":[19]},{"g":[0,2,19],"s":[20,21,25,29,56,57,58,59,60,61,62,66,160,291,300,314,325,376,382,384,400,421,422,435],"e":[19],"x":[[421,1],[291,12],[57,2],[21,13],[20,7],[59,1]]},{"g":[0,2,23],"s":[18,58,60,65,66,316,330,435,444,446],"e":[23]},{"g":[0,2,23],"s":[2,5,11,18,21,28,29,30,31,42,52,56,57,58,59,60,61,62,64,189,214,300,314,316,330,358,359,361,366,368,369,370,372,373,376,377,378,384,389,392,397,409,421,422,435,444,445,446],"e":[23]},{"g":[0,2,38],"s":[21,25,56,57,58,59,63,322,330,361,367,369,376,384,386,388,392,397],"e":[38],"x":[[23,1],[25,1],[20,6],[56,1]]},{"g":[1,3,4],"s":[4,5,72,87,205],"e":[4]},{"g":[1,3,4],"s":[4,5,30,72,75,87,90,205,221,332],"e":[4],"x":[[20,2]]},{"g":[1,3,4],"s":[],"e":[4]},{"g":[1,3,4],"s":[1,2,4,5,29,30,72,78],"e":[4]},{"g":[1,3,4],"s":[5],"e":[4]},{"g":[1,3,4],"s":[1,2,4,5,29,30,68,70,74,75,76,77,78,80,82,83,84,85,86,88,90,91,147,149,150,151,152,154,155,158,159,160,163,168,170,175,179,180,181,182,188,190,193,195,198,199,205,208,212,214,221,224,227,229,231,232,327,328,330,331,332,333,334,335,336,352,368,392,394,395,396,397,398,406,408,435],"e":[4],"x":[[395,1],[376,1],[332,2],[20,5],[396,4],[327,6],[328,1],[78,1]]},{"g":[1,3,4],"s":[1,2,3,4,5,21,29,30,56,68,69,72,74,75,76,84,87,88,89,90,196,204,205,208,221,395],"e":[4]},{"g":[1,3,4],"s":[0,1,2,3,4,5,10,13,20,21,27,28,29,30,56,57,58,59,60,65,68,70,72,75,76,77,78,80,81,82,83,84,85,86,87,88,89,90,91,92,129,145,147,148,149,152,153,154,155,156,157,158,160,162,163,164,165,166,167,168,170,173,174,175,178,179,180,181,182,183,185,187,188,191,192,193,195,197,198,199,202,205,207,208,211,212,214,215,216,217,219,220,221,223,224,225,227,230,231,232,327,328,329,330,331,332,333,334,335,336,337,338,363,367,370,376,384,392,394,395,396,397,398,400,401,403,404,406,426,444],"e":[4],"x":[[395,1],[129,1],[145,4],[376,1],[20,1],[328,1]]},{"g":[1,3,4],"s":[0,1,2,3,4,5,29,30,56,68,69,72,73,74,77,78,80,81,82,83,84,85,86,87,89,90,92,148,149,153,155,163,164,165,166,168,173,175,179,180,181,183,187,188,189,193,202,205,206,207,208,211,212,213,214,216,217,220,221,223,224,225,226,227,330,331,332,335,394,395,396,400,401],"e":[4],"x":[[5,2],[72,2],[4,2]]},{"g":[1,3,4],"s":[3,4,5,29,68,72,73,84,85,91,155,160,196,205,331,335,394,395],"e":[4]},{"g":[1,3,4,9],"s":[1,2,4,5,28,29,30,56,60,72,74,75,76,78,80,81,82,83,85,86,87,90,92,145,149,154,158,163,165,167,168,173,174,175,178,179,181,182,185,188,190,192,193,195,197,207,216,217,220,221,224,227,230,231,327,328,329,330,331,332,333,334,335,336,338,376,394,395,396,397,398,400,405,406,426,444],"e":[9],"x":[[78,1]]},{"g":[1,3,4,9],"s":[1,2,4,5,29,30,42,56,59,70,72,74,75,77,80,81,82,83,84,85,88,92,146,153,154,158,162,165,166,168,173,174,175,178,181,190,202,210,214,219,221,224,232,327,331,332,333,334,335],"e":[9],"x":[[1,1],[181,1],[224,1],[327,1],[0,1]]},{"g":[1,3,4,9],"s":[2,5,82,83],"e":[9]},{"g":[1,3,4,9],"s":[0,1,2,5,20,30,59,72,74,77,78,81,82,86,155,163,168,178,181,194,210,395,396,397,400],"e":[9],"x":[[30,1],[86,1],[0,1]]},{"g":[1,3,4,9],"s":[2,5,30,72,75,78,80,82,83,90,165,174,178,181,335,342],"e":[9]},{"g":[1,3,4,9],"s":[0,1,2,5,29,30,72,75,78,79,80,81,83,87,90,92,163,168,172,174,178,181,226,331,333,335,394,405],"e":[9]},{"g":[1,3,4,9,27],"s":[337,415],"e":[9],"x":[[2,1]]},{"g":[1,3,4,10],"s":[0,1,2,3,4,5,21,29,30,56,68,69,71,72,73,74,75,76,78,80,82,83,85,86,87,88,90,92,146,148,149,152,154,155,158,159,162,163,166,167,168,169,170,171,173,176,178,179,180,181,182,183,190,192,193,195,196,197,198,201,202,203,204,205,207,208,211,212,214,215,216,217,219,220,221,222,223,224,225,228,230,232,394,395,397],"e":[4]},{"g":[1,3,4,10],"s":[3,4,5,20,28,29,30,72,75,76,78,87,90,220,329,394,395,396,405,426],"e":[4],"x":[[395,1],[20,1]]},{"g":[1,3,4,10],"s":[2,3,4,5,72,75,84,87,152,160,205,220,395],"e":[4],"x":[[20,4],[4,1]]},{"g":[1,3,4,10],"s":[0,2,5,21,30,58,155,183,202,392,395],"e":[4]},{"g":[1,3,4,10],"s":[0,2,4,5,21,28,30,72,78,83,84,87,89,145,155,163,173,174,178,180,181,196,208,213,215,368,379,385,404],"e":[4]},{"g":[1,3,4,10],"s":[],"e":[4]},{"g":[1,3,4,27],"s":[20,80,139,157,165,179,185,191,327,328,331,342,387,424,445],"e":[4],"x":[[336,4],[20,6],[72,1],[396,3],[78,1]]},{"g":[1,3,4,31],"s":[1,2,20,29,72,73,74,76,82,90,151,157,158,173,178,183,202,210,327,328,331,333,335,336,395,396,413],"e":[4]},{"g":[1,3,4,52],"s":[2,5,78,87],"e":[4]},{"g":[1,3,5],"s":[6,7,8,9,26,31,32,33,34,35,36,37,39,42,46,47,49,50,51,94,95,96,97,99,101,102,104,105,107,233,235,236,237,238,240,241,245,246,247,249,250,251,252,253,254,255,256,257,258,339,340,342,343,344,350,351,407,409,411,413,414,416,417,418],"e":[5]},{"g":[1,3,5],"s":[8,34,93,96,97,98,100,101,102,106,107,246,254,339,340,343,345,350,351],"e":[5]},{"g":[1,3,5],"s":[6,7,8,31,32,33,40,42,50,93,97,98,100,104,105,106,233,238,240,245,246,248,249,250,251,252,256,257,339,340,342,348,350,413,414],"e":[5]},{"g":[1,3,5],"s":[6,7,8,32,40,41,42,50,94,97,233,238,240,245,246,249,250,251,252,257],"e":[5]},{"g":[1,3,5,10],"s":[8,94,95,96,98,99,100,102,106,233,259,339,343,345,351],"e":[5],"x":[[343,3]]},{"g":[1,3,5,10],"s":[6,7,8,32,33,34,40,42,43,47,93,94,95,96,97,99,100,101,102,105,106,246,250,252,256,343,351,413],"e":[5]},{"g":[1,3,5,10],"s":[6,7,8,33,37,93,97,98,100,101,102,106,233,245,246,250,256,339,343,344,345,351],"e":[5]},{"g":[1,3,5,10],"s":[7,8,32,33,42,94,95,97,98,99,101,102,104,106,233,238,259,343,345,351,410],"e":[5]},{"g":[1,3,5,10],"s":[6,7,8,9,29,32,33,34,35,40,41,42,43,50,56,58,93,94,96,97,98,99,100,102,104,105,106,107,233,238,245,246,248,249,250,251,252,254,255,256,339,340,341,342,343,344,345,350,351,376,407,409,410,413],"e":[5]},{"g":[1,3,5,10],"s":[6,7,8,9,32,33,35,40,42,43,44,50,56,58,93,94,97,98,99,100,101,104,105,106,107,233,238,245,246,248,249,250,251,252,254,256,258,339,340,341,342,343,345,376,410,413,416,418],"e":[5]},{"g":[1,3,5,31],"s":[6,7,8,32,33,34,40,41,42,43,48,50,94,97,233,238,240,245,246,249,250,251,252,257,346,351],"e":[5]},{"g":[1,3,5,39],"s":[31,33,36,39,42,46,51,97,100,101,102,107,235,337,339,342,344,349,350,351,366,407,409,414,417],"e":[5]},{"g":[1,3,5,43],"s":[7,8,9,33,34,42,93,94,95,97,98,101,102,104,233,238,240,245,246,249,250,256,257,340,341,342,345,348,350,351,413,414],"e":[5]},{"g":[1,3,5,48],"s":[6,7,8,26,32,33,34,37,38,40,41,42,43,44,47,48,50,51,94,95,96,97,98,99,100,101,102,104,107,233,238,240,245,246,249,250,251,252,256,257,339,345,350,351,410,414],"e":[5],"x":[[8,1],[94,1]]},{"g":[1,3,5,52],"s":[6,7,8,9,32,33,34,42,47,50,93,94,101,102,104,106,246,250,256,331,334,336,339,340,341,342,344,345,348,349,350,351,413],"e":[5]},{"g":[1,3,6],"s":[10,52,53,109,110,111,112,113,114,116,118,120,121,122,123,124,126,127,128,130,131,132,271,282,353,354,355],"e":[6]},{"g":[1,3,6],"s":[10,11,52,53,54,110,111,112,115,116,117,118,120,121,122,124,125,127,130,131,132,262,263,265,267,271,273,275,277,279,280,281,282,284,285,287,289,352,353,354,355],"e":[6]},{"g":[1,3,6],"s":[10,52,53,109,111,112,113,117,118,120,121,122,123,124,126,127,128,131,132,133,276,277,280,282,288,289,353,354,355],"e":[6]},{"g":[1,3,6],"s":[],"e":[6]},{"g":[1,3,6],"s":[10,52,53,109,111,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,130,131,132,133,265,268,272,273,274,275,276,277,279,280,281,282,283,285,287,288,289,353,354,355],"e":[6]},{"g":[1,3,6],"s":[108,110,112,116,117,123,125,128],"e":[6]},{"g":[1,3,6],"s":[10,53,108,109,111,112,117,119,122,123,125,128,133,277,282],"e":[6],"x":[[53,1]]},{"g":[1,3,6],"s":[10,11,52,53,54,109,112,116,117,119,123,125,126,128,131,260,262,263,264,265,266,271,272,273,276,277,278,279,281,282,285,287,352,419],"e":[6]},{"g":[1,3,6],"s":[10,11,52,54,108,109,111,112,113,115,117,119,121,122,123,125,128,131,133,262,263,272,273,277,278,282,284,287,289,342,384],"e":[6],"x":[[263,1],[52,1],[109,1],[287,2],[277,1]]},{"g":[1,3,6],"s":[10,11,52,53,54,108,109,110,111,112,113,114,115,116,118,119,120,121,122,123,124,125,126,127,128,130,131,132,133,201,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289,352,353,354,355,420],"e":[6],"x":[[10,1]]},{"g":[1,3,6],"s":[10,53,112],"e":[6]},{"g":[1,3,6,10],"s":[10,53,109,111,112,117,120,122,123,124,126,128,131,133,271,277,282,354],"e":[6]},{"g":[1,3,6,10],"s":[109,112,119,124],"e":[6],"x":[[112,1]]},{"g":[1,3,6,10],"s":[108,109,112,116,122,123,124,125,126,131,133,274,277,282,289,401],"e":[6]},{"g":[1,3,6,10],"s":[11,52,53,109,112,114,116,117,121,125,126,128,131,133,267,277,280,281,282,287,289],"e":[6]},{"g":[1,3,6,10],"s":[10,11,52,53,54,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,124,125,126,127,128,130,131,132,133,260,262,263,265,271,272,273,274,275,276,277,278,279,280,281,282,284,285,287,288,289,342,353,354,355,426],"e":[6]},{"g":[1,3,6,10],"s":[10,52,53,108,109,112,117,119,120,121,125,126,133,277,281,282,289,354,355],"e":[6]},{"g":[1,3,6,10],"s":[114,263,339,358,363,368,369,372,373,378,414,419,426],"e":[6]},{"g":[1,3,6,10],"s":[9,10,52,53,109,110,112,117,118,120,121,122,124,125,132,141,201,256,272,273,274,276,277,280,282,289,339,354,355,382,387],"e":[6]},{"g":[1,3,6,31],"s":[10,11,53,108,109,110,112,117,123,125,128,271,274,282,288,353],"e":[6]},{"g":[1,3,6,43],"s":[10,11,52,53,54,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,130,131,132,133,262,263,264,265,267,268,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,287,288,289,342,353,354,355],"e":[6]},{"g":[1,3,6,45],"s":[10,74,109,112,132,145,331],"e":[6],"x":[[112,1]]},{"g":[1,3,6,48],"s":[10,112],"e":[6],"x":[[53,1]]},{"g":[1,3,6,49],"s":[10,52,53,108,109,110,112,115,116,117,119,121,122,123,125,128,133,271,275,277,278,280,281,282,287,288,289,354,355],"e":[6]},{"g":[1,3,6,56],"s":[10,52,53,109,110,111,112,117,123,277,282],"e":[6]},{"g":[1,3,6,64],"s":[10,53,109,110,111,112,114,116,117,119,121,122,123,124,125,128,131,268,277,282,355],"e":[6]},{"g":[1,3,8],"s":[13,20,137,140,357,358,362,363,366,367,369,370,372,373,376,377,378],"e":[8],"x":[[20,3]]},{"g":[1,3,8],"s":[13,25,27,38,40,61,134,136,137,356,357,358,361,362,363,364,365,366,367,368,369,370,371,372,373,374,375,376,377,378,380,382,383,385,386,388],"e":[8]},{"g":[1,3,8],"s":[13,135,137,138,356,358,363,365,366,367,369,370,372,376,377,378,381,382,387],"e":[8],"x":[[363,2],[20,1]]},{"g":[1,3,8],"s":[13,138,358,362,363,364,365,366,367,369,370,371,373,377,378,379,382,384,386],"e":[8]},{"g":[1,3,8],"s":[13,134,136,137,139,356,357,358,359,361,362,363,364,365,366,367,368,369,370,372,373,374,376,377,378,379,380,381,382,384,387],"e":[8]},{"g":[1,3,8,27],"s":[13,21,25,27,56,58,59,90,112,136,137,138,140,143,356,357,358,359,361,362,363,364,367,368,369,370,372,373,374,375,376,377,378,379,380,381,382,383,387,388,389,421],"e":[8],"x":[[20,3],[367,2]]},{"g":[1,3,8,56],"s":[13,134,135,136,137,139,356,357,358,360,361,362,363,364,366,367,368,369,370,371,372,373,375,376,377,378,381,386,388],"e":[8],"x":[[376,1]]},{"g":[1,3,8,64],"s":[13,21,27,56,59,136,137,138,139,356,357,358,361,362,363,364,366,367,368,369,370,371,372,373,374,375,376,377,379,380,381,382,387,388],"e":[8]},{"g":[1,3,11,32,52],"s":[24,144,390,391],"e":[32]},{"g":[1,3,27],"s":[35],"e":[]},{"g":[1,3,32],"s":[24,142,390,391,393],"e":[32]},{"g":[1,3,45],"s":[2,13,20,25,27,29,35,58,72,74,77,80,83,90,92,112,129,132,134,136,140,157,170,199,210,327,328,331,332,333,335,336,337,338,340,342,347,356,357,358,360,361,363,364,365,366,367,368,369,370,371,372,373,374,375,376,377,385,386,388],"e":[],"x":[[74,4]]},{"g":[1,4,7],"s":[1,2,5,28,29,30,60,72,78,149,155,163,392,394,395,396,397],"e":[4]},{"g":[1,4,7],"s":[0,1,2,5,20,28,59,72,90,149,153,155,160,163,167,168,224,290,335,394,395,396,397,399],"e":[4],"x":[[394,17],[20,7],[5,1],[396,2],[168,2]]},{"g":[1,4,7],"s":[0,2,4,5,28,30,157,158,163,164,171,214,394,396,397,398,399,400,402],"e":[4]},{"g":[1,4,7],"s":[5,30,60,147,155,160,165,168,171,220,329,394,395,396,397,399],"e":[4],"x":[[395,1],[163,2],[20,31],[396,1],[155,2],[160,1]]},{"g":[1,4,7],"s":[2,5,29,30,72,155,159,163,395,396,397],"e":[4]},{"g":[1,4,7],"s":[4,5,30,56,59,72,83,148,152,155,221,330,395,397],"e":[4]},{"g":[1,4,7],"s":[5,21,155,210,213],"e":[4]},{"g":[1,4,7],"s":[0,1,2,5,28,30,75,78,148,149,155,157,163,168,171,208,394,396,397,399],"e":[4]},{"g":[1,4,7],"s":[0,2,3,4,5,29,30,56,72,74,77,78,84,155,163,182,193,205,212,220,227,232,330,335,394,395,396,397,426],"e":[4]},{"g":[1,4,7],"s":[0,1,2,4,5,11,20,21,28,29,30,56,57,59,72,146,147,148,149,152,153,156,157,158,159,160,162,163,164,169,170,171,190,195,214,219,221,222,224,231,232,260,290,291,330,376,384,394,395,396,397,398,399,400,402,419,421,444],"e":[4]},{"g":[1,4,7],"s":[4,5,20,21,30,56,148,155,290,330,395,396,397,398,402],"e":[4]},{"g":[1,4,7],"s":[2,5,29,30,56,57,59,72,74,82,83,90,91,147,148,153,155,160,163,168,173,213,214,224,231,327,330,331,335,376,394,395,396,397,398,399,401,421],"e":[4],"x":[[398,1],[5,1]]},{"g":[1,4,7],"s":[0,2,3,4,5,28,29,30,56,58,59,72,78,83,87,90,148,152,155,163,171,181,192,193,207,211,214,216,220,225,330,335,376,395,396,397,400,402,423],"e":[4]},{"g":[1,4,7],"s":[5,29,30,72,155,210,214,395,396],"e":[4]},{"g":[1,4,7],"s":[5,20,30,56,59,155,260,290,291,394,395,396,398,419,421],"e":[4]},{"g":[1,4,7],"s":[5,335],"e":[4]},{"g":[1,4,7],"s":[0,1,2,3,4,5,21,29,30,56,58,59,78,149,155,163,167,168,291,330,331,376,384,394,395,396,397,401,403,421,426],"e":[4]},{"g":[1,4,7],"s":[0,1,2,4,5,28,29,30,60,147,148,155,160,162,166,167,168,173,180,181,221,394,395,396,397,398,399,400,402,403,444],"e":[4]},{"g":[1,4,7],"s":[2,5,29,30,74,75,83,90,148,155,207,335,396,397],"e":[4]},{"g":[1,4,7,9],"s":[1,2,5,10,12,20,28,29,30,52,57,58,59,66,72,74,77,78,81,90,148,149,152,153,163,168,173,178,179,180,181,182,194,216,221,223,224,260,291,327,332,333,334,335,336,376,394,395,396,397,398,399,400,403,406,426],"e":[9],"x":[[30,3],[1,2],[29,1],[5,1],[224,1],[72,1]]},{"g":[1,4,7,9],"s":[0,1,2,4,5,10,21,28,29,30,56,72,78,146,148,155,158,163,168,173,174,178,181,220,221,330,394,395,396,397,398,402,403],"e":[9]},{"g":[1,4,7,9],"s":[0,1,2,4,5,30,155,163,395,396,397],"e":[9]},{"g":[1,4,7,9,36],"s":[0,1,2,28,30,78,147,149,153,155,157,160,163,394,395,396,397,398,399,400],"e":[9]},{"g":[1,4,7,25],"s":[0,2,3,4,5,29,30,78,148,152,155,171,193,220,394,396],"e":[4]},{"g":[1,4,7,36],"s":[0,2,4,5,29,72,74,149,153,155,160,163,330,394,395,396,397],"e":[4],"x":[[20,1]]},{"g":[1,4,7,36],"s":[0,2,4,5,21,30,56,72,83,87,148,149,153,155,158,164,183,195,202,205,221,224,330,376,392,394,396,397,398,399,400,402],"e":[4]},{"g":[1,4,9,11],"s":[0,2,173,176,403],"e":[9]},{"g":[1,4,9,11],"s":[0,1,2,5,28,30,78,163,165,172,174,178,181,222,300,396,397,403,406],"e":[9],"x":[[30,1]]},{"g":[1,4,9,12],"s":[1,2,77,78,81,82,83,163,166,168,173,178,181,331,394,397,398,401,404,444],"e":[9]},{"g":[1,4,9,13],"s":[1,2,5,18,20,29,30,72,78,176,177,190,316,395,444],"e":[9],"x":[[190,4]]},{"g":[1,4,9,13],"s":[0,2,4,5,29,30,163,172,175,396],"e":[9]},{"g":[1,4,9,13],"s":[1,5,30],"e":[9]},{"g":[1,4,9,18],"s":[1,2,3,4,5,28,29,30,56,78,80,81,83,163,165,168,174,179,180,181,192,193,197,200,205,220,221,330,396,397,401],"e":[9]},{"g":[1,4,9,18],"s":[2,3,5,30,56,83,163,178,181,192,193,200,397,401],"e":[9],"x":[[200,1]]},{"g":[1,4,9,18],"s":[0,1,2,5,8,13,18,21,22,23,25,28,29,30,44,56,58,59,65,72,163,178,181,376,396,397],"e":[9]},{"g":[1,4,9,30],"s":[0,1,2,5,30,72,78,80,81,82,83,155,163,168,173,174,178,179,180,224,226,327],"e":[9],"x":[[2,1]]},{"g":[1,4,11],"s":[3,5,14,29,30,72,83,90,168,173,183,195,214,221,222,224,300,335,397,401,403,406,428,435],"e":[4],"x":[[395,6],[20,4],[5,2],[403,21],[396,1]]},{"g":[1,4,11],"s":[0,1,2,5,29,30,74,75,83,84,87,90,152,171,173,182,205,214,220,224,330,335,396,403],"e":[4]},{"g":[1,4,12],"s":[4,5,185],"e":[4]},{"g":[1,4,12],"s":[5,395],"e":[4]},{"g":[1,4,12],"s":[5,185],"e":[4]},{"g":[1,4,13],"s":[0,2,3,5,21,30,56,72,75,83,90,150,155,163,207,211,214,223,330,335,394,396,400,401,406,444],"e":[4]},{"g":[1,4,13],"s":[0,1,2,4,5,10,18,20,21,29,30,56,59,72,148,152,155,175,176,177,182,190,192,193,212,232,316,330,370,395],"e":[4]},{"g":[1,4,13],"s":[2,5,8,10,14,16,18,19,21,22,29,30,56,58,64,65,315,316,359,369,397,426,431,441,444,446],"e":[4]},{"g":[1,4,13],"s":[1,2,5,18,20,21,29,30,78,155,160,175,176,177,182,187,188,221,232,395,396,444],"e":[4],"x":[[5,2]]},{"g":[1,4,16],"s":[4,5,20,21,29,30,56,57,59,72,80,149,182,208,214,221,231,395,396,397,444],"e":[4],"x":[[21,2],[20,2],[5,2],[444,2],[4,1],[322,1],[24,1]]},{"g":[1,4,18],"s":[2,4,5,20,29,84,178,188,194,195,214,219,221,224,232,395],"e":[4],"x":[[29,1],[20,4]]},{"g":[1,4,18],"s":[2,4,5,30,72,74,75,83,90,178,188,194,202,210,214,221,224,225,271,331,395],"e":[4]},{"g":[1,4,18],"s":[0,1,2,5,21,27,30,56,57,58,59,60,80,83,165,178,192,193,195,200,220,224,272,330,335,376,394,396,426],"e":[4]},{"g":[1,4,18],"s":[2,3,5,21,29,30,60,72,155,171,182,192,197,207,211,213,218,220,223,330,331,335],"e":[4]},{"g":[1,4,18],"s":[2,3,5,76,84,205],"e":[4]},{"g":[1,4,18],"s":[2,5,29,83,179],"e":[4]},{"g":[1,4,18],"s":[4,5],"e":[4]},{"g":[1,4,18],"s":[5,72,74,83,90,145,205,335],"e":[4]},{"g":[1,4,18],"s":[5,29,195,395],"e":[4]},{"g":[1,4,20],"s":[2,5,10,30,53,117,205,330,426],"e":[4]},{"g":[1,4,20],"s":[2,5,30,56,72,78,80,83,87,90,152,155,163,171,181,182,192,193,197,201,205,206,207,211,216,220,223,224,330,335,368,384,421],"e":[4]},{"g":[1,4,20],"s":[5],"e":[4]},{"g":[1,4,20],"s":[2,4,5,29,181,205],"e":[4]},{"g":[1,4,20],"s":[2,5,29,30,68,75,196,201,203,204,207,224],"e":[4]},{"g":[1,4,20],"s":[2,5,29,30,35,56,59,72,75,83,90,155,202,205,207,224,330,335],"e":[4]},{"g":[1,4,20,46],"s":[4,5,21,30,42,56,72,74,75,83,84,90,158,164,187,195,202,205,206,211,219,221,223,224,225,232,330,335,342,395,401],"e":[4]},{"g":[1,4,21],"s":[1,2,5,22,29,72,83,84,88,90,153,212,401],"e":[4]},{"g":[1,4,21],"s":[2,5,83,335],"e":[4]},{"g":[1,4,21],"s":[0,2,4,5,19,21,28,29,30,56,60,64,69,72,74,78,80,83,84,87,90,91,148,149,150,152,155,156,158,159,163,166,167,172,174,177,180,185,192,193,195,196,198,201,202,204,205,208,209,212,213,214,215,217,219,221,223,227,231,232,315,325,330,331,332,335,359,368,394,395,402,405,426],"e":[4],"x":[[30,1],[29,1]]},{"g":[1,4,21],"s":[4,5,29,42,72,75,87,90,148,149,187,189,190,205,207,208,212,214,220,221,325],"e":[4]},{"g":[1,4,21],"s":[2,3,5,29,30,75,154,208,219,224,232,395,401,444],"e":[4]},{"g":[1,4,22],"s":[5,29],"e":[4]},{"g":[1,4,22],"s":[0,1,2,3,4,5,20,21,28,29,30,56,58,59,60,61,65,72,74,75,78,80,83,84,85,87,88,90,148,152,155,158,159,160,171,173,175,182,183,187,190,191,192,193,195,197,198,207,210,211,212,213,215,216,218,220,222,223,224,225,226,227,230,231,232,251,291,326,328,329,330,331,332,335,342,376,394,395,396,398,401,405,444,448],"e":[4],"x":[[57,1],[20,6],[5,21],[405,6],[396,1]]},{"g":[1,4,22],"s":[2,4,5,29,58,59,88,90,213,214,232,376,395,405],"e":[4]},{"g":[1,4,24],"s":[1,2,4,5,8,10,13,14,18,20,21,23,25,28,29,30,35,56,58,59,60,61,62,63,65,66,72,74,75,83,84,85,90,148,153,155,158,160,163,174,195,202,205,208,213,214,217,219,221,224,230,231,232,260,291,300,314,325,330,342,370,376,384,392,394,395,396,397,405,406,421,422,444],"e":[4]},{"g":[1,4,24],"s":[1,2,3,4,5,20,21,29,30,33,56,59,74,75,77,84,152,178,210,216,219,252,330,333,335,376,384,395,421],"e":[4],"x":[[363,1],[33,1],[38,1]]},{"g":[1,4,24],"s":[4,5,30,72,75,87,90,148,149,205,214,220,221,395],"e":[4]},{"g":[1,4,24],"s":[0,2,3,4,5,29,30,72,78,84,87,90,148,152,155,163,171,182,190,192,193,197,207,211,212,215,216,217,220,221,223,225,232,395],"e":[4]},{"g":[1,4,26],"s":[0,2,5,30,181,221,397],"e":[4]},{"g":[1,4,26],"s":[3,5,20,29,30,40,42,52,53,56,58,72,78,80,83,87,90,155,163,171,182,192,193,197,207,212,216,219,220,223,225,330,358,395,426],"e":[4],"x":[[20,14]]},{"g":[1,4,29],"s":[5,29,155,182,395,406],"e":[4]},{"g":[1,4,30],"s":[4,5,74,75,84,187,195,202,207,214,221,224,232,395],"e":[4]},{"g":[1,4,30],"s":[0,1,2,3,4,5,28,29,30,56,59,68,70,71,72,74,75,77,78,80,83,84,85,87,88,90,147,148,149,152,153,155,156,157,158,163,165,171,175,181,182,183,185,187,190,192,193,194,195,197,200,202,205,206,207,208,211,212,213,214,215,216,219,220,221,222,223,225,226,227,228,231,232,327,394,395,405],"e":[4]},{"g":[1,4,30],"s":[0,2,5,29,56,72,74,75,83,84,155,160,163,171,181,193,200,201,207,214,394,395,397,401,431],"e":[4]},{"g":[1,4,30],"s":[1,2,4,5,29,30,72,75,82,90,181,205,214,224,395],"e":[4]},{"g":[1,4,33],"s":[2,5,20,29,30,72,75,210,214,228,229,395],"e":[4],"x":[[20,1],[5,1],[59,1]]},{"g":[1,4,33],"s":[3,5,30,84,224,227],"e":[4]},{"g":[1,4,34],"s":[5,21,28,29,72,195,227,232,329,330,395,396,405,444],"e":[4]},{"g":[1,4,40],"s":[3,5,84,216,231,395,405],"e":[4]},{"g":[1,4,40],"s":[1,5,20,21,23,29,30,56,57,59,147,149,182,195,213,214,216,224,230,289,330,376,394,395,396,398],"e":[4],"x":[[395,2],[30,2],[8,1],[20,38],[5,28],[230,2]]},{"g":[1,4,44],"s":[0,1,2,3,4,5,28,29,30,72,78,80,83,87,90,148,152,154,155,163,171,181,182,192,193,197,207,211,212,216,220,223,225,330,394,395,396,405,406],"e":[4]},{"g":[1,5,7,36,63],"s":[8,238,249,414],"e":[5]},{"g":[1,5,13],"s":[6,7,8,32,33,34,40,42,44,45,47,409],"e":[5]},{"g":[1,5,13,28,55],"s":[7,8,29,31,32,33,34,42,45,48,49,58,93,99,104,233,234,238,240,248,249,252,339,342,350,351,376,401,409,410],"e":[5]},{"g":[1,5,16],"s":[6,7,8,32,39,41,44,50,97,233,237,238,240,242,244,245,246,249,250,251,252,257,410,411,412],"e":[5]},{"g":[1,5,16],"s":[6,7,8,32,39,41,44,50,94,97,233,236,238,240,242,244,245,246,249,250,251,252,257,411,412],"e":[5]},{"g":[1,5,16],"s":[7,8,9,34,39,41,44,95,105,233,236,237,240,241,242,246,249,252,408,410,411,412,414],"e":[5]},{"g":[1,5,16],"s":[44,240,242,411],"e":[5]},{"g":[1,5,16],"s":[6,7,8,9,32,34,39,41,44,236,237,238,239,241,242,243,244,250,252,254,259,411,412],"e":[5]},{"g":[1,5,16],"s":[6,7,8,39,41,44,93,97,104,233,236,237,238,240,242,244,245,252,342,348,411,412],"e":[5]},{"g":[1,5,16],"s":[6,7,8,32,39,41,44,236,237,238,239,240,241,243,244,411,412],"e":[5]},{"g":[1,5,16,35],"s":[6,8,42,44,236,240,242,411,412],"e":[5]},{"g":[1,5,16,35],"s":[8,34,39,41,42,44,236,240],"e":[5]},{"g":[1,5,18],"s":[6,7,8,9,33,34,36,40,42,43,44,47,93,94,95,96,97,103,105,106,246,251,252,255,256,257,259,410],"e":[5]},{"g":[1,5,18],"s":[6,7,8,32,34,36,42,43,47,94,97,233,238,240,245,248,250,251,252,254,257,414,418],"e":[5]},{"g":[1,5,20,59,60],"s":[7,8,415],"e":[5]},{"g":[1,5,21,53],"s":[8,26,249,345],"e":[5]},{"g":[1,5,21,53],"s":[8,26,101,102,233,238,248,252,258,345],"e":[5]},{"g":[1,5,22],"s":[7,8,42,246,251,259],"e":[5]},{"g":[1,5,22],"s":[6,7,8,9,29,31,32,33,34,40,41,42,43,44,47,48,50,51,56,58,94,97,103,214,233,238,240,245,246,249,250,252,254,255,256,257,410,417],"e":[5],"x":[[8,1],[250,1]]},{"g":[1,5,24],"s":[6,7,8,9,10,11,16,19,21,24,26,31,32,33,34,36,38,40,41,42,43,44,47,50,53,56,58,59,94,97,238,240,246,248,249,250,253,254,255,257,347,351,376,409,410,418],"e":[5]},{"g":[1,5,24],"s":[6,7,8,9,10,21,34,41,42,44,97,240,246,250,252,254,255,256,257,277,351,363,410,414],"e":[5]},{"g":[1,5,29],"s":[6,7,8,10,14,21,32,33,34,40,41,42,43,48,51,94,233,238,240,245,246,249,250,251,252,257,298,406,407,409],"e":[5]},{"g":[1,5,33],"s":[6,7,8,9,10,14,16,19,21,24,26,29,31,32,33,34,35,36,38,40,41,42,43,44,45,47,48,49,50,51,56,58,59,93,94,97,101,182,233,238,240,245,246,249,250,251,252,253,256,257,342,343,363,376,407,408,409,410,414,417,428],"e":[5]},{"g":[1,5,34,67,68],"s":[5,6,7,8,16,19,22,26,29,33,34,35,38,40,41,42,43,44,46,47,48,49,50,51,58,59,93,94,95,96,97,98,99,101,102,103,104,105,106,107,182,233,234,238,240,245,246,248,250,251,254,255,257,258,259,339,340,343,351,358,363,376,407,408,409,410,414,416,417,418,428],"e":[5]},{"g":[1,5,44],"s":[6,7,8,26,29,31,32,33,34,36,37,38,40,41,42,43,44,45,47,48,49,50,51,56,58,59,94,97,233,238,240,245,246,249,250,251,252,254,255,258,339,343,350,351,361,376,377,410,414,416,418],"e":[5]},{"g":[1,5,44],"s":[6,7,8,32,33,34,40,42,43,50,62,233,238,246,249,250,254,257,345,409,418],"e":[5]},{"g":[1,5,69],"s":[6,7,8,32,41,50,97,100,233,238,240,245,246,249,250,251,252,257],"e":[5]},{"g":[1,6,7],"s":[10,53,55,115,261,262,263,264,265,266,290,419],"e":[6]},{"g":[1,6,7],"s":[260],"e":[6]},{"g":[1,6,7,25],"s":[10,52,53,109,115,116,117,125,128,260,271,277,278,280,281,282,287,289,352,419],"e":[6]},{"g":[1,6,7,25,41],"s":[10,52,53,54,109,115,116,117,123,125,128,260,268,277,278,281,282],"e":[6],"x":[[54,3],[52,5],[109,1],[287,1],[128,1],[277,13],[260,4],[10,38],[285,3],[53,19],[130,3],[289,1]]},{"g":[1,6,7,54],"s":[10,109,111,112,117,260,277,282],"e":[6]},{"g":[1,6,7,57],"s":[10,52,53,112,117,128,260,271,280,281,282,288],"e":[6]},{"g":[1,6,7,58],"s":[10,11,53,260,419],"e":[6]},{"g":[1,6,12,65],"s":[10,11,52,53,54,109,112,114,117,122,125,128,130,271,272,273,274,276,277,278,279,280,281,282,284,285,287,352],"e":[6],"x":[[112,1]]},{"g":[1,6,13,28],"s":[5,10,52,53,83,108,109,111,112,117,118,126,128,132,133,189,260,263,266,269,270,271,273,277,282,287,334,335,336],"e":[6],"x":[[52,1]]},{"g":[1,6,16],"s":[52,53,54,270,282,322],"e":[6]},{"g":[1,6,16],"s":[10,269],"e":[6]},{"g":[1,6,18],"s":[10,11,52,53,54,108,109,110,111,112,113,115,116,117,118,119,120,121,122,123,124,125,126,127,128,130,131,132,193,260,262,265,267,272,273,274,275,276,277,278,279,280,281,282,284,285,287,288,289,352,353,354,355,420],"e":[6]},{"g":[1,6,18],"s":[10,52,53,109,111,112,115,116,117,123,126,128,194,267,271,273,274,277,281,282,284,285,287,288,289],"e":[6]},{"g":[1,6,20,46],"s":[10,11,52,53,109,111,112,115,116,117,119,123,124,125,126,128,260,267,268,271,272,277,278,279,281,282,285,287,288,289],"e":[6]},{"g":[1,6,20,46],"s":[10,11,52,53,54,109,111,112,117,118,120,121,122,123,124,125,126,127,128,265,267,270,271,272,277,280,282,284,285,289,352,401],"e":[6]},{"g":[1,6,21],"s":[10,52,112,117,123,128,131,287,342,352],"e":[6]},{"g":[1,6,22,66],"s":[10,52,53,54,109,110,111,112,115,117,123,124,126,128,267,271,277,278,282,286,287,420],"e":[6],"x":[[420,20],[53,1]]},{"g":[1,6,24,61],"s":[10,11,52,53,54,109,110,111,112,114,115,116,117,119,121,122,123,124,125,126,128,131,132,133,262,263,264,265,267,268,271,272,273,274,276,278,279,280,281,282,283,284,285,286,287,288,289,347,352,354,355,420],"e":[6],"x":[[52,7],[287,4],[260,1],[10,181],[53,108],[266,1]]},{"g":[1,6,24,61],"s":[5,10,11,42,52,53,83,90,109,110,111,112,115,116,117,119,122,123,124,125,126,128,131,132,262,263,265,267,271,272,273,274,276,277,279,280,281,282,284,285,287,288,289,330,335,342,352],"e":[6]},{"g":[1,6,26],"s":[10,11,52,53,112,117,125,267,277,282,352,419],"e":[6]},{"g":[1,6,26],"s":[10,11,52,53,54,109,112,117,122,131,262,265,267,277,281,282,285,287,289,354],"e":[6]},{"g":[1,6,26],"s":[10,11,52,53,54,109,110,111,112,115,116,117,118,119,120,121,122,124,125,127,130,131,132,262,263,265,267,271,273,275,277,279,280,282,284,285,287,289,352,353,354,355],"e":[6]},{"g":[1,6,26],"s":[10,11,52,53,54,109,111,112,115,116,117,118,119,120,121,122,124,125,127,130,131,132,262,263,265,267,270,271,272,273,274,275,277,279,280,281,284,285,287,289,352,353,354,355,422],"e":[6]},{"g":[1,6,30],"s":[10,53,109,112,117,124,125,128,277,282],"e":[6]},{"g":[1,6,33],"s":[10,11,53],"e":[6]},{"g":[1,6,33],"s":[10,11,27,52,53,54,109,111,112,115,117,267,273,277,284,287,289,352,372],"e":[6],"x":[[428,1],[14,2],[10,40],[5,1],[53,3],[284,7],[19,2]]},{"g":[1,6,34],"s":[10,53,277,287],"e":[6]},{"g":[1,6,34,67,68],"s":[10,11,52,53,54,111,112,115,116,117,131,262,267,271,273,276,277,278,279,280,285,286],"e":[6],"x":[[52,1],[10,1],[53,10]]},{"g":[1,6,40],"s":[10,11,52,53,54,109,112,124,127,131,265,272,273,277,289,353],"e":[6]},{"g":[1,6,40],"s":[10,11,52,53,54,109,110,112,116,117,120,121,122,123,124,125,126,128,131,260,262,272,273,274,277,278,280,281,282,285,287,288,352,354,355],"e":[6]},{"g":[1,7,17],"s":[5,12,21,25,28,29,30,56,57,58,59,60,61,66,147,148,149,152,155,156,158,160,163,260,291,376,394,395,396,397,398,400,402,419,421,422],"e":[17]},{"g":[1,7,19],"s":[20,21,56,57,58,59,63,155,160,165,214,216,290,300,316,325,397,421,422,423,424,435],"e":[19],"x":[[20,1]]},{"g":[1,11,15],"s":[8,10,14,21,293,294,295,296,298,426,427,428,429,431,432,433,434],"e":[15]},{"g":[1,11,15],"s":[14,292,294,295,296,297,298,307,401,426,427,428,429,430,431,432,434],"e":[15]},{"g":[1,11,15],"s":[],"e":[15]},{"g":[1,11,15],"s":[14,298,425,431,432,434],"e":[15]},{"g":[1,11,15],"s":[14,431],"e":[15]},{"g":[1,11,15],"s":[14,15,293,299,426,428,431,432,434],"e":[15]},{"g":[1,11,15],"s":[8,10,14,51,53,54,56,254,295,300,369,425,426,427,428,431,432,433,434,435],"e":[15]},{"g":[1,11,15],"s":[14,293,297,298,426,427,428,429,431,432,433,434],"e":[15]},{"g":[1,11,19],"s":[14,15,20,21,29,30,56,57,58,60,61,62,65,182,314,325,358,359,367,369,370,376,378,384,392,396,403,421,422,428,435,446],"e":[19],"x":[[20,1],[403,5],[62,2],[435,4]]},{"g":[1,11,50],"s":[15,436],"e":[50]},{"g":[1,12,14],"s":[16,307,309,310,311,312,313,319,440,441,442],"e":[14]},{"g":[1,12,14],"s":[16,304,306,309,319,437,441,442],"e":[14],"x":[[442,1]]},{"g":[1,12,14],"s":[16,19,52,303,306,307,309,312,319,326,440,441,442],"e":[14]},{"g":[1,12,14],"s":[16,306,311,313,319,437,442,443],"e":[14]},{"g":[1,12,14],"s":[16,305,311,319,440,441,442],"e":[14]},{"g":[1,12,14],"s":[14,16,19,173,187,189,190,212,293,298,302,303,304,305,306,308,309,310,311,312,313,316,317,319,426,427,428,429,430,431,433,434,437,440,441,442,443],"e":[14]},{"g":[1,12,14],"s":[16,306,319,437,441,442],"e":[14]},{"g":[1,12,14],"s":[16,302,303,304,310,311,312,313,319,441,442],"e":[14]},{"g":[1,12,14],"s":[14,16,19,22,302,306,309,311,312,313,319,322,437,441,442,443],"e":[14]},{"g":[1,12,14],"s":[16,302,306,309,312,441,442],"e":[14]},{"g":[1,12,14],"s":[16,302,303,304,305,306,307,308,309,310,311,313,319,427,437,440,441,442],"e":[14],"x":[[16,1]]},{"g":[1,12,14],"s":[16,302,303,306,309,311,315,319,437,439,440,441,442,443],"e":[14]},{"g":[1,12,19],"s":[2,8,16,20,21,22,23,25,29,30,56,57,58,59,60,61,62,64,65,185,300,325,358,376,384,392,396,421,422,435],"e":[19],"x":[[56,1]]},{"g":[1,13],"s":[2,5,8,10,14,16,18,19,21,22,29,30,56,58,64,65,155,177,189,298,306,316,322,359,369,395,397,409,426,428,431,441,444,446],"e":[]},{"g":[1,13,23,28],"s":[18,21,56,58,64,189,446],"e":[23]},{"g":[1,13,28,42],"s":[19],"e":[42],"x":[[19,1]]},{"g":[1,13,42],"s":[19,317],"e":[42],"x":[[14,1],[19,67]]},{"g":[1,14,26],"s":[16,19,302,303,304,307,312,313,440,441,442],"e":[14]},{"g":[1,16,35,37],"s":[2,8,10,14,16,19,21,22,41,44,236,239,240,243,270,321,322,324,342],"e":[37]},{"g":[1,16,35,37],"s":[322],"e":[37]},{"g":[1,16,35,37],"s":[10,14,16,19,21,22,240,269,270,320,321,323,324],"e":[37]},{"g":[1,16,37,62],"s":[14,16,19,22,322,324],"e":[37]},{"g":[1,16,37,62],"s":[14,16,19,21,22,25,41,44,240,320,322,323],"e":[37]},{"g":[1,19,21],"s":[18,21,22,29,56,57,58,59,60,61,62,63,210,211,291,300,314,376,384,392,421,422,435],"e":[19]},{"g":[1,22,51],"s":[0,2,5,14,21,25,28,29,30,57,58,59,61,62,66,214,304,306,330,368,369,374,384,392,396,397,400,401,405,410,422,426,441,442,448],"e":[51],"x":[[448,12],[20,34],[27,3],[56,1],[405,11],[59,3],[213,5]]},{"g":[2,3,4],"s":[341,423,424],"e":[4]},{"g":[2,3,4],"s":[74,337,400,405,444],"e":[4]},{"g":[2,3,4],"s":[1,3,4,5,20,21,28,29,30,56,59,155,335,336,376,377,389,392,394,395,396,405,426],"e":[4],"x":[[20,5],[5,1],[72,1],[2,1],[396,2],[59,2]]},{"g":[2,3,4,9],"s":[35,40,53,56,58,59,61,64,65,358,366,367,368,369,370,372,374,376,384,392,394,395,396,402,405],"e":[9]},{"g":[2,3,4,9],"s":[27,86,129,329,334,338,342,356,358,364,366,369,372,374,388,423,445],"e":[9],"x":[[145,1],[74,3],[338,2]]},{"g":[2,3,4,9],"s":[4,107,278,414],"e":[9],"x":[[72,3],[327,2]]},{"g":[2,3,4,9],"s":[217,334,405,414,444],"e":[9]},{"g":[2,3,4,9,10],"s":[165,356,389],"e":[9],"x":[[20,1],[72,1]]},{"g":[2,3,4,9,27],"s":[20,91,191,192,205,338,384,405,415],"e":[9],"x":[[384,1],[334,1],[331,1],[336,1],[332,1],[394,2],[20,12],[5,3],[72,1],[90,4],[396,1],[338,1]]},{"g":[2,3,4,9,27],"s":[73,179,181,224,389],"e":[9],"x":[[72,1],[90,4]]},{"g":[2,3,4,45],"s":[2,5,8,13,21,29,30,42,54,56,59,72,74,83,90,145,327,328,331,334,335,336,342,359,361,377,395,401],"e":[4]},{"g":[2,3,4,45],"s":[5,74,77,145,331],"e":[4],"x":[[145,1],[74,1]]},{"g":[2,3,5],"s":[6,7,8,9,10,13,21,26,27,29,30,32,33,34,37,38,40,42,43,47,48,50,51,56,57,58,59,93,94,95,96,97,98,99,100,101,102,103,104,106,107,112,137,233,238,246,250,252,254,257,330,340,341,342,343,344,345,346,348,349,350,351,356,358,361,366,367,370,371,372,373,376,377,388,407,409,410,413,414,417],"e":[5]},{"g":[2,3,5],"s":[6,7,8,32,33,41,42,44,50,94,97,233,238,240,245,246,249,250,251,252,257,339,343,416],"e":[5]},{"g":[2,3,5,10],"s":[6,7,8,9,13,29,32,33,34,40,42,47,50,56,59,72,93,94,97,98,99,100,101,102,104,105,106,107,137,256,327,331,332,336,339,342,343,344,345,346,347,349,350,351,382,408,409,410,416],"e":[5],"x":[[97,1]]},{"g":[2,3,5,10],"s":[15,27,76,328],"e":[5],"x":[[33,1],[29,1],[8,8],[56,1],[34,1],[94,3]]},{"g":[2,3,5,10],"s":[6,7,8,10,11,13,21,32,33,34,38,40,41,42,47,50,56,62,94,97,100,101,137,330,339,342,345,349,351,358,362,363,364,366,367,368,369,370,377,378,379,381,382,384,386,389,410,416],"e":[5],"x":[[97,1]]},{"g":[2,3,5,10],"s":[8,32,34,36,50,51,56,97,99,100,101,102,107,233,236,339,340,341,342,343,345,358,407,418],"e":[5],"x":[[56,1]]},{"g":[2,3,5,10],"s":[8,33,38,42,43,45,62,94,97,99,100,101,102,105,106,339,341,342,343,344,349,350,351,352,368,369,373,377,378,379,381,382,407,408,409,413,417,418],"e":[5],"x":[[33,1],[379,1],[20,1],[97,1]]},{"g":[2,3,5,31],"s":[8],"e":[5],"x":[[8,1],[97,1]]},{"g":[2,3,5,31],"s":[6,7,8,10,13,16,19,21,27,29,30,33,34,42,43,44,47,48,52,53,56,58,59,61,65,94,97,134,137,246,252,277,330,335,352,357,358,359,361,362,363,367,368,369,370,372,373,374,375,376,377,378,382,408,410,421,426],"e":[5],"x":[[410,1],[421,3],[33,2],[56,1],[59,1]]},{"g":[2,3,5,39],"s":[6,7,8,32,33,41,42,46,47,50,51,95,97,100,102,104,105,107,241,339,342,343,349,350,351,414],"e":[5]},{"g":[2,3,5,39],"s":[8,32,33,42,104,341,342,343,348,350,351,413],"e":[5],"x":[[8,1],[416,1],[94,1]]},{"g":[2,3,5,43],"s":[6,7,8,32,33,34,40,41,42,43,44,47,50,93,94,95,97,101,102,104,105,106,107,233,235,238,240,245,246,249,250,251,252,257,339,341,342,343,345,348,349,351,352,409,410,413],"e":[5]},{"g":[2,3,5,43],"s":[6,7,8,9,31,32,33,34,40,41,42,44,47,50,59,93,94,96,97,98,99,100,101,104,105,106,107,233,235,240,245,246,250,251,252,253,256,257,259,339,341,342,343,345,348,349,350,409,410,413,414,416,418],"e":[5]},{"g":[2,3,6,10],"s":[5,8,10,11,13,14,15,19,21,22,27,30,32,33,34,38,40,42,43,50,52,53,54,56,57,58,59,60,61,62,65,72,277,330,343,345,358,361,363,366,367,368,369,370,373,374,376,377,379,384,392,394,395,396,400,409,410,419,426,427],"e":[6]},{"g":[2,3,6,31],"s":[10,53,108,109,110,112,123,125,127,128,271,282,354,355],"e":[6],"x":[[53,1]]},{"g":[2,3,6,49],"s":[10,11,52,53,54,109,111,112,117,124,125,127,130,131,277,352,353,355,379],"e":[6],"x":[[10,4],[131,6]]},{"g":[2,3,6,49],"s":[10,11,52,53,54,108,109,110,111,112,114,117,122,123,124,125,126,127,128,131,133,271,277,281,282,285,289,352,353,354],"e":[6]},{"g":[2,3,8],"s":[13,14,18,21,25,27,32,35,40,42,56,57,58,59,61,134,135,136,137,138,139,141,327,334,339,342,357,358,359,361,362,363,364,365,366,367,368,369,370,371,372,373,374,375,376,377,378,379,380,381,382,383,384,386,387,388,389,392,426],"e":[8],"x":[[367,1]]},{"g":[2,3,8],"s":[13,27,40,56,59,134,135,136,137,138,139,140,330,331,356,358,359,360,361,362,363,364,366,367,368,369,370,371,372,373,374,375,376,377,378,379,380,381,382,384,385,387,388],"e":[8]},{"g":[2,3,8],"s":[13,21,22,25,27,29,35,42,45,48,56,57,58,59,60,61,62,65,135,136,137,138,139,141,330,332,339,343,356,357,359,361,362,363,364,365,366,367,368,369,370,371,372,373,374,375,376,377,378,379,380,382,383,384,385,387,388,389,392,421,435,446],"e":[8],"x":[[376,1],[20,1],[59,1]]},{"g":[2,3,8],"s":[13,20,27,29,42,56,59,60,65,138,189,315,331,358,361,365,366,368,369,370,372,373,376,377,378,379,382,383,384,389,392,421,446],"e":[8],"x":[[428,1],[20,10],[27,1],[59,2]]},{"g":[2,3,8],"s":[13,20,27,134,357,363,364,366,367,369,370,372,373,375,377,378,380],"e":[8],"x":[[372,2],[20,2],[134,2]]},{"g":[2,3,8],"s":[25,27,29,32,33,34,38,40,42,44,47,56,58,59,61,62,66,94,97,134,135,139,141,300,331,337,339,340,342,347,352,356,372,373,374,376,380,383,385,388,407,408,410,416,417,422,447],"e":[8]},{"g":[2,3,8],"s":[13,56,59,61,62,65,134,137,138,141,343,347,356,357,358,359,361,363,364,365,366,367,368,369,370,372,375,376,377,378,379,380,382,383,384,385,387,388,392],"e":[8]},{"g":[2,3,8],"s":[5,13,20,21,23,27,56,59,134,136,137,138,140,347,356,357,358,361,362,364,366,367,368,369,370,371,372,373,376,377,380,382,385,388,392,395],"e":[8],"x":[[23,1],[372,1],[376,5],[20,10],[367,2],[13,14],[59,1]]},{"g":[2,3,8],"s":[13,47,59,136,137,138,343,356,357,358,359,360,361,362,363,366,367,368,369,370,371,372,373,374,376,377,378,379,380,381,382,384,386,387,388,392],"e":[8],"x":[[13,1]]},{"g":[2,3,8],"s":[13,14,30,33,40,43,56,59,135,137,356,358,361,366,367,368,369,370,371,373,376,377,378,384],"e":[8]},{"g":[2,3,8],"s":[13,16,18,21,25,27,29,30,42,56,57,58,59,61,62,65,136,137,138,316,330,343,356,357,358,359,361,362,363,364,365,367,368,369,370,371,372,373,374,375,376,377,378,379,381,382,384,385,386,387,388,389,392,421,422,435,441,444,446,447],"e":[8]},{"g":[2,3,8],"s":[13,134,137,138,358,361,362,363,366,368,369,370,372,373,374,376,377,378,381,382,387,388],"e":[8]},{"g":[2,3,8],"s":[8,14,20,25,27,28,29,30,35,40,42,57,59,61,65,72,134,141,155,160,330,334,343,356,357,360,364,371,372,374,380,383,388,389,395,405,408,421,422,426,428,431],"e":[8],"x":[[384,1],[20,9],[58,1]]},{"g":[2,3,8],"s":[5,14,16,18,19,20,22,23,25,27,29,30,33,35,40,42,43,57,59,61,66,72,134,135,136,141,291,298,315,322,327,330,332,334,343,349,356,357,375,380,381,383,386,388,389,395,396,405,419,421,426,428,430,431,432,433,434,435,444],"e":[8],"x":[[366,1],[370,1],[20,6],[13,1],[59,1]]},{"g":[2,3,8],"s":[13,20,21,27,56,58,59,137,358,362,363,365,366,367,368,369,372,373,376,377,378,382,384,385],"e":[8],"x":[[384,1],[369,1],[366,1],[382,1],[20,26],[27,14],[56,1],[134,1],[13,5],[59,3]]},{"g":[2,3,8],"s":[13,20,40,42,56,59,135,137,356,358,363,364,365,368,369,370,372,373,376,377,380,384],"e":[8],"x":[[363,2],[376,3],[370,2],[20,1],[13,1],[59,4]]},{"g":[2,3,8],"s":[13,20,27,43,65,135,137,138,330,332,339,342,356,357,358,359,360,362,363,364,365,366,367,368,369,370,371,373,374,376,377,378,379,380,381,382,384,387,388,392,441,446],"e":[8],"x":[[384,3],[369,1],[377,2],[20,3],[27,1],[367,1],[359,1]]},{"g":[2,3,8],"s":[13,20,27,35,42,52,56,59,65,134,137,141,330,334,345,356,357,358,359,360,363,365,366,367,368,369,370,372,374,376,377,378,379,381,382,384,385,388,389,392,405,421,422,433,435,446],"e":[8],"x":[[372,2],[369,2],[358,1],[20,2],[27,1],[13,1]]},{"g":[2,3,8],"s":[13,27,29,40,42,52,59,330,347,356,357,358,359,361,364,366,367,368,369,370,372,373,376,377,378,382,383,384,388,389,405],"e":[8],"x":[[27,1]]},{"g":[2,3,8],"s":[2,13,21,25,27,30,42,56,59,134,135,136,137,138,139,140,141,145,331,356,357,358,359,360,361,362,363,364,366,367,368,369,370,372,373,374,376,377,378,379,380,381,382,383,384,385,386,387,388,392,417],"e":[8]},{"g":[2,3,8],"s":[13,29,35,47,56,58,59,61,137,358,362,363,365,366,367,369,370,372,373,377,378,379,384],"e":[8],"x":[[363,1]]},{"g":[2,3,8],"s":[5,13,18,20,21,23,24,27,29,30,32,33,35,38,40,42,43,47,56,57,58,59,60,61,62,65,134,135,136,137,138,140,141,329,330,331,339,343,345,347,352,356,357,358,359,360,361,362,363,364,365,366,367,368,369,370,371,372,373,374,375,376,378,379,381,382,384,385,387,388,389,392,408,421,426,435,445],"e":[8],"x":[[372,1],[20,2],[367,1],[13,1],[59,1]]},{"g":[2,3,8],"s":[13,14,42,56,57,59,61,65,134,137,138,300,343,356,358,359,361,362,363,364,365,366,367,368,369,370,372,373,374,376,377,379,380,382,384,385,387,392,421,422,435,446],"e":[8]},{"g":[2,3,8],"s":[13,21,32,38,40,42,47,56,59,137,330,343,345,356,358,362,365,366,368,369,370,373,376,378,382,383,384,388,389,426,444,446],"e":[8]},{"g":[2,3,8],"s":[13,59,136,330,356,357,358,359,360,362,363,364,365,366,367,368,369,370,371,372,373,376,377,378,379,381,382,384,387,388,392,446],"e":[8],"x":[[20,1],[367,1]]},{"g":[2,3,8],"s":[13,21,27,56,59,61,138,141,343,345,356,361,364,366,369,372,373,374,375,377,379,383,388],"e":[8]},{"g":[2,3,8],"s":[8,13,20,21,25,28,29,30,35,42,56,57,59,61,62,63,65,136,137,138,139,141,155,330,341,343,345,356,357,358,359,361,362,363,364,365,366,367,368,369,370,372,373,374,375,376,377,378,379,380,383,384,385,387,388,389,390,392,421,422,446],"e":[8],"x":[[370,1],[59,1]]},{"g":[2,3,8,10],"s":[13,21,56,58,59,137,343,358,362,363,364,367,368,369,372,373,374,376,379,382],"e":[8]},{"g":[2,3,8,10],"s":[8,13,20,21,27,29,40,56,57,58,59,60,61,62,65,137,160,291,300,314,330,358,359,362,365,366,367,368,369,370,372,373,374,376,377,378,379,380,382,385,389,392,395,396,405,419,421,422,433,435,446],"e":[8],"x":[[373,4],[30,1],[334,1],[372,2],[369,9],[366,1],[57,1],[370,3],[382,1],[20,30],[27,4],[56,5],[405,2],[368,1],[59,12],[392,1]]},{"g":[2,3,8,10],"s":[13,137,358,362,367,368,369,370,377,378,382,384,386],"e":[8]},{"g":[2,3,8,10,38],"s":[13,25,27,56,66,343,356,366,368,370,375,376,385,388],"e":[8,38]},{"g":[2,3,8,27],"s":[13,20,21,22,27,28,38,44,56,58,59,65,72,90,112,124,136,137,138,139,141,143,356,357,358,362,363,364,367,369,370,371,372,373,374,375,376,377,378,379,380,381,382,383,384,385,388,422,446],"e":[8],"x":[[20,2],[27,1],[367,1],[13,1]]},{"g":[2,3,8,38],"s":[13,20,21,25,27,35,40,42,54,56,57,58,59,66,137,140,141,330,339,343,356,357,358,359,361,362,363,364,366,367,368,369,370,372,373,374,375,376,377,378,379,380,381,382,383,384,386,387,389,395],"e":[8,38],"x":[[25,1],[369,1],[20,4],[27,3],[13,2]]},{"g":[2,3,8,38],"s":[8,13,14,20,21,25,29,33,35,40,42,56,58,59,65,336,343,358,359,361,363,365,367,368,369,370,373,374,376,379,382,384,385,388,392,417,426,444],"e":[8,38],"x":[[20,4],[27,1]]},{"g":[2,3,10,32],"s":[24,56,97,142,144,391],"e":[32],"x":[[144,12],[391,2],[24,14]]},{"g":[2,3,10,32],"s":[24,142,144,390],"e":[32]},{"g":[2,3,19],"s":[5,8,13,18,20,21,27,28,29,30,35,40,42,47,56,57,58,59,60,61,62,65,66,72,87,137,300,314,316,329,330,352,358,359,361,362,363,366,367,368,369,370,372,373,374,376,378,380,382,384,389,395,397,405,406,417,419,421,422,435,446],"e":[19]},{"g":[2,3,32,39],"s":[24,144,390,391],"e":[32]},{"g":[2,4,7],"s":[0,1,5,28,30,147,149,153,155,157,160,163,165,168,170,329,395,396,397,398,399,400],"e":[4],"x":[[396,1]]},{"g":[2,4,7],"s":[0,2,3,4,5,20,28,29,30,56,58,59,60,72,78,80,83,85,87,90,148,152,155,158,160,163,171,176,181,182,190,192,193,195,197,207,211,212,215,216,219,220,221,223,225,232,329,330,331,335,363,370,376,384,392,394,396,397,400,404,405,406,419,426,444],"e":[4],"x":[[30,2],[421,1],[163,1],[20,41],[5,28],[405,1],[396,3],[155,1],[59,2],[160,7],[232,2]]},{"g":[2,4,7],"s":[0,1,2,4,5,21,28,30,56,57,60,61,72,147,149,155,160,163,330,369,384,394,395,397,398,399,400,405,406,419,444,446],"e":[4],"x":[[329,1],[20,1],[59,1]]},{"g":[2,4,7,9],"s":[0,1,2,3,4,5,8,10,13,18,21,25,28,29,30,52,53,56,58,59,60,61,62,65,66,72,146,147,148,149,152,155,160,163,165,167,168,171,173,174,178,179,181,182,189,220,290,291,330,331,359,363,368,370,374,376,377,384,392,394,395,396,399,400,401,402,403,404,406,419,421,444],"e":[9],"x":[[20,1]]},{"g":[2,4,7,9,25],"s":[0,2,28,30,72,148,155,157,158,160,163,231,394,395,396,399,402],"e":[9]},{"g":[2,4,7,9,36,63],"s":[0,1,2,4,5,10,21,28,29,30,52,53,56,59,60,62,65,66,72,147,148,149,153,155,157,160,163,165,168,171,173,290,291,329,330,392,394,396,397,398,400,402,403,419,444],"e":[9]},{"g":[2,4,7,9,57],"s":[0,1,2,4,5,13,18,20,21,27,28,29,30,56,57,59,60,63,65,78,149,152,155,160,163,168,173,178,181,182,221,231,290,291,327,330,331,335,359,368,370,377,384,392,394,395,396,397,399,403,404,405,406,419,421,426,444],"e":[9],"x":[[395,3],[30,1],[1,1],[20,1],[5,1],[396,2],[155,3],[160,1]]},{"g":[2,4,7,9,58],"s":[0,1,2,5,14,30,78,155,163,167,189,331,337,396,397,409,426,427,444],"e":[9]},{"g":[2,4,7,25,41],"s":[0,21,56,148,155,158,163,166,330,395,397,398],"e":[4],"x":[[20,1],[424,1],[423,1]]},{"g":[2,4,9,11],"s":[1,2,5,20,59,62,78,163,165,166,172,173,175,177,181,182,183,190,208,220,222,232,300,397,404,406,435],"e":[9],"x":[[20,1]]},{"g":[2,4,9,12,65],"s":[0,1,2,4,5,28,29,30,56,57,58,59,60,174,177,185,314,330,333,376,394,395,396,397,398,400,402,403,405,444],"e":[9]},{"g":[2,4,9,22],"s":[1,2,5,20,21,25,27,29,30,35,56,58,59,60,82,83,85,163,195,214,215,216,224,230,232,327,329,330,358,365,368,369,370,373,374,376,383,384,392,395,396,400,419,421,444],"e":[9],"x":[[20,10],[5,2],[56,1],[59,1]]},{"g":[2,4,9,29],"s":[0,1,2,3,4,5,8,10,11,13,14,18,21,22,23,25,28,29,30,51,53,56,57,58,59,60,61,62,72,89,148,155,160,163,168,173,181,182,187,192,193,213,220,222,232,254,300,330,331,363,370,376,384,392,394,395,396,397,398,400,403,435,444],"e":[9],"x":[[395,2],[20,1],[5,3],[2,1],[396,1]]},{"g":[2,5,7,54],"s":[2,5,6,7,8,9,10,13,19,21,29,30,31,32,33,34,35,38,40,41,42,43,44,47,48,50,56,58,59,65,93,94,97,101,104,233,240,246,250,252,254,255,256,257,291,330,335,339,342,343,344,345,352,359,361,363,366,367,370,376,377,384,392,409,410,414,416,418,426],"e":[5]},{"g":[2,5,11],"s":[6,7,8,13,21,30,32,40,41,52,54,56,58,59,72,238,330,342,345,347,359,366,367,370,376,377,389,395,413,414,418,426,427,441,447],"e":[5]},{"g":[2,5,13],"s":[2,5,6,7,8,10,11,13,16,18,19,21,26,29,30,31,32,33,34,35,36,37,39,40,41,42,43,44,45,46,47,48,49,50,51,56,58,59,61,64,65,94,97,99,100,101,104,233,234,235,237,238,240,245,246,248,249,250,251,252,254,257,258,315,316,330,339,343,345,346,350,351,352,369,370,376,384,401,407,410,412,414,416,417,421,444,445,446,447],"e":[5]},{"g":[2,5,13],"s":[6,7,8,26,30,31,33,34,36,38,42,44,47,49,50,56,97,233,236,238,246,248,250,252,253,330,409,411,444],"e":[5],"x":[[8,16]]},{"g":[2,5,16],"s":[6,7,8,9,32,39,41,44,50,236,237,238,239,240,242,243,244,252,257,410,412,414],"e":[5],"x":[[191,1],[412,12],[240,2],[322,1]]},{"g":[2,5,16],"s":[6,7,8,32,39,41,44,50,236,237,238,240,241,242,244,252,257,411,414],"e":[5],"x":[[411,1],[8,1],[44,2],[38,1],[240,1],[241,1]]},{"g":[2,5,18],"s":[6,7,8,9,26,31,34,35,36,39,40,42,45,46,49,51,95,98,101,102,105,106,107,246,252,253,255,256,257,339,345,349,350,351,379,408,414],"e":[5]},{"g":[2,5,20],"s":[31,35,51,81,83,105,125,226,235,289,327,331,332,333,335,336,347,363,413],"e":[5],"x":[[8,4],[42,4]]},{"g":[2,5,20,22,51,59,60],"s":[8,33,56,59,247,335,342,410],"e":[5,51],"x":[[5,1],[247,1]]},{"g":[2,5,21],"s":[7,8,29,32,33,42,56,58,376,410],"e":[5]},{"g":[2,5,33],"s":[6,7,8,10,21,25,31,32,33,34,35,40,41,42,47,50,52,53,56,59,93,97,233,238,240,245,246,249,250,251,252,253,255,257,316,339,342,345,354,358,359,361,370,374,375,379,384,392,401,409,414,421,445],"e":[5]},{"g":[2,5,44],"s":[7,8,32,33,34,35,38,40,42,43,47,51,93,102,256,257,258,342,345,351,408,414,416],"e":[5],"x":[[8,5]]},{"g":[2,6,7],"s":[4,5,10,27,28,53,56,59,61,62,155,160,260,262,266,290,330,352,361,369,372,374,384,392,395,396,397,405,422,426,446],"e":[6]},{"g":[2,6,22,66],"s":[10,29,42,52,53,54,276,277],"e":[6]},{"g":[2,7,19],"s":[13,20,21,28,29,56,57,58,59,60,61,62,63,65,155,160,216,291,300,314,336,342,358,359,361,366,367,368,369,370,374,376,377,378,382,384,392,394,422,423,424,435,446],"e":[19],"x":[[57,1],[59,4]]},{"g":[2,7,19,25],"s":[13,18,20,21,22,27,29,35,56,57,58,59,60,62,63,65,160,291,300,314,316,325,326,330,358,359,363,366,368,369,370,372,373,374,376,378,382,384,392,419,421,433,435,446,448],"e":[19],"x":[[384,1],[21,1],[370,1],[20,4],[56,1],[330,1],[59,1]]},{"g":[2,7,19,25,41],"s":[5,8,13,21,25,27,42,56,57,59,61,62,63,65,136,137,158,160,291,336,342,358,359,361,366,367,368,369,370,372,374,376,377,378,384,392,421,422,424],"e":[19]},{"g":[2,7,19,25,41],"s":[13,20,21,25,29,30,56,57,58,59,60,61,62,63,65,90,137,158,160,291,300,325,327,330,335,336,358,361,366,367,370,376,396,421,422,423],"e":[19],"x":[[291,2],[21,1],[8,1],[20,1]]},{"g":[2,11,15],"s":[14,298,426,427,428,431,432,434,435],"e":[15]},{"g":[2,11,15],"s":[14,42,53,56,326,330,427,428,429,430,431,432,433,434,448],"e":[15],"x":[[14,1],[427,1]]},{"g":[2,11,15],"s":[14,57,401,408,425,426,428,429,430,431,432,433,434,448],"e":[15],"x":[[434,1],[429,1]]},{"g":[2,11,15],"s":[14,425,426,427,429,430,431,432,433,434],"e":[15],"x":[[14,2],[427,2]]},{"g":[2,11,15],"s":[14,427,428,431,433],"e":[15]},{"g":[2,11,15],"s":[14,16,298,426,427,428,431,432,433,434],"e":[15],"x":[[14,2],[427,1]]},{"g":[2,11,15],"s":[14,426,427,428,430,432,434],"e":[15],"x":[[14,2]]},{"g":[2,11,15],"s":[14,19,29,295,297,298,330,369,425,426,427,428,430,431,433,434,435],"e":[15]},{"g":[2,11,15],"s":[14,35,40,42,56,295,298,369,384,425,426,427,428,430,431,434],"e":[15]},{"g":[2,11,15],"s":[14,425,426,427,428,429,430,431,432],"e":[15],"x":[[427,1]]},{"g":[2,11,19],"s":[2,13,18,20,21,23,25,29,30,56,57,58,59,60,61,62,63,64,65,72,173,182,291,298,300,314,316,325,330,358,363,366,367,369,370,373,376,377,378,384,392,395,396,403,406,421,422,425,432,446],"e":[19]},{"g":[2,11,50],"s":[301],"e":[50]},{"g":[2,12,14],"s":[16,25,40,54,312,441,442],"e":[14]},{"g":[2,12,14],"s":[439,440],"e":[14]},{"g":[2,12,14],"s":[16,20,42,53,330,377,426,441],"e":[14],"x":[[16,2]]},{"g":[2,12,14],"s":[16,19,42,56,302,306,307,309,310,311,312,313,319,437,441,442,443],"e":[14],"x":[[16,3]]},{"g":[2,12,14],"s":[16,313,319,437,442],"e":[14]},{"g":[2,12,14],"s":[16,306,319,437,441],"e":[14],"x":[[437,5]]},{"g":[2,12,14],"s":[16,313,437,440,441],"e":[14],"x":[[16,1]]},{"g":[2,13,23],"s":[1,2,5,18,20,21,25,27,29,30,42,43,46,56,57,58,59,60,62,63,64,65,72,83,90,147,155,163,174,179,182,187,190,191,212,214,216,300,327,328,330,331,333,334,335,342,359,366,369,370,376,379,384,389,392,394,395,396,399,401,405,409,410,435,445,446],"e":[23],"x":[[379,1],[5,1],[38,1],[42,1]]},{"g":[2,13,23,28],"s":[18,20,21,56,58,59,64,65,90,291,316,328,330,331,334,335,336,342,376,377,401,409,417,421,444],"e":[23]},{"g":[2,13,23,28,55],"s":[18,30,56,58,59,62,64,65,372,378,384,392,396,426,427,430],"e":[23],"x":[[428,1],[20,1]]},{"g":[2,13,42],"s":[19,22,42,47,59,361,366,408,409,446],"e":[42],"x":[[19,1]]},{"g":[2,22,51],"s":[5,23,56,213,214,326,426,427],"e":[51],"x":[[326,32],[20,9],[27,7],[405,2]]}]}</script><script>
+(function(){
+var D=JSON.parse(document.getElementById('datos').textContent);
+var C=D.config,cu=D.cuentas,tags=D.etiquetas,CUE=cu,porSlug={},NCH=C.chips,sel=[],MES=C.meses;
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function norm(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
+function mismo(a,b){return a.length===b.length&&a.every(function(x){return b.indexOf(x)>=0})}
+function pl(n,s,p){return num(n)+' '+(n===1?s:p)}
+tags.forEach(function(t,i){porSlug[t.s]=i});
+cu.forEach(function(c){c.gs={};c.g.forEach(function(i){c.gs[i]=true})});
+var defecto=[];
+
+var DEFM=['o','o','o','y'],modos=DEFM.slice(),exp=[false,false,false,false],buscar='',busq='';
+var GN=['Tipo','Formación política','Territorio','Otras etiquetas'];
+function dimDe(i){var d=tags[i].d;return d===undefined?3:d}
+function enDim(a,g){return a.filter(function(i){return dimDe(i)===g})}
+function ok(c,a){for(var g=0;g<4;g++){var ids=enDim(a,g);if(!ids.length)continue;
+if(modos[g]==='y'){for(var k=0;k<ids.length;k++)if(!c.gs[ids[k]])return false}
+else{var alguna=false;for(var k2=0;k2<ids.length;k2++)if(c.gs[ids[k2]]){alguna=true;break}if(!alguna)return false}}return true}
+function cuantas(a){var n=0;CUE.forEach(function(c){if(ok(c,a))n++});return n}
+function sustituir(i){var base=[i];sel.forEach(function(x){var cand=base.concat([x]);if(cuantas(cand)>0)base=cand});return base}
+function modoEf(a){return [0,1,2,3].map(function(g){return enDim(a,g).length>1?modos[g]:DEFM[g]})}
+function hashDe(a){var h=a.length?a.map(function(i){return tags[i].s}).join('+'):'todas';var m=modoEf(a).join('');h=m===DEFM.join('')?h:h+'&m='+m;return busq?h+'&q='+encodeURIComponent(busq):h}
+function analiza(h){var p=h.split('&'),r=[];modos=DEFM.slice();busq='';
+p[0].split('+').forEach(function(x){var i=porSlug[x];if(i!==undefined&&r.indexOf(i)<0)r.push(i)});
+p.slice(1).forEach(function(q){if(/^m=[oy]{4}$/.test(q))modos=q.slice(2).split('');else if(typeof HAYBUSQ!=='undefined'&&q.indexOf('q=')===0){try{busq=decodeURIComponent(q.slice(2))}catch(e){}}});return r}
+function esAnd(a){return [0,1,2,3].every(function(g){return enDim(a,g).length<2||modos[g]==='y'})}
+function alternar(i){var k=sel.indexOf(i);
+if(k>=0)fijarSel(sel.filter(function(x){return x!==i}));
+else{var suma=sel.concat([i]);fijarSel(cuantas(suma)>0?suma:sustituir(i))}}
+function hayExp(){return buscar!==''||exp.some(function(x){return x})}
+function chipsHtml(res){var out='';
+for(var g=0;g<4;g++){
+var lista=[];tags.forEach(function(t,i){if(dimDe(i)===g)lista.push(i)});if(!lista.length)continue;
+var libres=lista.filter(function(i){return !tags[i].m}),plegadas=lista.length-libres.length;
+var vis=[],k=0;
+lista.forEach(function(i){var t=tags[i],s=sel.indexOf(i)>=0,ver;
+if(buscar)ver=norm(t.n).indexOf(buscar)>=0||s;
+else if(exp[g])ver=!t.m||s;
+else{ver=s;if(!ver&&!t.m){k++;ver=k<=NCH}}
+if(ver)vis.push(i)});
+if(!vis.length&&!buscar&&!lista.length)continue;if(buscar&&!vis.length)continue;
+var nsel=enDim(sel,g).length;
+out+='<li class="gr"><span class="gr-n">'+GN[g]+'</span>';
+if(nsel>1)out+='<span class="modo" role="group" aria-label="Cómo combinar las etiquetas de '+GN[g]+'"> con <button type="button" class="modo-b" data-modo="'+g+'" data-v="o" aria-pressed="'+(modos[g]==='o')+'">cualquiera</button><button type="button" class="modo-b" data-modo="'+g+'" data-v="y" aria-pressed="'+(modos[g]==='y')+'">todas</button></span>';
+out+='</li>';
+vis.forEach(function(i){var t=tags[i],s=sel.indexOf(i)>=0,cambia=false,n;
+if(s)n=res.filter(function(c){return c.gs[i]}).length;
+else{n=cuantas(sel.concat([i]));if(n===0){cambia=true;n=cuantas(sustituir(i))}}
+out+='<li><button type="button" class="chip'+(s?' sel':'')+(cambia?' cambia':'')+'" data-i="'+i+'" aria-pressed="'+s+'"'+(cambia?' title="Incompatible con la selección actual: sustituye a las etiquetas que chocan con ella"':'')+'>'+esc(t.n)+' <span class="n">'+n+'</span>'+(s?'<span class="x" aria-hidden="true">×</span>':'')+'</button></li>'});
+if(!buscar){var ocultas=libres.length-NCH;if(ocultas<0)ocultas=0;var extra=ocultas+plegadas;
+if(extra>0)out+='<li><button type="button" class="chip mas-etq" data-mas="'+g+'" aria-expanded="'+exp[g]+'">'+(exp[g]?'Menos':'Más ('+extra+')')+'</button></li>';
+if(exp[g]&&plegadas>0)out+='<li class="nota-gr">Para ver los '+plegadas+' municipios, escribe su nombre en el buscador.</li>'}}
+return out}
+function clicChips(e,repinta,entrada){var b=e.target.closest('button');if(!b)return;
+if(b.hasAttribute('data-mas')){var g=+b.getAttribute('data-mas');exp[g]=!exp[g];buscar='';entrada.value='';repinta();if(exp[g])entrada.focus();return}
+if(b.hasAttribute('data-modo')){modos[+b.getAttribute('data-modo')]=b.getAttribute('data-v');fijarSel(sel);return}
+if(b.hasAttribute('data-i'))alternar(+b.getAttribute('data-i'))}
+
+function leerSel(){var h=decodeURIComponent(location.hash.replace(/^#/,''));if(!h||h==='todas'){modos=DEFM.slice();return []}return analiza(h)}
+function fijarSel(a){var h=hashDe(a);if(location.hash.replace(/^#/,'')===h){pinta();return}location.hash=h}
+function rnd(x){var f=Math.floor(x),d=x-f;if(d<.5)return f;if(d>.5)return f+1;return f%2===0?f:f+1}
+function med(a){if(!a.length)return null;var s=a.slice().sort(function(x,y){return x-y}),n=s.length,m=n>>1;return n%2?s[m]:(s[m-1]+s[m])/2}
+function ymTxt(ym){return MES[ym%12]+' '+Math.floor(ym/12)}
+function dur(d){d=rnd(d);if(d<=1)return '1 día';if(d<60)return d+' días';if(d<730)return rnd(d/30.44)+' meses';return (d/365.25).toFixed(1).replace('.',',')+' años'}
+function pct(x){return rnd(x)+' %'}
+function techo(mx){var b=[2,4,6,8,10,12,16,20,30,40,60,80,100],p=1;for(;;){for(var i=0;i<b.length;i++)if(b[i]*p>=mx)return b[i]*p;p*=10}}
+function f1(x){return x.toFixed(1)}
+function fm(x){return x===null?'–':(x===Math.floor(x)?num(x):x.toFixed(1).replace('.',','))}
+function tabla(cab,filas){return '<div class="est-tabla"><table><thead><tr>'+cab.map(function(h){return '<th>'+esc(h)+'</th>'}).join('')+'</tr></thead><tbody>'+filas.map(function(f){return '<tr>'+f.map(function(v){return '<td>'+esc(String(v))+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+function sec(h,cuerpo){return '<section class="f-sec"><h2>'+h+'</h2>'+cuerpo+'</section>'}
+
+var BD=1,UM=40,NS=-1,V=0,DIMS=[[1,'Formación política'],[2,'Territorio'],[0,'Tipo']],ND=null;
+cu.forEach(function(c,i){c.i=i});
+function leerSel(){var h=location.hash.replace(/^#/,'');try{h=decodeURIComponent(h)}catch(e){}
+var p=h.split('&'),ex={},r=[];p.slice(1).forEach(function(q){var i=q.indexOf('=');if(i>0)ex[q.slice(0,i)]=q.slice(i+1)});
+BD=(ex.b==='0'||ex.b==='2')?+ex.b:1;V=(ex.v==='i'&&C.iv)?1:0;UM=Math.max(5,Math.min(90,+ex.u||(V?20:40)));NS=ex.n!==undefined&&porSlug[ex.n]!==undefined?porSlug[ex.n]:-1;modos=DEFM.slice();
+if(p[0]&&p[0]!=='todas')p[0].split('+').forEach(function(x){var i=porSlug[x];if(i!==undefined&&r.indexOf(i)<0)r.push(i)});
+if(ex.m&&/^[oy]{4}$/.test(ex.m))modos=ex.m.split('');
+return r}
+function fijarSel(a){var h=a.length?a.map(function(i){return tags[i].s}).join('+'):'todas',m=modoEf(a).join('');
+if(m!==DEFM.join(''))h+='&m='+m;if(BD!==1)h+='&b='+BD;if(V)h+='&v=i';if(UM!==(V?20:40))h+='&u='+UM;if(NS>=0)h+='&n='+tags[NS].s;
+if(location.hash.replace(/^#/,'')===h){pinta();return}location.hash=h}
+function chips(){var res=cu.filter(function(c){return ok(c,sel)});
+$('rsChips').innerHTML=chipsHtml(res);$('rsBuscarCaja').hidden=!hayExp();
+$('rsAcciones').innerHTML=sel.length?'<button type="button" class="enlace" data-a="todas">Quitar filtros</button>':'';$('rsFiltro').hidden=false}
+function ceros(n){var a=[];for(var i=0;i<n;i++)a.push(0);return a}
+function calculaI(){var res=cu.filter(function(c){c._s=ok(c,sel);return c._s}),cnt={},nodos=[],i,j;
+function bl(c){return BD===1&&c.e?c.e:c.g.filter(function(t){return dimDe(t)===BD&&!tags[t].m})}
+res.forEach(function(c){bl(c).forEach(function(t){cnt[t]=(cnt[t]||0)+1})});
+Object.keys(cnt).forEach(function(t){if(cnt[t]>=C.bmin)nodos.push(+t)});
+nodos.sort(function(a,b){return tags[a].n.localeCompare(tags[b].n,'es')});
+var n=nodos.length,pos={},tot=ceros(n),M=[],O=[],D=[],OK=[];nodos.forEach(function(t,k){pos[t]=k;tot[k]=cnt[t]});
+for(i=0;i<n;i++){M.push(ceros(n));O.push([]);D.push([]);OK.push([]);for(j=0;j<n;j++){O[i].push({});D[i].push({});OK[i].push(false)}}
+res.forEach(function(c){if(!c.x)return;var A=bl(c).filter(function(t){return pos[t]!==undefined});if(!A.length)return;
+c.x.forEach(function(q){var d=cu[q[0]];if(!d._s)return;var B=bl(d).filter(function(t){return pos[t]!==undefined});
+A.forEach(function(a){B.forEach(function(b){var x=pos[a],y=pos[b];M[x][y]+=q[1];O[x][y][c.i]=1;D[x][y][d.i]=1})})})});
+var p=[];for(i=0;i<n;i++){var fila=0;p.push([]);
+for(j=0;j<n;j++){OK[i][j]=M[i][j]>=C.imin&&Object.keys(O[i][j]).length>=C.iorig&&Object.keys(D[i][j]).length>=C.idest;if(OK[i][j])fila+=M[i][j]}
+for(j=0;j<n;j++)p[i].push(OK[i][j]&&fila?M[i][j]/fila:0)}
+var hay=false;for(i=0;i<n;i++)for(j=0;j<n;j++)if(OK[i][j])hay=true;
+return {res:res,nodos:nodos,p:p,tot:tot,n:n,OK:OK,hay:hay,V:1}}
+function calcula(){if(V)return calculaI();var res=cu.filter(function(c){c._s=ok(c,sel);return c._s}),cnt={},nodos=[];
+res.forEach(function(c){if(c.s)c.g.forEach(function(t){if(dimDe(t)===BD&&!tags[t].m)cnt[t]=(cnt[t]||0)+1})});
+Object.keys(cnt).forEach(function(t){if(cnt[t]>=C.bmin)nodos.push(+t)});
+nodos.sort(function(a,b){return tags[a].n.localeCompare(tags[b].n,'es')});
+var n=nodos.length,pos={},tot=ceros(n),M=[],i,j;nodos.forEach(function(t,k){pos[t]=k});
+for(i=0;i<n;i++)M.push(ceros(n));
+res.forEach(function(c){if(!c.s)return;var mine=c.g.filter(function(t){return pos[t]!==undefined});if(!mine.length)return;
+mine.forEach(function(a){tot[pos[a]]++});var dst={};
+c.s.forEach(function(j){var d=cu[j];if(j===c.i||!d._s)return;d.g.forEach(function(b){if(pos[b]!==undefined)dst[b]=1})});
+mine.forEach(function(a){Object.keys(dst).forEach(function(b){M[pos[a]][pos[b]]++})})});
+var p=[];for(i=0;i<n;i++){p.push([]);for(j=0;j<n;j++)p[i].push(tot[i]?M[i][j]/tot[i]:0)}
+return {res:res,nodos:nodos,p:p,tot:tot,n:n}}
+function disposicion(n,w){var X=[],Y=[],i,j,it;for(i=0;i<n;i++){var an=2*Math.PI*i/n;X.push(Math.cos(an));Y.push(Math.sin(an))}
+var K=1.6/Math.sqrt(n+1),T=300;
+for(it=0;it<T;it++){var t=.12*(1-it/T)+.004,dx=ceros(n),dy=ceros(n);
+for(i=0;i<n;i++)for(j=i+1;j<n;j++){var ex=X[i]-X[j],ey=Y[i]-Y[j],d=Math.sqrt(ex*ex+ey*ey)||.01,f=K*K/d,a=w[i][j],fa=d*d/K*a*5;
+dx[i]+=ex/d*(f-fa);dy[i]+=ey/d*(f-fa);dx[j]-=ex/d*(f-fa);dy[j]-=ey/d*(f-fa)}
+for(i=0;i<n;i++){dx[i]-=X[i]*.3;dy[i]-=Y[i]*.3;var l=Math.sqrt(dx[i]*dx[i]+dy[i]*dy[i])||1,st=Math.min(l,t);X[i]+=dx[i]/l*st;Y[i]+=dy[i]/l*st}}
+var x0=Math.min.apply(null,X),x1=Math.max.apply(null,X),y0=Math.min.apply(null,Y),y1=Math.max.apply(null,Y),sc=Math.min(440/((x1-x0)||1),300/((y1-y0)||1)),cx=(x0+x1)/2,cy=(y0+y1)/2,o=[];
+for(i=0;i<n;i++)o.push([280+(X[i]-cx)*sc,200+(Y[i]-cy)*sc]);return o}
+function pc(x){return rnd(x*100)+' %'}
+function mapa(R){var n=R.n,p=R.p,w=[],i,j,o=[],E=[];for(i=0;i<n;i++){w.push([]);for(j=0;j<n;j++)w[i].push(i===j?0:Math.max(p[i][j],p[j][i]))}
+var P=disposicion(n,w),u=UM/100,sn=NS>=0?R.nodos.indexOf(NS):-1;
+for(i=0;i<n;i++)for(j=i+1;j<n;j++)if(w[i][j]>=u)E.push([i,j]);
+E.forEach(function(e){var a=e[0],b=e[1],ac=sn>=0&&(a===sn||b===sn);
+o.push('<line class="mp-e'+(sn>=0?(ac?' mp-on':' mp-off'):'')+'" x1="'+f1(P[a][0])+'" y1="'+f1(P[a][1])+'" x2="'+f1(P[b][0])+'" y2="'+f1(P[b][1])+'" stroke-width="'+f1(1+8*w[a][b])+'"><title>'+esc(tags[R.nodos[a]].n)+' → '+esc(tags[R.nodos[b]].n)+': '+pc(p[a][b])+' · '+esc(tags[R.nodos[b]].n)+' → '+esc(tags[R.nodos[a]].n)+': '+pc(p[b][a])+'</title></line>')});
+R.nodos.forEach(function(t,k){var sel_=k===sn,v=sn>=0&&!sel_&&w[sn][k]>=u;
+o.push('<g class="mp-n'+(sel_?' mp-sel':'')+(v?' mp-vec':'')+'" data-n="'+t+'" tabindex="0" role="button" aria-pressed="'+sel_+'" aria-label="'+esc(tags[t].n)+'"><circle cx="'+f1(P[k][0])+'" cy="'+f1(P[k][1])+'" r="9"/><text x="'+f1(P[k][0])+'" y="'+f1(P[k][1]+23)+'" text-anchor="middle">'+esc(tags[t].n)+'</text><title>'+esc(tags[t].n)+': '+(V?pl(R.tot[k],'cuenta','cuentas')+'. Menciones y citas que van al propio bloque: ':pl(R.tot[k],'cuenta con captura','cuentas con captura')+'. Siguen a otra cuenta del mismo bloque: ')+pc(p[k][k])+'</title></g>')});
+return '<svg class="grafica mp" viewBox="0 0 560 400" role="group" aria-label="Mapa de conexiones entre bloques">'+o.join('')+'</svg>'}
+function panel(R){var k=NS>=0?R.nodos.indexOf(NS):-1;if(k<0)return '<p class="nota">Elige un bloque en el mapa para ver con quién se conecta.</p>';
+var f=[];R.nodos.forEach(function(t,j){if(j!==k)f.push([tags[t].n,R.p[k][j],R.p[j][k],V?R.OK[k][j]:1,V?R.OK[j][k]:1])});f.sort(function(a,b){return b[1]-a[1]||b[2]-a[2]||a[0].localeCompare(b[0],'es')});
+if(V)return '<h3>'+esc(tags[NS].n)+'</h3><p class="est-dato">Las '+pl(R.tot[k],'cuenta','cuentas')+' de este bloque: el <strong>'+pc(R.p[k][k])+'</strong> de las menciones y citas que hacen a cuentas del mapa son a cuentas del propio bloque.</p>'+
+tabla(['Bloque','% de las menciones y citas de '+tags[NS].n+' que van a ese bloque','% de las menciones y citas de ese bloque que van a '+tags[NS].n],f.map(function(x){return [x[0],x[3]?pc(x[1]):'sin cifra',x[4]?pc(x[2]):'sin cifra']}))+'<p class="nota">«Sin cifra»: no hay suficientes interacciones ni cuentas distintas para mostrarla. <button type="button" class="enlace" data-a="quitar">Quitar la selección del bloque</button></p>';
+return '<h3>'+esc(tags[NS].n)+'</h3><p class="est-dato">Las '+pl(R.tot[k],'cuenta','cuentas')+' de este bloque con captura: el <strong>'+pc(R.p[k][k])+'</strong> sigue al menos a otra cuenta del mismo bloque.</p>'+
+tabla(['Bloque','% de las cuentas de '+tags[NS].n+' que siguen a alguna de ese bloque','% de las cuentas de ese bloque que siguen a alguna de '+tags[NS].n],f.map(function(x){return [x[0],pc(x[1]),pc(x[2])]}))+'<p class="nota"><button type="button" class="enlace" data-a="quitar">Quitar la selección del bloque</button></p>'}
+function matriz(R){var n=R.n,h='<div class="est-tabla mp-mat"><table><thead><tr><th>'+(V?'Mencionan o citan ↓ / a →':'Siguen ↓ / a alguna de →')+'</th>';
+R.nodos.forEach(function(t){h+='<th>'+esc(tags[t].n)+'</th>'});h+='</tr></thead><tbody>';
+R.nodos.forEach(function(t,i){h+='<tr><th scope="row">'+esc(tags[t].n)+'</th>';for(var j=0;j<n;j++){var x=R.p[i][j];if(V&&!R.OK[i][j]){h+='<td>·</td>';continue}h+='<td style="background:rgba(38,99,199,'+f1(x*.75)+')'+(x>.55?';color:#fff':'')+'">'+rnd(x*100)+'</td>'}h+='</tr>'});
+return h+'</tbody></table></div>'}
+function render(){var R=calcula(),el=$('mpRes');ND=R;
+DIMS.forEach(function(d){var b=$('mpD'+d[0]);b.className='chip'+(BD===d[0]?' sel':'');b.setAttribute('aria-pressed',BD===d[0])});
+$('mpU').value=UM;$('mpUv').textContent=UM+' %';
+$('mpV').hidden=!C.iv;[0,1].forEach(function(v){var b=$('mpV'+v);b.className='chip'+(V===v?' sel':'');b.setAttribute('aria-pressed',V===v)});
+if(V){if(R.n<2||!R.hay){el.innerHTML='<p class="f-sin">Con esta selección no hay bloques con al menos '+C.bmin+' cuentas y suficientes menciones o citas entre ellos para dibujar el mapa (se exigen '+C.imin+' interacciones, '+C.iorig+' cuentas que las hacen y '+C.idest+' que las reciben). Prueba con otra dimensión o quita filtros.</p>';return}
+el.innerHTML='<p class="nota">'+pl(R.res.length,'cuenta','cuentas')+' en esta selección, en '+pl(R.n,'bloque','bloques')+'. Menciones y citas de los últimos '+C.idias+' días.</p>'+mapa(R)+'<div id="mpPanel">'+panel(R)+'</div>'+sec('Tabla completa','<p class="nota">Cada fila es un bloque; cada columna, el bloque al que mencionan o citan. La cifra es el porcentaje de las menciones y citas de la fila que van a la columna. Un punto (·) indica que no hay interacciones o cuentas suficientes para mostrar la cifra.</p>'+matriz(R));return}
+if(R.n<2){el.innerHTML='<p class="f-sin">Con esta selección hay '+pl(R.n,'bloque','bloques')+' con al menos '+C.bmin+' cuentas de las que tengamos captura de seguimientos: hacen falta dos para dibujar el mapa. Prueba con otra dimensión o quita filtros.</p>';return}
+el.innerHTML='<p class="nota">'+pl(R.res.filter(function(c){return c.s}).length,'cuenta','cuentas')+' con captura de seguimientos en esta selección, en '+pl(R.n,'bloque','bloques')+'.</p>'+mapa(R)+'<div id="mpPanel">'+panel(R)+'</div>'+sec('Tabla completa','<p class="nota">Cada fila es un bloque; cada columna, el bloque al que siguen. La cifra es el porcentaje de las cuentas de la fila que siguen al menos a una cuenta de la columna (la diagonal, a otra cuenta del propio bloque).</p>'+matriz(R))}
+function pinta(){sel=leerSel();chips();render()}
+$('rsChips').addEventListener('click',function(e){clicChips(e,chips,$('rsBuscar'))});
+$('rsBuscar').addEventListener('input',function(){buscar=norm(this.value.trim());chips()});
+$('rsAcciones').addEventListener('click',function(e){if(e.target.closest('button')){NS=-1;fijarSel([])}});
+DIMS.forEach(function(d){$('mpD'+d[0]).addEventListener('click',function(){BD=d[0];NS=-1;fijarSel(sel)})});
+[0,1].forEach(function(v){$('mpV'+v).addEventListener('click',function(){V=v;UM=v?20:40;NS=-1;fijarSel(sel)})});
+$('mpU').addEventListener('change',function(){UM=+this.value;fijarSel(sel)});
+$('mpU').addEventListener('input',function(){$('mpUv').textContent=this.value+' %'});
+function clicNodo(e){var g=e.target.closest('g[data-n]');if(g){var t=+g.getAttribute('data-n');NS=NS===t?-1:t;fijarSel(sel);return}
+var b=e.target.closest('button[data-a="quitar"]');if(b){NS=-1;fijarSel(sel)}}
+$('mpRes').addEventListener('click',clicNodo);
+$('mpRes').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest('g[data-n]')){e.preventDefault();clicNodo(e)}});
+window.addEventListener('hashchange',pinta);pinta();
+})();
+</script>
+</main>
+</body>
+</html>
