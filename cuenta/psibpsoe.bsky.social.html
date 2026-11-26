@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PSIB-PSOE (@psibpsoe.bsky.social) · PolíticaBsky</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🔍%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PolíticaBsky">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="PSIB-PSOE (@psibpsoe.bsky.social) · PolíticaBsky">
+<meta property="og:description" content="Seguidores, actividad y publicaciones de @psibpsoe.bsky.social en Bluesky.">
+<meta property="og:url" content="https://politicabsky.es/cuenta/psibpsoe.bsky.social.html">
+<link rel="canonical" href="https://politicabsky.es/cuenta/psibpsoe.bsky.social.html">
+<link rel="alternate" type="application/atom+xml" title="PolíticaBsky: resumen semanal y estudios" href="https://politicabsky.es/feed.xml">
+<meta property="og:image" content="https://politicabsky.es/og/portada.png">
+<meta property="og:image:alt" content="PolíticaBsky: las cuentas políticas españolas en Bluesky">
+<meta name="twitter:card" content="summary_large_image">
+
+<script data-goatcounter="https://politicabsky.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+:root{--fondo:#EDF1F4;--papel:#F8FAFB;--tinta:#16222E;--suave:#5B6B7A;--linea:#CFD8DF;--activo:#2563C9;
+--hueco:#DCE3E9;--ambar:#B7791F;--gris:#8A97A3;--foco:#2563C9;--repost:#D9822B;--likes:#00A383;--seg:#7A5AF8;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647}
+@media (prefers-color-scheme:dark){:root{--fondo:#0F1820;--papel:#16222E;--tinta:#E6EDF3;--suave:#9AA9B7;
+--linea:#2A3A49;--activo:#6EA2FF;--hueco:#22313F;--ambar:#E0A94A;--gris:#7F8D9A;--foco:#6EA2FF;--repost:#E8A04F;--likes:#2BC4A4;--seg:#A58BFF;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+.pagina{max-width:1240px;margin:0 auto;padding:40px 16px 56px}
+h1{font:600 clamp(2.2rem,6vw,3.4rem)/1.05 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--suave);margin:0 0 6px}
+.meta{color:var(--suave);font-size:.85rem;margin:0 0 28px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--linea);overflow-x:auto;scrollbar-width:none;margin:0 0 18px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:10px 16px;color:var(--suave);font-weight:500;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px;border-radius:6px 6px 0 0}
+.tabs a:hover{color:var(--tinta);background:var(--papel)}
+.tabs a[aria-current=page]{color:var(--tinta);font-weight:600;border-bottom-color:var(--activo)}
+.tabs a:focus-visible{outline:2px solid var(--foco);outline-offset:-2px}
+.beta{font:600 .8rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;vertical-align:middle;margin-left:8px;padding:4px 9px;border:1px solid var(--suave);border-radius:999px;color:var(--suave);white-space:nowrap}
+.f-posts{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+.reparto-cols .f-posts{grid-template-columns:1fr}
+.f-post{display:flex;flex-direction:column;gap:8px;margin:0;padding:12px 14px;background:var(--papel);border:1px solid var(--linea);border-radius:10px}
+.f-post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;color:var(--suave);font-size:.78rem;margin:0}
+.f-post-meta .ver{margin-left:auto}
+.f-post-meta .av{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.f-post-meta .cita{border:1px solid var(--linea);border-radius:999px;padding:0 7px}
+.f-post-texto{margin:0;font-size:.95rem;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.f-post-cifras{display:flex;flex-wrap:wrap;gap:4px 16px;margin:auto 0 0;padding-top:8px;border-top:1px solid var(--linea);font-size:.82rem;color:var(--suave)}
+.f-post-cifras .c{display:inline-flex;align-items:center;gap:5px}
+.f-post-cifras .c b{color:var(--tinta);font-weight:600}
+.f-post-cifras .m-l svg{color:var(--likes)}
+.f-post-cifras .m-r svg{color:var(--repost)}
+.f-post-cifras .m-p svg,.f-post-cifras .m-c svg,.f-post-cifras .m-g svg{color:var(--gris)}
+.f-post-cifras .prov{opacity:.7}
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.f-post a{color:var(--suave)}
+.f-post a:hover{color:var(--activo)}
+.f-post-meta .quien{color:var(--tinta);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.f-post-meta .quien:hover{text-decoration:underline}
+.f-sin{color:var(--suave);font-style:italic}
+.grafica{display:block;width:100%;max-width:560px;height:auto}
+.grafica .eje{stroke:var(--linea);stroke-width:1}
+.grafica .linea{fill:none;stroke:var(--activo);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.grafica .punto{fill:var(--activo)}
+.grafica .hit{fill:transparent}
+.grafica .barra{fill:var(--activo)}
+.grafica .barra-repost{fill:var(--repost)}
+.grafica .barra-parcial{fill:var(--activo);opacity:.4}
+.grafica .barra-prov{fill:var(--activo);fill-opacity:.4}
+.grafica .celda{fill:var(--activo)}
+.grafica .celda-cero{fill:var(--hueco)}
+.grafica .celda-r{fill:var(--repost)}
+.evol-controles{display:flex;flex-wrap:wrap;gap:0 24px}
+.evol-caja{position:relative}
+.evol-caja .grafica{max-width:none}
+.grafica .ev-l{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.grafica .ev-p{stroke:var(--papel);stroke-width:2}
+.grafica .ev-et{fill:var(--tinta);font-size:11px}
+.grafica .ev-cur{stroke:var(--gris);stroke-width:1}
+.grafica .ev-hit{fill:transparent;touch-action:pan-y}
+.evol-tip{position:absolute;top:6px;pointer-events:none;background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:6px 9px;font-size:.8rem;line-height:1.4;box-shadow:0 2px 8px rgba(0,0,0,.14);z-index:2;white-space:nowrap}
+.evol-tip b{display:block;margin-bottom:2px}
+.evol-tip div{display:flex;gap:8px;justify-content:space-between}
+.evol-tip i,.evol-leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;flex:none}
+.evol-leyenda{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 24px;font-size:.88rem}
+.evol-leyenda li{display:flex;align-items:center;gap:0}
+.evol-leyenda a{text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.evol-leyenda a:hover{text-decoration:underline}
+.evol-leyenda .n{font-variant-numeric:tabular-nums;margin-left:8px}
+.evol-leyenda .n small{color:var(--suave);margin-left:4px}
+.c1{--c:var(--s1)}.c2{--c:var(--s2)}.c3{--c:var(--s3)}.c4{--c:var(--s4)}.c5{--c:var(--s5)}.c6{--c:var(--s6)}.c7{--c:var(--s7)}.c8{--c:var(--s8)}
+.ev-l{stroke:var(--c)}.ev-p{fill:var(--c)}.evol-tip i,.evol-leyenda i{background:var(--c)}
+.f-post-cuenta{margin:0;font-weight:600}
+.f-post-cuenta a{color:inherit}
+.resumen-nav{display:flex;justify-content:space-between;gap:12px;margin:22px 0 4px}
+.hemeroteca{list-style:none;margin:16px 0;padding:0}
+.hemeroteca li{padding:11px 0;border-top:1px solid var(--linea)}
+.hemeroteca small{display:block;color:var(--suave)}
+.selector{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px 28px;max-width:780px}
+.f-grid h3{font:600 .95rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 2px}
+.f-grid .nota{margin:0 0 4px}
+.f-grid .grafica{max-width:none}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 8px;font-size:.85rem;color:var(--suave)}
+.leyenda i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.grafica .barra-cero{fill:var(--linea)}
+.grafica text{fill:var(--suave);font:10px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.rank .par a{display:inline;white-space:normal;overflow:visible}
+.reparto .nota-tabla{color:var(--suave);font-size:.85rem;margin:6px 0 0}
+.reparto-cols .ancho{grid-column:1/-1}
+.reparto{margin:34px 0 26px}
+.reparto[hidden]{display:none}
+.reparto summary{cursor:pointer;font:600 1.1rem/1.3 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 6px}
+.reparto .nota{color:var(--suave);font-size:.88rem;margin:0 0 14px;max-width:70ch}
+.reparto-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 40px;max-width:900px}
+.reparto h3{font:600 .95rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 8px}
+.rank{margin:0;padding:0;list-style:none}
+.rank li{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin:0 0 8px;font-size:.9rem}
+.rank li a{color:var(--tinta);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank li a:hover{text-decoration:underline}
+.rank .n{font-variant-numeric:tabular-nums}
+.rank .n small{color:var(--suave);font-size:.78rem;margin-left:4px}
+.rank .b{grid-column:1/-1;height:5px;margin-top:3px;border-radius:2px;background:var(--activo)}
+.rank-r .b{background:var(--repost)}
+.rank-l .b{background:var(--likes)}
+.rank-s .b{background:var(--seg)}
+.ms-ctl{margin:0 0 10px}
+.ms-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:var(--suave);margin:0 0 8px}
+.ms-ley span{display:inline-flex;align-items:center;gap:5px}
+.ms-ley i{display:inline-block;width:10px;height:10px;border-radius:50%}
+svg.ms{max-width:760px;width:100%;height:auto;display:block;color:var(--suave)}
+.ms-e{stroke:var(--suave);stroke-opacity:.3;stroke-width:1;fill:none}
+.ms-e.ms-m{stroke-opacity:.55;stroke-width:1.6}
+.ms-e.ms-on{stroke:var(--tinta);stroke-opacity:.85}
+.ms-e.ms-off{stroke-opacity:.06}
+.ms-fl{fill:var(--suave)}
+.ms-n{cursor:pointer;outline:none}
+.ms-n circle{stroke:var(--papel);stroke-width:1.5}
+.ms-n.ms-sel circle{stroke:var(--tinta);stroke-width:3}
+.ms-n:focus-visible circle{stroke:var(--tinta);stroke-width:3}
+.ms-n text{font:600 10.5px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--tinta);paint-order:stroke;stroke:var(--papel);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.ms-info{font-size:.92rem;margin:8px 0 0;max-width:70ch}
+.rank-i .b{background:var(--seg)}
+.rank .resto{color:var(--suave)}
+.rank .resto .b{background:var(--gris);opacity:.6}
+.rank .vacio{display:block;color:var(--suave);font-style:italic}
+.rank .pos{display:inline-block;min-width:1.7em;color:var(--suave);font-variant-numeric:tabular-nums}
+.frase{font:400 clamp(1.25rem,3vw,1.7rem)/1.35 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;max-width:46ch;margin:0 0 12px}
+.actualizado{color:var(--suave);font-size:.875rem;margin:0 0 32px}
+.tabla-caja{background:var(--papel);border:1px solid var(--linea);border-radius:6px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:860px;font-variant-numeric:tabular-nums}
+th,td{padding:12px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--linea)}
+tbody tr:last-child td{border-bottom:0}
+th{font-weight:600;font-size:.875rem;color:var(--suave);white-space:nowrap;background:var(--papel)}
+th small{display:block;font-weight:400;font-size:.75rem;opacity:.8}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+th button::after{content:"";border:4px solid transparent;border-top-color:currentColor;opacity:.35;margin-top:4px}
+th[aria-sort=ascending] button::after{border-top-color:transparent;border-bottom-color:currentColor;opacity:1;margin-top:-4px}
+th[aria-sort=descending] button::after{opacity:1}
+td.num,th.num{text-align:right;padding-left:6px;padding-right:8px}
+.nombre{font-weight:600}
+.cuenta{display:flex;align-items:center;gap:10px}
+.av{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--hueco)}
+.av-vacio{display:grid;place-items:center;color:var(--suave);font-weight:600}
+.nombre a{text-decoration:none}
+.nombre a:hover{text-decoration:underline}
+.handle{display:block;white-space:nowrap;color:var(--suave);font-size:.8125rem;font-weight:400}
+.etqs{display:block;max-width:13.5rem;margin-top:2px;font-size:.6875rem;font-weight:400;color:var(--suave);line-height:1.35}
+.etqs span{display:inline-block;white-space:nowrap;border:1px solid var(--linea);border-radius:999px;padding:0 6px;margin:0 3px 2px 0}
+.ext{display:inline-flex;vertical-align:middle;margin-left:6px;padding:2px;color:var(--suave);opacity:.8}
+.ext:hover,.ext:focus-visible{color:var(--activo);opacity:1}
+.var{display:block;color:var(--suave);font-size:.8125rem;white-space:nowrap}
+.tira{display:grid;grid-template-columns:repeat(30,1fr);gap:2px;width:96px;height:26px}
+.tira i{display:block;border-radius:1px;background:var(--hueco);align-self:end}
+.tira i[data-n]{background:var(--activo)}
+.ult{white-space:normal;min-width:7.5rem}
+th:not(.num){white-space:normal}
+.pto{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--gris)}
+.activa .pto{background:var(--activo)}
+.esporadica .pto{background:var(--ambar)}
+.inactiva .pto,.nunca .pto{background:transparent;border:2px solid var(--gris)}
+.sin{color:var(--suave)}
+.metodo{max-width:68ch;margin:40px 0 0}
+.metodo h2{font:600 1.35rem/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 12px}
+.metodo p,.metodo li{color:var(--suave);font-size:.9375rem}
+.metodo ul{padding-left:20px;margin:0}
+.metodo li{margin-bottom:6px}
+h1 a{text-decoration:none}
+h2.grupo{font:600 1.5rem/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 6px}
+.desc{color:var(--suave);margin:0 0 12px;max-width:60ch}
+footer{margin-top:32px;color:var(--suave);font-size:.8125rem}
+footer p{margin:0 0 6px}
+@media (max-width:640px){.pagina{padding-top:28px}th,td{padding:10px}}
+
+[hidden]{display:none!important}
+.filtros{margin:0 0 24px}
+ul.etiquetas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.9375rem;display:inline-flex;gap:8px;align-items:baseline;padding:5px 12px;border:1px solid var(--linea);border-radius:999px;background:var(--papel);color:var(--tinta);cursor:pointer}
+.chip:hover{border-color:var(--suave)}
+.chip.sel{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.chip.cambia{border-style:dashed;color:var(--suave)}
+.chip .n{font-size:.8125rem;opacity:.7;font-variant-numeric:tabular-nums}
+.chip .x{margin-left:-2px}
+.chip.mas-etq{border-style:dashed}
+ul.etiquetas li.gr{flex-basis:100%;display:flex;gap:10px;align-items:baseline;margin-top:6px;font-size:.875rem;color:var(--suave)}
+ul.etiquetas li.gr:first-child{margin-top:0}
+.gr-n{font-weight:600;color:var(--tinta)}
+.modo{display:inline-flex;gap:0;align-items:baseline}
+.modo-b{font:inherit;font-size:.8125rem;padding:1px 8px;border:1px solid var(--linea);background:var(--papel);color:var(--suave);cursor:pointer}
+.modo-b:first-of-type{border-radius:999px 0 0 999px;margin-left:6px}
+.modo-b:last-of-type{border-radius:0 999px 999px 0;border-left:0}
+.modo-b[aria-pressed="true"]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+li.nota-gr{flex-basis:100%;font-size:.8125rem;color:var(--suave)}
+.buscar-cuenta{margin:0 0 14px}
+.buscar-cuenta input{font:inherit;padding:9px 12px;border:1px solid var(--linea);border-radius:8px;background:var(--papel);color:var(--tinta);width:min(560px,100%)}
+.buscar-etq{margin-top:10px}
+.buscar-etq input{font:inherit;padding:6px 10px;border:1px solid var(--linea);border-radius:6px;background:var(--papel);color:var(--tinta);width:min(280px,100%)}
+.acciones{margin:10px 0 0;display:flex;gap:16px;flex-wrap:wrap}
+.acciones:empty{display:none}
+.acciones{align-items:center}
+.enlace{font:inherit;font-size:.875rem;background:none;border:0;padding:0;color:var(--suave);text-decoration:underline;cursor:pointer}
+.enlace:hover{color:var(--tinta)}
+.aviso{color:var(--suave);font-size:.9375rem}
+.mapa-caja[hidden]{display:none}
+.mapa-caja{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+@media (max-width:720px){.mapa-caja{grid-template-columns:1fr}}
+#gMapa svg{width:100%;height:auto;display:block;max-width:640px}
+#gMapa a{cursor:pointer}
+#gMapa path{fill:var(--activo);stroke:var(--papel);stroke-width:.8;stroke-linejoin:round;fill-rule:evenodd}
+#gMapa .cero path{fill:var(--hueco)}
+#gMapa a:hover path,#gMapa a:focus-visible path{stroke:var(--tinta);stroke-width:1.6}
+#gMapa a:focus-visible{outline:none}
+#gMapa .sel path{stroke:var(--tinta);stroke-width:2.2}
+#gMapa .marco{fill:none;stroke:var(--linea);stroke-width:1}
+#gMapa circle{fill:var(--activo);stroke:var(--papel);stroke-width:.8}
+#gMapa .cero circle{fill:var(--hueco)}
+#gMapa .isla line{stroke:var(--suave);stroke-width:.8}
+#gMapa a:hover circle,#gMapa a:focus-visible circle{stroke:var(--tinta);stroke-width:1.6}
+#gMapa .sel circle{stroke:var(--tinta);stroke-width:2.2}
+td.vacio{text-align:center;color:var(--suave);padding:28px 10px}
+.pie-tabla{margin:12px 0 0;color:var(--suave);font-size:.875rem;display:flex;gap:14px;align-items:center;min-height:1.5em}
+
+.grafica .ev-ev{stroke:var(--suave);stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+.grafica .ev-nm{font-size:10px;fill:var(--suave);paint-order:stroke;stroke:var(--papel);stroke-width:3px;stroke-linejoin:round}
+.evol-tip .ev-tip{color:var(--suave);border-top:1px solid var(--linea);margin-top:3px;padding-top:3px}
+
+.f-mapa{margin:6px 0 22px}
+svg.fm{max-width:760px;width:100%;height:auto;display:block}
+.fm-l{stroke:var(--suave);stroke-opacity:.22;stroke-width:1}
+.fm-l.fm-m{stroke-opacity:.5;stroke-width:1.5}
+.fm circle{stroke:var(--papel);stroke-width:1.5}
+.fm a:hover circle,.fm a:focus-visible circle{stroke:var(--tinta);stroke-width:3}
+.fm-centro{fill:var(--tinta)}
+.fm-e{stroke:var(--suave);stroke-opacity:.35;stroke-width:1;fill:none}
+.fm-e.fm-m{stroke-opacity:.65;stroke-width:1.5}
+.fm-e.fm-m{stroke-opacity:.45}
+.fm-foco .fm-e{stroke-opacity:.05}
+.fm-foco a[data-v]{opacity:.25}
+.fm-sinl .fm-e:not(.fm-on){stroke-opacity:0}
+.fm-foco .fm-e.fm-on{stroke-opacity:.9;stroke-width:1.8;stroke:var(--tinta)}
+.fm-foco a[data-v].fm-on{opacity:1}
+.fm-yo path{fill:var(--tinta);stroke:var(--papel);stroke-width:1.5}
+.fm text.fm-yo-t{font-weight:700;font-size:12px;stroke-width:4px}
+.fm text.fm-hov{font-weight:700;font-size:12px}
+.fm-est{font-size:1.1em;color:var(--tinta)}
+.fm-ctl{display:block;font-size:.85rem;color:var(--suave);margin:2px 0 6px}
+.fm rect,.fm path:not(.ms-fl){stroke:var(--papel);stroke-width:1.5}
+.fm text{font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--tinta);paint-order:stroke;stroke:var(--papel);stroke-width:3px;stroke-linejoin:round}
+.fm text.fm-cab{fill:var(--suave);font-size:11.5px;font-weight:600}
+.fm-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:var(--suave);margin:6px 0}
+.fm-ley span{display:inline-flex;align-items:center;gap:5px}
+.fm-ley i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.seg-lista{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.4rem}.seg-lista li{font-size:.93rem}
+.marca{margin:0 0 18px;font-size:1.15rem;font-weight:700}
+.marca a{color:inherit;text-decoration:none}
+.marca .beta{font-size:.75rem;font-weight:600}
+.volver{display:inline-block;margin:0 0 22px;color:var(--suave);text-decoration:none;font-size:.9rem}
+.volver:hover{color:var(--tinta);text-decoration:underline}
+.f-cab{display:flex;gap:18px;align-items:center;margin:0 0 14px}
+.f-cab .av{width:72px;height:72px;font-size:1.8rem;flex:none}
+.f-cab h1{font-size:clamp(1.7rem,5vw,2.4rem);margin:0;overflow-wrap:anywhere}
+.f-enlaces{margin:4px 0 0;color:var(--suave);font-size:.9rem;overflow-wrap:anywhere}
+.f-enlaces a{color:var(--suave)}
+.f-enlaces a:hover{color:var(--activo)}
+.f-cambios-perfil{margin:0 0 14px;font-size:.85rem;color:var(--suave)}
+.f-bio{max-width:62ch;margin:0 0 14px;white-space:pre-line;overflow-wrap:anywhere}
+.f-sin{color:var(--suave);font-style:italic}
+.f-etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px;padding:0;list-style:none}
+.f-etiquetas a{display:inline-block;padding:3px 11px;border:1px solid var(--linea);border-radius:999px;background:var(--papel);text-decoration:none;font-size:.85rem}
+.f-etiquetas a:hover{border-color:var(--activo);color:var(--activo)}
+.f-resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px;margin:0 0 34px;padding:16px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.f-resumen dt{color:var(--suave);font-size:.8rem;margin:0 0 2px}
+.f-resumen dd{margin:0;font-size:1.05rem;font-weight:600}
+.f-resumen dd small{display:block;font-weight:400;color:var(--suave);font-size:.78rem}
+.medallas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px 22px}
+.medalla{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+a.medalla:hover .med-t b{text-decoration:underline}
+a.medalla:focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:8px}
+.med-n{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--activo);color:var(--activo);font:700 1.2rem/1 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;font-variant-numeric:tabular-nums}
+.med-n.uno{background:var(--activo);color:var(--fondo)}
+.med-n.total{border-color:#b7791f;color:#b7791f}
+.med-n.uno.total{background:#b7791f;color:#fff}
+.med-t{display:block;line-height:1.3}
+.med-t b{display:block;font-weight:600;font-size:.95rem}
+.med-t small{color:var(--suave);font-size:.8rem}
+.f-sec{margin:0 0 34px}
+.f-red h3 .n{color:var(--suave);font-weight:400;font-size:.85rem;margin-left:4px}
+.f-mas{margin:8px 0 0}
+.f-mas summary{cursor:pointer;color:var(--suave);font-size:.85rem}
+.f-cambios{list-style:none;margin:6px 0 0;padding:0;font-size:.9rem}
+.f-cambios li{margin:0 0 4px}
+.f-cambios .fecha{color:var(--suave);font-variant-numeric:tabular-nums;margin-right:6px}
+.aviso-previa{margin:0 0 16px;padding:8px 12px;border-left:3px solid var(--repost);background:var(--papel);font-size:.88rem}
+.f-sec h2{font:600 1.25rem/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;margin:0 0 4px}
+.f-sec .nota{color:var(--suave);font-size:.85rem;margin:0 0 10px}
+.f-red{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px 36px;max-width:780px}
+.f-red h3{font:600 .95rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 8px}
+.f-red ol{margin:0;padding:0;list-style:none}
+.f-red li{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin:0 0 9px;font-size:.92rem}
+.f-red li a{overflow-wrap:anywhere}
+.f-red .n{font-variant-numeric:tabular-nums;color:var(--suave)}
+.f-red .barra-h{grid-column:1/-1;height:4px;margin-top:3px;border-radius:2px;background:var(--activo);opacity:.55}
+.cambios{display:flex;flex-wrap:wrap;gap:4px 22px;margin:8px 0 0;color:var(--suave);font-size:.88rem}
+.cambios b{color:var(--tinta);font-weight:600}
+.f-estado{display:inline-flex;align-items:center}
+
+.grafica .ev-ev{stroke:var(--suave);stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+.grafica .ev-nm{font-size:10px;fill:var(--suave);paint-order:stroke;stroke:var(--papel);stroke-width:3px;stroke-linejoin:round}
+.evol-tip .ev-tip{color:var(--suave);border-top:1px solid var(--linea);margin-top:3px;padding-top:3px}
+</style>
+</head>
+<body>
+<main class="pagina">
+<p class="marca"><a href="../index.html">🔍 PolíticaBsky</a> <span class="beta">beta pública</span></p>
+<nav class="tabs" aria-label="Secciones"><a href="../index.html" aria-current="page">Cuentas</a><a href="../resumen/">Resumen semanal</a><a href="../estudios/">Estudios</a><a href="../hashtags.html">Hashtags</a><a href="../mapa.html">Mapa</a><a href="../listas.html">Listas de Bluesky</a><a href="../como-se-mide.html">Cómo se mide</a></nav>
+<a class="volver" id="volver" href="../index.html" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin)===0&&r.indexOf('/cuenta/')<0&&history.length>1){history.back();return false}">← Volver a la lista</a>
+<script>try{var h=sessionStorage.getItem('atm_lista');if(h)document.getElementById('volver').href='../index.html'+h}catch(e){}</script>
+<div class="f-cab"><img class="av" src="../avatares/13ae9ccb7541e46c.jpg" alt="" width="72" height="72"><div><h1>PSIB-PSOE</h1>
+<p class="f-enlaces">@psibpsoe.bsky.social · <a href="https://bsky.app/profile/psibpsoe.bsky.social" target="_blank" rel="noopener">Abrir en Bluesky<svg class="ico" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M9 2h5v5M14 2 7.5 8.5M12 9v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></div></div>
+<p class="f-bio">Hem enfortit el projecte progressista a Balears. Continuarem fent polítiques per dibuixar un futur més sostenible, feminista i igualitari #TriamLluitar</p>
+<ul class="f-etiquetas" aria-label="Etiquetas"><li><a href="../index.html#organizaciones">Organizaciones</a></li><li><a href="../index.html#psoe">PSOE</a></li><li><a href="../index.html#illes-balears">Illes Balears</a></li></ul>
+<dl class="f-resumen">
+<div><dt>Estado</dt><dd class="inactiva"><span class="f-estado"><i class="pto"></i>Inactiva</span><small>Sin publicar desde hace más de 90 días</small></dd></div>
+<div><dt>Última publicación</dt><dd><time class="rel" datetime="2026-03-05T10:31:20Z">5 mar 2026, 11:31</time></dd></div>
+<div><dt>En Bluesky desde</dt><dd>15 nov 2024</dd></div>
+<div><dt>Seguidores</dt><dd>800</dd></div>
+<div><dt>Publicaciones por semana</dt><dd>0,0<small>media de los últimos 30 días</small></dd></div>
+<div><dt>Mediana por publicación</dt><dd><small style="color:inherit;font-size:.95rem;font-weight:600">–</small></dd></div>
+</dl>
+<section class="f-sec"><h2>Destaca en</h2><p class="nota">Entre las cuentas que se muestran en PolíticaBsky, dentro de cada etiqueta y en total (puestos 1 a 5).</p><ul class="medallas"><li><a class="medalla" href="../index.html?top=seguidores#illes-balears" title="Ver las 5 primeras en la lista"><span class="med-n" aria-hidden="true">2</span><span class="med-t"><b><span class="so">Puesto 2: </span>Cuenta más seguida</b><small>en Illes Balears · 19 cuentas</small></span></a></li><li><a class="medalla" href="../index.html?top=antiguedad#illes-balears" title="Ver las 5 primeras en la lista"><span class="med-n" aria-hidden="true">2</span><span class="med-t"><b><span class="so">Puesto 2: </span>Cuenta más antigua</b><small>en Illes Balears · 19 cuentas</small></span></a></li></ul></section>
+<section class="f-sec"><h2>Seguidores</h2><p class="nota">Una captura al día desde el 5 dic 2026.</p><svg class="grafica" viewBox="0 0 400 170" role="img" aria-label="Seguidores: de 799 el 5 dic 2026 a 800 el 19 dic 2026"><line class="eje" x1="46" y1="144.0" x2="388" y2="144.0"/><text x="40" y="147.5" text-anchor="end">799</text><line class="eje" x1="46" y1="78.0" x2="388" y2="78.0"/><text x="40" y="81.5" text-anchor="end">800</text><line class="eje" x1="46" y1="12.0" x2="388" y2="12.0"/><text x="40" y="15.5" text-anchor="end">800</text><text x="46" y="162" text-anchor="start">5 dic 2026</text><text x="388" y="162" text-anchor="end">19 dic 2026</text><polyline class="linea" points="46.0,134.9 70.4,134.9 94.9,21.1 119.3,21.1 143.7,21.1 168.1,21.1 192.6,21.1 217.0,21.1 241.4,21.1 265.9,21.1 290.3,21.1 314.7,21.1 339.1,21.1 363.6,21.1 388.0,21.1"/><circle class="punto" cx="388.0" cy="21.1" r="3.5"/><circle class="hit" cx="46.0" cy="134.9" r="5"><title>5 dic 2026: 799 seguidores</title></circle><circle class="hit" cx="70.4" cy="134.9" r="5"><title>6 dic 2026: 799 seguidores</title></circle><circle class="hit" cx="94.9" cy="21.1" r="5"><title>7 dic 2026: 800 seguidores</title></circle><circle class="hit" cx="119.3" cy="21.1" r="5"><title>8 dic 2026: 800 seguidores</title></circle><circle class="hit" cx="143.7" cy="21.1" r="5"><title>9 dic 2026: 800 seguidores</title></circle><circle class="hit" cx="168.1" cy="21.1" r="5"><title>10 dic 2026: 800 seguidores</title></circle><circle class="hit" cx="192.6" cy="21.1" r="5"><title>11 dic 2026: 800 seguidores</title></circle><circle class="hit" cx="217.0" cy="21.1" r="5"><title>12 dic 2026: 800 seguidores</title></circle><circle class="hit" cx="241.4" cy="21.1" r="5"><title>13 dic 2026: 800 seguidores</title></circle><circle class="hit" cx="265.9" cy="21.1" r="5"><title>14 dic 2026: 800 seguidores</title></circle><circle class="hit" cx="290.3" cy="21.1" r="5"><title>15 dic 2026: 800 seguidores</title></circle><circle class="hit" cx="314.7" cy="21.1" r="5"><title>16 dic 2026: 800 seguidores</title></circle><circle class="hit" cx="339.1" cy="21.1" r="5"><title>17 dic 2026: 800 seguidores</title></circle><circle class="hit" cx="363.6" cy="21.1" r="5"><title>18 dic 2026: 800 seguidores</title></circle><circle class="hit" cx="388.0" cy="21.1" r="5"><title>19 dic 2026: 800 seguidores</title></circle></svg><div class="cambios"><span>7 días: <b>0</b></span></div></section>
+<section class="f-sec"><h2>Cuentas que sigue</h2><p class="nota">Una captura al día desde el 5 dic 2026.</p><svg class="grafica" viewBox="0 0 400 170" role="img" aria-label="Seguidos: de 70 el 5 dic 2026 a 70 el 19 dic 2026"><line class="eje" x1="46" y1="144.0" x2="388" y2="144.0"/><text x="40" y="147.5" text-anchor="end">69</text><line class="eje" x1="46" y1="78.0" x2="388" y2="78.0"/><text x="40" y="81.5" text-anchor="end">70</text><line class="eje" x1="46" y1="12.0" x2="388" y2="12.0"/><text x="40" y="15.5" text-anchor="end">71</text><text x="46" y="162" text-anchor="start">5 dic 2026</text><text x="388" y="162" text-anchor="end">19 dic 2026</text><polyline class="linea" points="46.0,78.0 70.4,78.0 94.9,78.0 119.3,78.0 143.7,78.0 168.1,78.0 192.6,78.0 217.0,78.0 241.4,78.0 265.9,78.0 290.3,78.0 314.7,78.0 339.1,78.0 363.6,78.0 388.0,78.0"/><circle class="punto" cx="388.0" cy="78.0" r="3.5"/><circle class="hit" cx="46.0" cy="78.0" r="5"><title>5 dic 2026: 70 seguidos</title></circle><circle class="hit" cx="70.4" cy="78.0" r="5"><title>6 dic 2026: 70 seguidos</title></circle><circle class="hit" cx="94.9" cy="78.0" r="5"><title>7 dic 2026: 70 seguidos</title></circle><circle class="hit" cx="119.3" cy="78.0" r="5"><title>8 dic 2026: 70 seguidos</title></circle><circle class="hit" cx="143.7" cy="78.0" r="5"><title>9 dic 2026: 70 seguidos</title></circle><circle class="hit" cx="168.1" cy="78.0" r="5"><title>10 dic 2026: 70 seguidos</title></circle><circle class="hit" cx="192.6" cy="78.0" r="5"><title>11 dic 2026: 70 seguidos</title></circle><circle class="hit" cx="217.0" cy="78.0" r="5"><title>12 dic 2026: 70 seguidos</title></circle><circle class="hit" cx="241.4" cy="78.0" r="5"><title>13 dic 2026: 70 seguidos</title></circle><circle class="hit" cx="265.9" cy="78.0" r="5"><title>14 dic 2026: 70 seguidos</title></circle><circle class="hit" cx="290.3" cy="78.0" r="5"><title>15 dic 2026: 70 seguidos</title></circle><circle class="hit" cx="314.7" cy="78.0" r="5"><title>16 dic 2026: 70 seguidos</title></circle><circle class="hit" cx="339.1" cy="78.0" r="5"><title>17 dic 2026: 70 seguidos</title></circle><circle class="hit" cx="363.6" cy="78.0" r="5"><title>18 dic 2026: 70 seguidos</title></circle><circle class="hit" cx="388.0" cy="78.0" r="5"><title>19 dic 2026: 70 seguidos</title></circle></svg><div class="cambios"><span>7 días: <b>0</b></span></div></section>
+<section class="f-sec"><h2>Últimos 30 días</h2><p class="nota">Sin publicaciones en los últimos 30 días.</p><div class="leyenda"><span><i style="background:var(--activo)"></i>Publicaciones propias</span><span><i style="background:var(--repost)"></i>Reposts</span></div><svg class="grafica" viewBox="0 0 400 170" role="img" aria-label="0 publicaciones propias y 0 reposts en los últimos 30 días"><line class="eje" x1="46" y1="144.0" x2="388" y2="144.0"/><text x="40" y="147.5" text-anchor="end">0</text><line class="eje" x1="46" y1="78.0" x2="388" y2="78.0"/><text x="40" y="81.5" text-anchor="end">1</text><line class="eje" x1="46" y1="12.0" x2="388" y2="12.0"/><text x="40" y="15.5" text-anchor="end">2</text><rect class="barra-cero" x="47.6" y="142.5" width="8.2" height="1.5"><title>20 nov: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="59.0" y="142.5" width="8.2" height="1.5"><title>21 nov: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="70.4" y="142.5" width="8.2" height="1.5"><title>22 nov: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="81.8" y="142.5" width="8.2" height="1.5"><title>23 nov: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="93.2" y="142.5" width="8.2" height="1.5"><title>24 nov: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="104.6" y="142.5" width="8.2" height="1.5"><title>25 nov: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="116.0" y="142.5" width="8.2" height="1.5"><title>26 nov: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="127.4" y="142.5" width="8.2" height="1.5"><title>27 nov: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="138.8" y="142.5" width="8.2" height="1.5"><title>28 nov: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="150.2" y="142.5" width="8.2" height="1.5"><title>29 nov: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="161.6" y="142.5" width="8.2" height="1.5"><title>30 nov: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="173.0" y="142.5" width="8.2" height="1.5"><title>1 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="184.4" y="142.5" width="8.2" height="1.5"><title>2 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="195.8" y="142.5" width="8.2" height="1.5"><title>3 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="207.2" y="142.5" width="8.2" height="1.5"><title>4 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="218.6" y="142.5" width="8.2" height="1.5"><title>5 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="230.0" y="142.5" width="8.2" height="1.5"><title>6 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="241.4" y="142.5" width="8.2" height="1.5"><title>7 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="252.8" y="142.5" width="8.2" height="1.5"><title>8 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="264.2" y="142.5" width="8.2" height="1.5"><title>9 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="275.6" y="142.5" width="8.2" height="1.5"><title>10 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="287.0" y="142.5" width="8.2" height="1.5"><title>11 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="298.4" y="142.5" width="8.2" height="1.5"><title>12 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="309.8" y="142.5" width="8.2" height="1.5"><title>13 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="321.2" y="142.5" width="8.2" height="1.5"><title>14 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="332.6" y="142.5" width="8.2" height="1.5"><title>15 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="344.0" y="142.5" width="8.2" height="1.5"><title>16 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="355.4" y="142.5" width="8.2" height="1.5"><title>17 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="366.8" y="142.5" width="8.2" height="1.5"><title>18 dic: 0 publicaciones, 0 reposts</title></rect><rect class="barra-cero" x="378.2" y="142.5" width="8.2" height="1.5"><title>19 dic: 0 publicaciones, 0 reposts</title></rect><text x="46" y="162" text-anchor="start">20 nov 2026</text><text x="388" y="162" text-anchor="end">19 dic 2026</text></svg></section>
+<section class="f-sec"><h2>Interacciones recibidas</h2><p class="f-sin">Todavía no hay métricas de publicaciones propias en los últimos 30 días.</p></section>
+<section class="f-sec"><h2>Últimas publicaciones</h2><p class="nota">Publicaciones propias y citas, sin respuestas a otras cuentas. Las cifras de las de menos de 3 días aún pueden cambiar.</p><ul class="f-posts"><li class="f-post"><p class="f-post-meta"><span>5 mar 2026, 11:31</span><a class="ver" href="https://bsky.app/profile/psibpsoe.bsky.social/post/3mgclrxmoa22m" target="_blank" rel="noopener">Ver en Bluesky<svg class="ico" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M9 2h5v5M14 2 7.5 8.5M12 9v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p><p class="f-post-texto">Amb Prohens ha tornat el PP de sempre.
+
+El PP dels pelotazos i l’urbanisme a la carta.
+
+📻🗣️ @cosmebonet.bsky.social  a Ona Mediterrània.</p><p class="f-post-cifras"><span class="c m-l" title="2 likes"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 13.6 2.8 8.4A3.1 3.1 0 0 1 8 4.4a3.1 3.1 0 0 1 5.2 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>2</b><span class="so"> likes</span></span><span class="c m-r" title="2 reposts"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 7V6a2 2 0 0 1 2-2h7M10 2l2 2-2 2M13 9v1a2 2 0 0 1-2 2H4M6 14l-2-2 2-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>2</b><span class="so"> reposts</span></span><span class="c m-p" title="0 respuestas"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>0</b><span class="so"> respuestas</span></span><span class="c m-c" title="0 citas"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 5.5h3.5V9H4.2A2.2 2.2 0 0 0 3 11M9.5 5.5H13V9h-2.3a2.2 2.2 0 0 0-1.2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>0</b><span class="so"> citas</span></span></p></li><li class="f-post"><p class="f-post-meta"><span>3 mar 2026, 10:54</span><a class="ver" href="https://bsky.app/profile/psibpsoe.bsky.social/post/3mg5ishxiys2q" target="_blank" rel="noopener">Ver en Bluesky<svg class="ico" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M9 2h5v5M14 2 7.5 8.5M12 9v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p><p class="f-post-texto">👉🏽 No et perdis l&#x27;article de Cosme Bonet  que publica Economia de Mallorca.
+
+✍🏻 Autogovern: de les institucions a la ciutadania
+
+📲 El pots llegir complet aquí:
+www.economiademallorca.com/opinion/cosm...</p><p class="f-post-cifras"><span class="c m-l" title="4 likes"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 13.6 2.8 8.4A3.1 3.1 0 0 1 8 4.4a3.1 3.1 0 0 1 5.2 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>4</b><span class="so"> likes</span></span><span class="c m-r" title="1 repost"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 7V6a2 2 0 0 1 2-2h7M10 2l2 2-2 2M13 9v1a2 2 0 0 1-2 2H4M6 14l-2-2 2-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>1</b><span class="so"> repost</span></span><span class="c m-p" title="0 respuestas"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>0</b><span class="so"> respuestas</span></span><span class="c m-c" title="0 citas"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 5.5h3.5V9H4.2A2.2 2.2 0 0 0 3 11M9.5 5.5H13V9h-2.3a2.2 2.2 0 0 0-1.2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>0</b><span class="so"> citas</span></span></p></li><li class="f-post"><p class="f-post-meta"><span>19 feb 2026, 09:12</span><a class="ver" href="https://bsky.app/profile/psibpsoe.bsky.social/post/3mf75i3dshs2d" target="_blank" rel="noopener">Ver en Bluesky<svg class="ico" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M9 2h5v5M14 2 7.5 8.5M12 9v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p><p class="f-post-texto">✊🏼 Ara més que mai, unitat davant l’odi.
+
+Avui, 19 de febrer, és el Dia Contra l’LGTBI Fòbia a l’Esport.
+
+👉🏼 Des del PSIB-PSOE mostram el nostre compromís avui o tots els dies de l’any perquè qualsevol persona pugui practicar l’esport que més li agradi amb total llibertat.</p><p class="f-post-cifras"><span class="c m-l" title="1 like"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 13.6 2.8 8.4A3.1 3.1 0 0 1 8 4.4a3.1 3.1 0 0 1 5.2 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>1</b><span class="so"> like</span></span><span class="c m-r" title="0 reposts"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 7V6a2 2 0 0 1 2-2h7M10 2l2 2-2 2M13 9v1a2 2 0 0 1-2 2H4M6 14l-2-2 2-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>0</b><span class="so"> reposts</span></span><span class="c m-p" title="0 respuestas"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>0</b><span class="so"> respuestas</span></span><span class="c m-c" title="0 citas"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 5.5h3.5V9H4.2A2.2 2.2 0 0 0 3 11M9.5 5.5H13V9h-2.3a2.2 2.2 0 0 0-1.2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>0</b><span class="so"> citas</span></span></p></li></ul></section><section class="f-sec"><h2>Más virales de los últimos 90 días</h2><p class="nota">Ordenadas por likes; solo publicaciones de más de 3 días, con cifras ya definitivas.</p><p class="f-sin">No hay publicaciones que mostrar.</p></section>
+<section class="f-sec"><h2>Reposts entre cuentas</h2><p class="f-sin">Ni ha hecho reposts ni sus publicaciones han sido reposteadas por otras cuentas de PolíticaBsky en los últimos 90 días.</p></section>
+<section class="f-sec"><h2>Quién sigue a quién</h2><p class="nota">Solo entre las cuentas que figuran en PolíticaBsky. Se actualiza una vez al día. ↔ marca las que se siguen mutuamente.</p><div class="f-mapa" id="egoMapa"><svg class="fm" viewBox="0 0 324 336" role="group" aria-label="Mapa de las cuentas conectadas con PSIB-PSOE"><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="162.0" y2="118.0"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="145.5" y2="120.5"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="130.5" y2="127.7"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="118.2" y2="139.1"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="109.9" y2="153.5"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="106.2" y2="169.8"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="107.4" y2="186.5"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="113.5" y2="202.0"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="123.9" y2="215.1"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="137.7" y2="224.5"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="153.7" y2="229.4"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="170.3" y2="229.4"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="186.3" y2="224.5"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="200.1" y2="215.1"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="210.5" y2="202.0"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="216.6" y2="186.5"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="217.8" y2="169.8"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="214.1" y2="153.5"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="205.8" y2="139.1"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="193.5" y2="127.7"/><line class="fm-l fm-m" x1="162.0" y1="174.0" x2="178.5" y2="120.5"/><circle cx="162.0" cy="174.0" r="10" class="fm-centro"><title>PSIB-PSOE</title></circle><a href="catalinacladera.bsky.social.html"><circle cx="162.0" cy="118.0" r="5.5" fill="#0072B2"/><title>Catalina Cladera · PSOE · se siguen mutuamente</title></a><a href="psoeeivissa.bsky.social.html"><circle cx="145.5" cy="120.5" r="5.5" fill="#0072B2"/><title>Federació Socialista d’Eivissa FSE-PSOE · PSOE · se siguen mutuamente</title></a><a href="f-armengol.bsky.social.html"><circle cx="130.5" cy="127.7" r="5.5" fill="#0072B2"/><title>Francina Armengol · PSOE · se siguen mutuamente</title></a><a href="josehila.bsky.social.html"><circle cx="118.2" cy="139.1" r="5.5" fill="#0072B2"/><title>Jose Hila · PSOE · se siguen mutuamente</title></a><a href="jsibalears.bsky.social.html"><circle cx="109.9" cy="153.5" r="5.5" fill="#0072B2"/><title>Joventuts Socialistes de les Illes Balears · PSOE · se siguen mutuamente</title></a><a href="jse-org.bsky.social.html"><circle cx="106.2" cy="169.8" r="5.5" fill="#0072B2"/><title>Juventudes Socialistas · PSOE · se siguen mutuamente</title></a><a href="marcpons.bsky.social.html"><circle cx="107.4" cy="186.5" r="5.5" fill="#0072B2"/><title>Marc Pons · PSOE · se siguen mutuamente</title></a><a href="psnpsoe.bsky.social.html"><circle cx="113.5" cy="202.0" r="5.5" fill="#0072B2"/><title>Partido Socialista de Navarra · PSOE · se siguen mutuamente</title></a><a href="patxilopez.bsky.social.html"><circle cx="123.9" cy="215.1" r="5.5" fill="#0072B2"/><title>patxilopez · PSOE · se siguen mutuamente</title></a><a href="socialistesinca.bsky.social.html"><circle cx="137.7" cy="224.5" r="5.5" fill="#0072B2"/><title>PSIB-PSOE Inca · PSOE · se siguen mutuamente</title></a><a href="psoemanacor.bsky.social.html"><circle cx="153.7" cy="229.4" r="5.5" fill="#0072B2"/><title>PSIB-PSOE Manacor · PSOE · se siguen mutuamente</title></a><a href="psoe-cef.bsky.social.html"><circle cx="170.3" cy="229.4" r="5.5" fill="#0072B2"/><title>PSOE · PSOE · se siguen mutuamente</title></a><a href="psoecalvia.bsky.social.html"><circle cx="186.3" cy="224.5" r="5.5" fill="#0072B2"/><title>PSOE Calvià · PSOE · se siguen mutuamente</title></a><a href="psoecanarias.bsky.social.html"><circle cx="200.1" cy="215.1" r="5.5" fill="#0072B2"/><title>PSOE Canarias · PSOE · se siguen mutuamente</title></a><a href="gpscongreso.bsky.social.html"><circle cx="210.5" cy="202.0" r="5.5" fill="#0072B2"/><title>PSOE Congreso · PSOE · se siguen mutuamente</title></a><a href="psoemelilla.bsky.social.html"><circle cx="216.6" cy="186.5" r="5.5" fill="#0072B2"/><title>PSOE Melilla · PSOE · se siguen mutuamente</title></a><a href="psoemenorca.bsky.social.html"><circle cx="217.8" cy="169.8" r="5.5" fill="#0072B2"/><title>PSOE Menorca · PSOE · se siguen mutuamente</title></a><a href="psoepalma.bsky.social.html"><circle cx="214.1" cy="153.5" r="5.5" fill="#0072B2"/><title>PSOE Palma · PSOE · se siguen mutuamente</title></a><a href="gpssenado.bsky.social.html"><circle cx="205.8" cy="139.1" r="5.5" fill="#0072B2"/><title>PSOE Senado · PSOE · se siguen mutuamente</title></a><a href="psibpsoemallorca.bsky.social.html"><circle cx="193.5" cy="127.7" r="5.5" fill="#0072B2"/><title>Socialistes de Mallorca · PSOE · se siguen mutuamente</title></a><a href="socialistessm.bsky.social.html"><circle cx="178.5" cy="120.5" r="5.5" fill="#0072B2"/><title>socialistessm.bsky.social · PSOE · se siguen mutuamente</title></a><a href="saizelma.bsky.social.html"><circle cx="71.9" cy="110.9" r="5.5" fill="#0072B2"/><title>Elma Saiz · PSOE · esta cuenta la sigue</title></a><a href="fsapsoe.bsky.social.html"><circle cx="71.9" cy="237.1" r="5.5" fill="#0072B2"/><title>FSA-PSOE · PSOE · esta cuenta la sigue</title></a><a href="emisnchz.bsky.social.html"><circle cx="206.2" cy="274.7" r="5.5" fill="#0072B2"/><title>Emi Sánchez · PSOE · sigue a esta cuenta</title></a><a href="ferranpedret.bsky.social.html"><circle cx="218.7" cy="268.2" r="5.5" fill="#0072B2"/><title>Ferran Pedret i Santos · PSOE · sigue a esta cuenta</title></a><a href="ginesruizmacia.bsky.social.html"><circle cx="230.4" cy="260.2" r="5.5" fill="#0072B2"/><title>Ginés Ruiz Maciá · PSOE · sigue a esta cuenta</title></a><a href="javierayala.bsky.social.html"><circle cx="240.8" cy="250.7" r="5.5" fill="#0072B2"/><title>Javier Ayala · PSOE · sigue a esta cuenta</title></a><a href="javierremirez.bsky.social.html"><circle cx="250.0" cy="240.0" r="5.5" fill="#0072B2"/><title>Javier Remirez · PSOE · sigue a esta cuenta</title></a><a href="juancarlosjerez.bsky.social.html"><circle cx="257.8" cy="228.1" r="5.5" fill="#0072B2"/><title>Juan Carlos Jerez · PSOE · sigue a esta cuenta</title></a><a href="juanfracolo.bsky.social.html"><circle cx="263.9" cy="215.4" r="5.5" fill="#0072B2"/><title>Juanfra Colomina · PSOE · sigue a esta cuenta</title></a><a href="monicasebastian.bsky.social.html"><circle cx="268.4" cy="202.0" r="5.5" fill="#0072B2"/><title>Mónica Sebastián · PSOE · sigue a esta cuenta</title></a><a href="psceixample.bsky.social.html"><circle cx="271.1" cy="188.1" r="5.5" fill="#0072B2"/><title>PSC l’Eixample · PSOE · sigue a esta cuenta</title></a><a href="psoearganda.bsky.social.html"><circle cx="272.0" cy="174.0" r="5.5" fill="#0072B2"/><title>PSOE Arganda del Rey / ❤️ · PSOE · sigue a esta cuenta</title></a><a href="psoe-cyl.bsky.social.html"><circle cx="271.1" cy="159.9" r="5.5" fill="#0072B2"/><title>PSOE Castilla y León · PSOE · sigue a esta cuenta</title></a><a href="psoecolmenarviejo.bsky.social.html"><circle cx="268.4" cy="146.0" r="5.5" fill="#0072B2"/><title>PSOE Colmenar Viejo · PSOE · sigue a esta cuenta</title></a><a href="psoealcaladeh.bsky.social.html"><circle cx="263.9" cy="132.6" r="5.5" fill="#0072B2"/><title>PSOE de Alcalá de Henares /♥️ · PSOE · sigue a esta cuenta</title></a><a href="psoefuenlabrada.bsky.social.html"><circle cx="257.8" cy="119.9" r="5.5" fill="#0072B2"/><title>PSOE de Fuenlabrada · PSOE · sigue a esta cuenta</title></a><a href="psoegetafe.bsky.social.html"><circle cx="250.0" cy="108.0" r="5.5" fill="#0072B2"/><title>PSOE Getafe · PSOE · sigue a esta cuenta</title></a><a href="psoegijon.bsky.social.html"><circle cx="240.8" cy="97.3" r="5.5" fill="#0072B2"/><title>PSOE Gijón Xixón · PSOE · sigue a esta cuenta</title></a><a href="psoelarioja.bsky.social.html"><circle cx="230.4" cy="87.8" r="5.5" fill="#0072B2"/><title>PSOE La Rioja · PSOE · sigue a esta cuenta</title></a><a href="psoemurcia.bsky.social.html"><circle cx="218.7" cy="79.8" r="5.5" fill="#0072B2"/><title>PSOE Región De Murcia · PSOE · sigue a esta cuenta</title></a><a href="psoesfh.bsky.social.html"><circle cx="206.2" cy="73.3" r="5.5" fill="#0072B2"/><title>PSOE San Fernando de Henares · PSOE · sigue a esta cuenta</title></a><a href="psoezaragoza.bsky.social.html"><circle cx="233.6" cy="280.1" r="5.5" fill="#0072B2"/><title>PSOE Zaragoza · PSOE · sigue a esta cuenta</title></a><a href="gpscanarias.bsky.social.html"><circle cx="275.0" cy="234.1" r="5.5" fill="#0072B2"/><title>Socialistas de Canarias · PSOE · sigue a esta cuenta</title></a><a href="mesperinca.bsky.social.html"><circle cx="290.0" cy="174.0" r="5.5" fill="#E69F00"/><title>Més per Inca · Més · sigue a esta cuenta</title></a><a href="mespermallorca.cat.html"><circle cx="275.0" cy="113.9" r="5.5" fill="#E69F00"/><title>MÉS per Mallorca · Més · sigue a esta cuenta</title></a><a href="psmmenorca.bsky.social.html"><circle cx="233.6" cy="67.9" r="5.5" fill="#E69F00"/><title>PSM Més per Menorca · Més · sigue a esta cuenta</title></a><text class="fm-cab" x="8" y="16" text-anchor="start">Las que sigue (2)</text><text class="fm-cab" x="316" y="16" text-anchor="end">La siguen (24)</text><text class="fm-cab" x="162.0" y="328" text-anchor="middle">Se siguen mutuamente (21, en el centro)</text></svg><div class="fm-ley"><span><i style="background:#0072B2"></i>PSOE (44)</span><span><i style="background:#E69F00"></i>Més (3)</span></div><p class="nota">En el centro, esta cuenta. A la izquierda, las que ella sigue; a la derecha, las que la siguen; en el círculo interior, las que se siguen mutuamente. El color es la formación política y todos los puntos son del mismo tamaño. Cada punto enlaza con su ficha.</p></div><script type="application/json" id="egoDatos">{"nom":"PSIB-PSOE","col":["#0072B2","#E69F00"],"ley":[["PSOE",44],["Més",3]],"otras":0,"n":[["Catalina Cladera","catalinacladera.bsky.social",0,"m"],["Elma Saiz","saizelma.bsky.social",0,"s"],["Emi Sánchez","emisnchz.bsky.social",0,"f"],["Federació Socialista d’Eivissa FSE-PSOE","psoeeivissa.bsky.social",0,"m"],["Ferran Pedret i Santos","ferranpedret.bsky.social",0,"f"],["Francina Armengol","f-armengol.bsky.social",0,"m"],["FSA-PSOE","fsapsoe.bsky.social",0,"s"],["Ginés Ruiz Maciá","ginesruizmacia.bsky.social",0,"f"],["Javier Ayala","javierayala.bsky.social",0,"f"],["Javier Remirez","javierremirez.bsky.social",0,"f"],["Jose Hila","josehila.bsky.social",0,"m"],["Joventuts Socialistes de les Illes Balears","jsibalears.bsky.social",0,"m"],["Juan Carlos Jerez","juancarlosjerez.bsky.social",0,"f"],["Juanfra Colomina","juanfracolo.bsky.social",0,"f"],["Juventudes Socialistas","jse-org.bsky.social",0,"m"],["Marc Pons","marcpons.bsky.social",0,"m"],["Més per Inca","mesperinca.bsky.social",1,"f"],["MÉS per Mallorca","mespermallorca.cat",1,"f"],["Mónica Sebastián","monicasebastian.bsky.social",0,"f"],["Partido Socialista de Navarra","psnpsoe.bsky.social",0,"m"],["patxilopez","patxilopez.bsky.social",0,"m"],["PSC l’Eixample","psceixample.bsky.social",0,"f"],["PSIB-PSOE Inca","socialistesinca.bsky.social",0,"m"],["PSIB-PSOE Manacor","psoemanacor.bsky.social",0,"m"],["PSM Més per Menorca","psmmenorca.bsky.social",1,"f"],["PSOE","psoe-cef.bsky.social",0,"m"],["PSOE Arganda del Rey / ❤️","psoearganda.bsky.social",0,"f"],["PSOE Calvià","psoecalvia.bsky.social",0,"m"],["PSOE Canarias","psoecanarias.bsky.social",0,"m"],["PSOE Castilla y León","psoe-cyl.bsky.social",0,"f"],["PSOE Colmenar Viejo","psoecolmenarviejo.bsky.social",0,"f"],["PSOE Congreso","gpscongreso.bsky.social",0,"m"],["PSOE de Alcalá de Henares /♥️","psoealcaladeh.bsky.social",0,"f"],["PSOE de Fuenlabrada","psoefuenlabrada.bsky.social",0,"f"],["PSOE Getafe","psoegetafe.bsky.social",0,"f"],["PSOE Gijón Xixón","psoegijon.bsky.social",0,"f"],["PSOE La Rioja","psoelarioja.bsky.social",0,"f"],["PSOE Melilla","psoemelilla.bsky.social",0,"m"],["PSOE Menorca","psoemenorca.bsky.social",0,"m"],["PSOE Palma","psoepalma.bsky.social",0,"m"],["PSOE Región De Murcia","psoemurcia.bsky.social",0,"f"],["PSOE San Fernando de Henares","psoesfh.bsky.social",0,"f"],["PSOE Senado","gpssenado.bsky.social",0,"m"],["PSOE Zaragoza","psoezaragoza.bsky.social",0,"f"],["Socialistas de Canarias","gpscanarias.bsky.social",0,"f"],["Socialistes de Mallorca","psibpsoemallorca.bsky.social",0,"m"],["socialistessm.bsky.social","socialistessm.bsky.social",0,"m"]],"e":[[0,25,0],[0,31,0],[0,1,0],[0,14,0],[0,28,0],[0,36,0],[0,3,1],[0,11,1],[0,27,1],[0,23,1],[0,39,0],[1,31,1],[1,5,1],[1,20,1],[2,25,0],[2,5,0],[2,31,0],[2,1,0],[2,35,0],[2,14,0],[2,28,0],[2,29,0],[2,15,0],[2,38,0],[2,6,0],[2,36,0],[3,25,0],[3,31,0],[3,1,0],[3,35,0],[3,14,0],[3,28,0],[3,29,0],[3,15,0],[3,6,0],[3,36,0],[3,11,1],[3,27,1],[3,39,0],[4,25,0],[4,35,0],[4,36,0],[4,9,1],[4,8,1],[4,19,1],[4,7,1],[4,18,1],[4,13,1],[4,21,1],[4,1,0],[4,5,0],[4,20,0],[4,31,0],[4,14,0],[4,29,0],[4,15,0],[4,6,0],[4,38,0],[4,0,0],[4,3,0],[5,46,1],[5,20,0],[5,31,1],[5,14,0],[5,28,1],[5,29,0],[5,12,1],[5,15,1],[5,6,0],[5,38,1],[5,10,0],[5,45,1],[5,0,1],[5,3,1],[5,11,1],[5,27,1],[5,23,1],[5,22,1],[5,37,0],[5,39,1],[6,35,1],[6,37,1],[7,25,0],[7,20,0],[7,31,0],[7,1,0],[7,14,0],[7,28,0],[7,29,0],[7,15,0],[7,6,0],[7,36,0],[7,38,0],[7,44,0],[8,25,0],[8,43,1],[8,26,1],[8,18,1],[8,5,0],[8,20,0],[8,41,0],[8,31,0],[8,33,1],[8,35,0],[8,14,0],[8,29,0],[8,15,0],[8,1,0],[8,6,0],[8,44,1],[8,21,1],[8,37,0],[9,19,1],[9,43,1],[9,40,1],[9,5,0],[9,31,0],[9,1,0],[9,20,0],[9,28,0],[9,29,0],[9,15,0],[9,6,0],[9,30,1],[9,8,0],[10,25,0],[10,20,0],[10,31,0],[10,1,0],[10,35,0],[10,14,0],[10,29,0],[10,28,0],[10,15,0],[10,6,0],[10,36,0],[10,4,1],[10,9,1],[10,45,1],[10,0,1],[10,3,1],[10,11,1],[10,23,1],[10,39,1],[11,25,0],[11,31,0],[11,1,0],[11,35,0],[11,14,0],[11,29,0],[11,28,0],[11,15,0],[11,6,0],[11,36,0],[11,27,1],[11,39,1],[12,25,0],[12,35,1],[12,36,1],[12,4,1],[12,9,1],[12,8,1],[12,19,0],[12,43,0],[12,40,1],[12,7,1],[12,32,1],[12,41,0],[12,13,1],[12,44,0],[12,21,1],[12,1,0],[12,20,0],[12,14,0],[12,29,0],[12,15,0],[12,6,0],[12,38,0],[12,10,0],[13,25,0],[13,31,0],[13,42,0],[13,5,0],[13,20,0],[13,1,0],[13,14,0],[13,29,0],[13,28,0],[13,15,0],[13,6,0],[13,36,0],[14,29,1],[14,36,1],[15,0,1],[15,38,1],[15,27,1],[16,46,0],[16,25,0],[16,24,1],[16,5,0],[16,15,0],[16,11,0],[16,22,0],[17,16,1],[17,24,1],[18,25,0],[18,5,0],[18,20,0],[18,31,0],[18,33,1],[18,35,0],[18,14,0],[18,28,0],[18,29,0],[18,15,0],[18,1,0],[18,6,0],[18,38,0],[18,21,1],[19,25,0],[19,20,0],[19,31,0],[19,1,0],[19,14,0],[19,13,1],[19,15,0],[19,6,0],[19,38,0],[20,31,1],[20,35,1],[20,14,1],[20,29,1],[20,28,1],[20,15,1],[20,6,0],[20,38,1],[20,36,1],[21,25,0],[21,20,0],[21,31,0],[21,1,0],[21,28,0],[21,38,0],[23,25,0],[23,31,0],[23,14,0],[23,28,0],[23,15,0],[23,45,0],[23,3,0],[23,11,0],[23,30,1],[23,39,0],[24,15,0],[24,5,0],[25,5,1],[25,20,1],[25,31,1],[25,1,1],[25,35,1],[25,14,1],[25,29,1],[25,28,1],[25,15,1],[25,38,1],[25,6,1],[25,36,1],[25,9,1],[26,25,0],[26,32,1],[26,18,1],[26,5,0],[26,20,0],[26,41,0],[26,31,0],[26,35,0],[26,14,0],[26,28,0],[26,29,0],[26,15,0],[26,1,0],[26,6,0],[26,38,0],[26,36,0],[26,9,0],[27,46,1],[27,1,0],[27,25,0],[27,31,0],[27,14,0],[27,22,1],[27,23,1],[27,10,0],[27,39,0],[28,19,1],[28,40,1],[28,31,0],[28,1,0],[28,14,0],[28,29,1],[28,12,1],[28,15,0],[28,36,1],[28,6,0],[28,4,1],[28,38,1],[28,44,1],[28,8,1],[29,19,1],[29,1,0],[29,35,1],[29,6,1],[29,38,1],[29,36,1],[30,19,0],[30,25,0],[30,43,1],[30,40,1],[30,7,1],[30,2,0],[30,32,1],[30,18,1],[30,20,0],[30,41,0],[30,31,0],[30,1,0],[30,33,1],[30,35,0],[30,28,0],[30,14,0],[30,13,1],[30,12,0],[30,29,0],[30,6,0],[30,38,0],[30,36,0],[30,4,0],[30,44,0],[30,10,0],[30,21,1],[30,45,0],[30,3,0],[30,11,0],[30,8,1],[31,14,1],[31,29,1],[31,12,1],[31,6,1],[31,38,1],[31,36,1],[32,25,0],[32,2,0],[32,18,1],[32,31,0],[32,1,0],[32,33,1],[32,35,0],[32,14,0],[32,28,0],[32,29,0],[32,6,0],[32,36,0],[33,25,0],[33,2,0],[33,20,0],[33,31,0],[33,29,0],[33,6,0],[33,36,0],[34,25,0],[34,20,0],[34,31,0],[34,1,0],[34,35,1],[34,14,0],[34,29,0],[34,28,0],[34,15,0],[34,6,0],[34,38,0],[34,36,0],[34,8,0],[35,19,1],[35,43,1],[35,40,1],[35,7,1],[35,5,0],[35,31,0],[35,1,0],[35,14,0],[35,28,0],[35,15,0],[35,38,0],[35,36,1],[35,9,1],[36,19,1],[36,40,1],[36,18,1],[36,5,0],[36,15,0],[36,1,0],[36,6,0],[36,38,0],[36,9,1],[36,8,1],[37,31,0],[37,1,0],[37,25,0],[37,35,0],[37,14,0],[37,29,0],[37,28,0],[37,15,0],[37,38,0],[37,36,0],[38,32,1],[38,33,1],[38,10,1],[38,45,1],[38,0,1],[38,3,1],[38,11,1],[38,27,1],[38,23,1],[39,25,0],[39,15,0],[39,20,0],[40,25,0],[40,7,1],[40,5,0],[40,20,0],[40,31,0],[40,14,0],[40,29,0],[40,13,1],[40,15,0],[40,1,0],[40,6,0],[40,38,0],[40,4,0],[40,44,1],[41,25,0],[41,31,0],[41,1,0],[41,35,0],[41,14,0],[41,28,0],[41,29,0],[41,15,0],[41,6,0],[41,38,0],[41,36,0],[42,19,0],[42,25,0],[42,43,0],[42,40,1],[42,34,0],[42,2,0],[42,20,0],[42,5,0],[42,41,0],[42,31,0],[42,33,1],[42,14,0],[42,28,1],[42,29,0],[42,1,0],[42,12,1],[42,35,1],[42,6,0],[42,38,1],[42,36,0],[42,44,1],[42,10,1],[42,9,1],[42,45,1],[42,30,1],[42,8,1],[43,19,0],[43,25,0],[43,40,1],[43,34,0],[43,7,0],[43,26,1],[43,2,0],[43,32,1],[43,5,0],[43,20,0],[43,14,0],[43,29,0],[43,13,1],[43,15,0],[43,31,0],[43,41,0],[43,36,0],[43,6,0],[43,4,0],[43,38,0],[43,33,1],[43,37,0],[44,19,0],[44,25,0],[44,43,0],[44,5,0],[44,20,0],[44,31,0],[44,14,0],[44,29,0],[44,15,0],[44,6,0],[44,36,0],[45,46,1],[45,25,0],[45,31,0],[45,1,0],[45,14,0],[45,28,0],[45,15,0],[45,36,0],[45,0,1],[45,3,1],[45,11,1],[45,27,1],[45,22,1],[45,39,0],[46,25,0],[46,14,0],[46,0,0],[46,11,0]]}</script><script src="ego.js" defer></script><div class="f-red"><div><h3>Sigue a <span class="n">23</span></h3><ul class="f-etiquetas"><li><a href="catalinacladera.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Catalina Cladera</a></li><li><a href="saizelma.bsky.social.html">Elma Saiz</a></li><li><a href="psoeeivissa.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Federació Socialista d’Eivissa FSE-PSOE</a></li><li><a href="f-armengol.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Francina Armengol</a></li><li><a href="fsapsoe.bsky.social.html">FSA-PSOE</a></li><li><a href="josehila.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Jose Hila</a></li><li><a href="jsibalears.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Joventuts Socialistes de les Illes Balears</a></li><li><a href="jse-org.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Juventudes Socialistas</a></li><li><a href="marcpons.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Marc Pons</a></li><li><a href="psnpsoe.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Partido Socialista de Navarra</a></li><li><a href="patxilopez.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>patxilopez</a></li><li><a href="socialistesinca.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSIB-PSOE Inca</a></li><li><a href="psoemanacor.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSIB-PSOE Manacor</a></li><li><a href="psoe-cef.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSOE</a></li><li><a href="psoecalvia.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSOE Calvià</a></li><li><a href="psoecanarias.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSOE Canarias</a></li><li><a href="gpscongreso.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSOE Congreso</a></li><li><a href="psoemelilla.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSOE Melilla</a></li><li><a href="psoemenorca.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSOE Menorca</a></li><li><a href="psoepalma.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSOE Palma</a></li><li><a href="gpssenado.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSOE Senado</a></li><li><a href="psibpsoemallorca.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Socialistes de Mallorca</a></li><li><a href="socialistessm.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>socialistessm.bsky.social</a></li></ul></div><div><h3>La siguen <span class="n">45</span></h3><ul class="f-etiquetas"><li><a href="catalinacladera.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Catalina Cladera</a></li><li><a href="emisnchz.bsky.social.html">Emi Sánchez</a></li><li><a href="psoeeivissa.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Federació Socialista d’Eivissa FSE-PSOE</a></li><li><a href="ferranpedret.bsky.social.html">Ferran Pedret i Santos</a></li><li><a href="f-armengol.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Francina Armengol</a></li><li><a href="ginesruizmacia.bsky.social.html">Ginés Ruiz Maciá</a></li><li><a href="javierayala.bsky.social.html">Javier Ayala</a></li><li><a href="javierremirez.bsky.social.html">Javier Remirez</a></li><li><a href="josehila.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Jose Hila</a></li><li><a href="jsibalears.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Joventuts Socialistes de les Illes Balears</a></li><li><a href="juancarlosjerez.bsky.social.html">Juan Carlos Jerez</a></li><li><a href="juanfracolo.bsky.social.html">Juanfra Colomina</a></li><li><a href="jse-org.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Juventudes Socialistas</a></li><li><a href="marcpons.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Marc Pons</a></li><li><a href="mesperinca.bsky.social.html">Més per Inca</a></li><li><a href="mespermallorca.cat.html">MÉS per Mallorca</a></li><li><a href="monicasebastian.bsky.social.html">Mónica Sebastián</a></li><li><a href="psnpsoe.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Partido Socialista de Navarra</a></li><li><a href="patxilopez.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>patxilopez</a></li><li><a href="psceixample.bsky.social.html">PSC l’Eixample</a></li><li><a href="socialistesinca.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSIB-PSOE Inca</a></li><li><a href="psoemanacor.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSIB-PSOE Manacor</a></li><li><a href="psmmenorca.bsky.social.html">PSM Més per Menorca</a></li><li><a href="psoe-cef.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSOE</a></li><li><a href="psoearganda.bsky.social.html">PSOE Arganda del Rey / ❤️</a></li><li><a href="psoecalvia.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSOE Calvià</a></li><li><a href="psoecanarias.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSOE Canarias</a></li><li><a href="psoe-cyl.bsky.social.html">PSOE Castilla y León</a></li><li><a href="psoecolmenarviejo.bsky.social.html">PSOE Colmenar Viejo</a></li><li><a href="gpscongreso.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSOE Congreso</a></li></ul><details class="f-mas"><summary>Ver las 15 restantes</summary><ul class="f-etiquetas"><li><a href="psoealcaladeh.bsky.social.html">PSOE de Alcalá de Henares /♥️</a></li><li><a href="psoefuenlabrada.bsky.social.html">PSOE de Fuenlabrada</a></li><li><a href="psoegetafe.bsky.social.html">PSOE Getafe</a></li><li><a href="psoegijon.bsky.social.html">PSOE Gijón Xixón</a></li><li><a href="psoelarioja.bsky.social.html">PSOE La Rioja</a></li><li><a href="psoemelilla.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSOE Melilla</a></li><li><a href="psoemenorca.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSOE Menorca</a></li><li><a href="psoepalma.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSOE Palma</a></li><li><a href="psoemurcia.bsky.social.html">PSOE Región De Murcia</a></li><li><a href="psoesfh.bsky.social.html">PSOE San Fernando de Henares</a></li><li><a href="gpssenado.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>PSOE Senado</a></li><li><a href="psoezaragoza.bsky.social.html">PSOE Zaragoza</a></li><li><a href="gpscanarias.bsky.social.html">Socialistas de Canarias</a></li><li><a href="psibpsoemallorca.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>Socialistes de Mallorca</a></li><li><a href="socialistessm.bsky.social.html"><span title="Se siguen mutuamente" aria-label="Se siguen mutuamente">↔ </span>socialistessm.bsky.social</a></li></ul></details></div></div></section>
+<section class="f-sec"><h2>Cuándo publica</h2><p class="f-sin">Sin publicaciones propias en los últimos 90 días.</p></section>
+<footer><p>Síguelo en Bluesky: <a href="https://bsky.app/profile/politicabsky.es" target="_blank" rel="noopener noreferrer">@politicabsky.es</a>.</p><p>¿Falta alguna cuenta? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7kjlkKp-ddCb-5c09YNNdHUCb6vaeEcky5lI6M1umldRXFg/viewform" target="_blank" rel="noopener">Propónla aquí</a>.</p><p>Las cifras y la selección de cuentas se pueden reutilizar citando la fuente (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="license noopener">CC BY 4.0</a>); los textos de las publicaciones son de sus autores.</p><p>Novedades por RSS: <a href="../feed.xml">resumen semanal y estudios</a>.</p><p>Versión 0.48.0 (19 de diciembre de 2026).</p></footer>
+</main>
+</body>
+</html>
